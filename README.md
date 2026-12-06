@@ -24,3 +24,6 @@ For internet access put it behind HTTPS (e.g. Caddy/nginx reverse proxy); the ap
 - Payroll month runs from the 27th of the previous month to the 26th (as in your January sheet). Set to 1 for calendar months.
 - Project hours for a day must add up to that day's worked hours.
 - Employees see/edit only their own timesheet and payroll row; `hr` manages everyone's data; `admin` also manages settings/users/import.
+
+## Easy start on Windows
+Double-click `start.bat` (starts the server and opens the browser). To start with Windows, put a shortcut to it in the folder opened by `Win+R` > `shell:startup`.
