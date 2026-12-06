@@ -26,4 +26,4 @@ For internet access put it behind HTTPS (e.g. Caddy/nginx reverse proxy); the ap
 - Employees see/edit only their own timesheet and payroll row; `hr` manages everyone's data; `admin` also manages settings/users/import.
 
 ## Easy start on Windows
-Double-click `start.bat` (starts the server and opens the browser). To start with Windows, put a shortcut to it in the folder opened by `Win+R` > `shell:startup`.
+Double-click `start.bat` (starts the server, opens the browser and prints the address other PCs on your network can use, e.g. `http://192.168.1.20:8000`; only the server PC needs the files). To start with Windows, put a shortcut to it in the folder opened by `Win+R` > `shell:startup`.
