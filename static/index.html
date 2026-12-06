@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timesheet &amp; Payroll</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2733;--mute:#66758a;--line:#dde3ea;--brand:#1f4e78;--brand2:#2f6fa8;--ok:#1b7f4b;--bad:#b3261e;--warn:#9a6700;--row:#f8fafc}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e6ecf2;--mute:#92a1b3;--line:#2a3542;--brand:#5aa2dd;--brand2:#7bb8ea;--ok:#4cc38a;--bad:#ff8a80;--warn:#e3b341;--row:#1c2632}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media (prefers-color-scheme:dark){header{background:#1d3a57}}
+header h1{font-size:16px;margin:0 8px 0 0}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav button{background:transparent;border:0;color:#dbe8f5;padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on,nav button:hover{background:rgba(255,255,255,.18);color:#fff}
+header .r{display:flex;gap:8px;align-items:center}
+header .r button,header .r select{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+main{padding:16px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar label{color:var(--mute)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+input:focus,select:focus{outline:2px solid var(--brand2);outline-offset:0}
+.b{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:inherit;cursor:pointer}
+.b.sec{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.b.danger{background:var(--bad)}
+.b:disabled{opacity:.5}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{background:var(--row);position:sticky;top:0;font-weight:600;color:var(--mute);font-size:12px}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tr.off td{background:var(--row)}
+tr.bad td{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+tr.tot td{font-weight:700;background:var(--row)}
+td input[type=time]{width:105px}td input.p{width:68px;text-align:end}
+td select{max-width:170px}
+.msg{padding:8px 12px;border-radius:6px;margin-bottom:10px}
+.msg.err{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.mute{color:var(--mute)}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.login{max-width:340px;margin:12vh auto}
+.login input{width:100%;margin:6px 0 12px}
+.saved{font-size:11px;color:var(--ok);min-width:50px;display:inline-block}
+.form{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.form label{display:flex;flex-direction:column;gap:3px;color:var(--mute);font-size:12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--row);border:1px solid var(--line);font-size:12px}
+details summary{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const T = {
+ en:{app:"Timesheet & Payroll",timesheet:"Timesheet",payroll:"Payroll",projReport:"Project hours",employees:"Employees",projects:"Projects",admin:"Admin",
+  login:"Log in",username:"Username",password:"Password",logout:"Log out",month:"Payroll month",employee:"Employee",date:"Date",day:"Day",status:"Status",in:"In",out:"Out",
+  hours:"Hours",ot:"Overtime",total:"Total",note:"Note",saved:"saved",export:"Export Excel",fillProj:"Fill days without project hours with:",apply:"Apply",
+  salary:"Salary",health:"Health",rate:"Rate/hr",otPay:"Overtime pay",absent:"Absent days",absDed:"Absence ded.",credits:"Credits",debits:"Advances & deductions",net:"Net salary",
+  worked:"Worked hrs",leave:"Leave hrs",period:"Period",add:"Add",name:"Name",active:"Active",save:"Save",loginCreate:"Create login",resetLogin:"Reset login",
+  adj:"Adjustments",kind:"Type",amount:"Amount",credit:"Credit (+)",debit:"Deduction (−)",advance:"Advance (−)",del:"Delete",newpw:"Choose a new password (6+ characters)",
+  change:"Change password",settings:"Settings",users:"Users",role:"Role",import:"Import from Excel",tsFile:"Timesheet workbook (.xlsx, one sheet per employee)",salFile:"Salary workbook (.xlsx)",
+  upload:"Upload",dayHours:"Standard day (hours, overtime after)",stdHours:"Standard month (hours, for hourly rate)",otMult:"Overtime multiplier",cycle:"Payroll month starts on day (1 = calendar month)",
+  statusRules:"Status rules",kindWork:"Work – hours from in/out",kindLeave:"Paid day (counts a standard day)",kindOff:"Weekly day off (hours worked = overtime)",kindAbsent:"Unpaid (deducted)",
+  projHrsErr:"Project hours must equal worked hours",noProj:"No project",warnProj:"Project hours differ from worked hours",tempPw:"Temporary password (shown once)",
+  mustChange:"Please set a new password to continue.",lang:"العربية",allEmp:"Everyone",total2:"Total",addEmp:"Add employee",startMonth:"Salary effective from month (optional)",
+  loginReport:"Employee logins",empOnly:"Employees see and edit only their own timesheet.",delConfirm:"Delete?",none:"No data for this period."},
+ ar:{app:"الحضور والرواتب",timesheet:"سجل الحضور",payroll:"الرواتب",projReport:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",
+  login:"دخول",username:"اسم المستخدم",password:"كلمة المرور",logout:"خروج",month:"شهر الرواتب",employee:"الموظف",date:"التاريخ",day:"اليوم",status:"الحالة",in:"الحضور",out:"الانصراف",
+  hours:"الساعات",ot:"إضافي",total:"الإجمالي",note:"ملاحظة",saved:"تم الحفظ",export:"تصدير Excel",fillProj:"املأ الأيام بدون ساعات مشروع على:",apply:"تطبيق",
+  salary:"الراتب",health:"صحي",rate:"سعر الساعة",otPay:"أجر الإضافي",absent:"أيام الغياب",absDed:"خصم الغياب",credits:"دائن",debits:"سلف وخصومات",net:"صافي الراتب",
+  worked:"ساعات العمل",leave:"ساعات الإجازات",period:"الفترة",add:"إضافة",name:"الاسم",active:"نشط",save:"حفظ",loginCreate:"إنشاء حساب",resetLogin:"إعادة تعيين الحساب",
+  adj:"التسويات",kind:"النوع",amount:"المبلغ",credit:"دائن (+)",debit:"خصم (−)",advance:"سلفة (−)",del:"حذف",newpw:"اختر كلمة مرور جديدة (6 أحرف على الأقل)",
+  change:"تغيير كلمة المرور",settings:"الإعدادات",users:"المستخدمون",role:"الصلاحية",import:"استيراد من Excel",tsFile:"ملف الحضور (.xlsx، ورقة لكل موظف)",salFile:"ملف الرواتب (.xlsx)",
+  upload:"رفع",dayHours:"يوم العمل القياسي (ساعات، الإضافي بعده)",stdHours:"ساعات الشهر القياسية (لحساب سعر الساعة)",otMult:"معامل الإضافي",cycle:"يبدأ شهر الرواتب في اليوم (1 = شهر ميلادي)",
+  statusRules:"قواعد الحالات",kindWork:"عمل – الساعات من الحضور والانصراف",kindLeave:"يوم مدفوع (يحتسب يوماً قياسياً)",kindOff:"عطلة أسبوعية (ساعات العمل = إضافي)",kindAbsent:"غير مدفوع (يُخصم)",
+  projHrsErr:"يجب أن تساوي ساعات المشاريع ساعات العمل",noProj:"بدون مشروع",warnProj:"ساعات المشاريع لا تساوي ساعات العمل",tempPw:"كلمة مرور مؤقتة (تظهر مرة واحدة)",
+  mustChange:"من فضلك عيّن كلمة مرور جديدة للمتابعة.",lang:"English",allEmp:"الجميع",total2:"الإجمالي",addEmp:"إضافة موظف",startMonth:"الراتب ساري من شهر (اختياري)",
+  loginReport:"حسابات الموظفين",empOnly:"يرى الموظف ويعدّل سجل حضوره فقط.",delConfirm:"حذف؟",none:"لا توجد بيانات لهذه الفترة."}
+};
+const DAYS_AR={Mon:"الإثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت",Sun:"الأحد"};
+let lang=localStorage.getItem("lang")||"en";
+const t=k=>T[lang][k]||k;
+const S={me:null,tab:"timesheet",emp:null,month:new Date().toISOString().slice(0,7),employees:[],projects:[],msg:null,fillProj:""};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d=2)=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+async function api(path,opt={}){
+  const r=await fetch("/api/"+path,{credentials:"same-origin",...opt,headers:opt.body&&typeof opt.body==="string"?{"Content-Type":"application/json"}:undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&S.me){S.me=null;render();}
+  if(!r.ok)throw new Error(j.error||r.statusText);
+  return j;
+}
+const post=(p,b,m="POST")=>api(p,{method:m,body:JSON.stringify(b)});
+function flash(text,type="ok"){S.msg={text,type};const e=$("#msg");if(e)e.innerHTML=`<div class="msg ${type}">${esc(text)}</div>`;setTimeout(()=>{if(S.msg&&S.msg.text===text){S.msg=null;const e=$("#msg");if(e)e.innerHTML=""}},5000)}
+const isStaff=()=>S.me&&S.me.role!=="employee";
+
+async function boot(){
+  try{S.me=await api("me");}catch(e){S.me=null;}
+  if(S.me){await loadLists();if(!S.emp)S.emp=S.me.emp_id||(S.employees[0]&&S.employees[0].id)}
+  render();
+}
+async function loadLists(){
+  [S.employees,S.projects]=await Promise.all([api("employees"),api("projects")]);
+}
+function setLang(l){lang=l;localStorage.setItem("lang",l);render()}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t("app");
+  if(!S.me)return renderLogin();
+  if(S.me.must_change)return renderChangePw();
+  const tabs=[["timesheet",t("timesheet")],["payroll",t("payroll")]];
+  if(isStaff())tabs.push(["report",t("projReport")],["employees",t("employees")],["projects",t("projects")]);
+  if(S.me.role==="admin")tabs.push(["admin",t("admin")]);
+  $("#app").innerHTML=`<header><h1>${esc(S.me.settings.company)} · ${t("app")}</h1>
+   <nav>${tabs.map(([k,l])=>`<button class="${S.tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</nav>
+   <div class="r"><span>${esc(S.me.username)}</span><button id="lg">${t("lang")}</button><button id="lo">${t("logout")}</button></div></header>
+   <main><div id="msg"></div><div id="view"></div></main>`;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+  $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
+  $("#lo").onclick=async()=>{await api("logout",{method:"POST"});S.me=null;render()};
+  ({timesheet:viewTimesheet,payroll:viewPayroll,report:viewReport,employees:viewEmployees,projects:viewProjects,admin:viewAdmin})[S.tab]();
+}
+function renderLogin(){
+  $("#app").innerHTML=`<div class="card login"><h2>${t("app")}</h2><form id="f">
+   <label>${t("username")}<input id="u" autocomplete="username" required></label>
+   <label>${t("password")}<input id="p" type="password" autocomplete="current-password" required></label>
+   <div id="msg"></div><button class="b" style="width:100%">${t("login")}</button></form>
+   <p><button class="b sec" id="lg" type="button">${t("lang")}</button></p></div>`;
+  $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
+  $("#f").onsubmit=async e=>{e.preventDefault();try{S.me=await post("login",{username:$("#u").value,password:$("#p").value});await boot()}catch(x){$("#msg").innerHTML=`<div class="msg err">${esc(x.message)}</div>`}};
+}
+function renderChangePw(){
+  $("#app").innerHTML=`<div class="card login"><h2>${t("change")}</h2><p class="mute">${t("mustChange")}</p><form id="f">
+   <input id="p" type="password" minlength="6" placeholder="${t("newpw")}" autocomplete="new-password" required><div id="msg"></div><button class="b" style="width:100%">${t("save")}</button></form></div>`;
+  $("#f").onsubmit=async e=>{e.preventDefault();try{await post("password",{password:$("#p").value});S.me.must_change=0;await boot()}catch(x){$("#msg").innerHTML=`<div class="msg err">${esc(x.message)}</div>`}};
+}
+const monthInput=()=>`<label>${t("month")} <input type="month" id="mon" value="${S.month}"></label>`;
+const empSelect=(all=false)=>isStaff()?`<label>${t("employee")} <select id="emp">${all?`<option value="">${t("allEmp")}</option>`:""}${S.employees.filter(e=>e.active||e.id==S.emp).map(e=>`<option value="${e.id}" ${e.id==S.emp?"selected":""}>${esc(e.name)}</option>`).join("")}</select></label>`:"";
+function bindBar(fn){const m=$("#mon");if(m)m.onchange=()=>{S.month=m.value||S.month;fn()};const e=$("#emp");if(e)e.onchange=()=>{S.emp=e.value?+e.value:null;fn()}}
+
+/* ---------------- Timesheet ---------------- */
+let TS=null;
+async function viewTimesheet(){
+  if(!S.emp){$("#view").innerHTML=`<p class="mute">${t("none")}</p>`;return}
+  TS=await api(`timesheet?emp=${S.emp}&month=${S.month}`);
+  const st=S.me.statuses, projs=S.projects.filter(p=>p.active);
+  const opts=cur=>`<option value=""></option>`+st.map(s=>`<option value="${esc(s.code)}" ${s.code===cur?"selected":""}>${esc(lang==="ar"?s.code:s.label_en)}</option>`).join("");
+  const rows=TS.days.map((d,i)=>{
+    const kind=(st.find(s=>s.code===d.status)||{}).kind;
+    const sum=Object.values(d.projects).reduce((a,b)=>a+b,0);
+    const bad=projs.length&&d.hours>0&&Math.abs(sum-d.hours)>0.01&&sum>0;
+    return `<tr data-i="${i}" class="${d.dow==="Fri"||kind==="off"?"off":""} ${bad?"bad":""}">
+     <td>${d.date}</td><td>${lang==="ar"?DAYS_AR[d.dow]:d.dow}</td>
+     <td><select data-f="status">${opts(d.status)}</select></td>
+     <td><input type="time" data-f="time_in" value="${d.time_in}"></td><td><input type="time" data-f="time_out" value="${d.time_out}"></td>
+     <td class="n" data-c="hours">${d.hours?fmt(d.hours):""}</td><td class="n" data-c="ot">${d.overtime?fmt(d.overtime):""}</td>
+     ${projs.map(p=>`<td><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" value="${d.projects[p.id]??""}"></td>`).join("")}
+     <td><span class="saved" data-c="saved"></span></td></tr>`}).join("");
+  const sumH=TS.days.reduce((a,d)=>a+d.hours,0),sumO=TS.days.reduce((a,d)=>a+d.overtime,0);
+  $("#view").innerHTML=`<div class="card"><div class="bar">${empSelect()}${monthInput()}<span class="mute">${t("period")}: ${TS.start} → ${TS.end}</span>
+    <span style="flex:1"></span>${projs.length?`<label>${t("fillProj")} <select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label><button class="b sec" id="fpb">${t("apply")}</button>`:""}
+    <a class="b" style="text-decoration:none;display:inline-block" href="/api/export/timesheet?emp=${S.emp}&month=${S.month}">${t("export")}</a></div>
+   <div class="tw" style="max-height:72vh"><table><thead><tr><th>${t("date")}</th><th>${t("day")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th>
+    ${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead><tbody>${rows}
+    <tr class="tot"><td colspan="5">${t("total")}</td><td class="n" id="th">${fmt(sumH)}</td><td class="n" id="to">${fmt(sumO)}</td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></div>`;
+  bindBar(viewTimesheet);
+  document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>{
+    tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr));
+  });
+  const fb=$("#fpb");if(fb)fb.onclick=fillProjects;
+}
+async function saveRow(tr,projOverride){
+  const d=TS.days[+tr.dataset.i];
+  const body={emp_id:S.emp,date:d.date,status:tr.querySelector('[data-f=status]').value,time_in:tr.querySelector('[data-f=time_in]').value,
+    time_out:tr.querySelector('[data-f=time_out]').value,projects:projOverride||{}};
+  if(!projOverride)tr.querySelectorAll("[data-p]").forEach(i=>{if(i.value)body.projects[i.dataset.p]=+i.value});
+  const mark=tr.querySelector('[data-c=saved]');
+  try{
+    if(!body.status&&!body.time_in&&!body.time_out){await post("entry",body,"DELETE");Object.assign(d,{status:"",time_in:"",time_out:"",projects:{},hours:0,overtime:0})}
+    else{const r=await post("entry",body,"PUT");Object.assign(d,{status:body.status,time_in:body.time_in,time_out:body.time_out,projects:body.projects,hours:r.hours,overtime:r.overtime})}
+    tr.querySelector('[data-c=hours]').textContent=d.hours?fmt(d.hours):"";tr.querySelector('[data-c=ot]').textContent=d.overtime?fmt(d.overtime):"";
+    tr.classList.remove("bad");mark.textContent="✓ "+t("saved");setTimeout(()=>mark.textContent="",1800);
+    $("#th").textContent=fmt(TS.days.reduce((a,x)=>a+x.hours,0));$("#to").textContent=fmt(TS.days.reduce((a,x)=>a+x.overtime,0));
+    return true;
+  }catch(e){tr.classList.add("bad");flash(`${d.date}: ${e.message}`,"err");return false}
+}
+async function fillProjects(){
+  const pid=$("#fp").value;if(!pid)return;
+  let n=0;
+  for(const tr of document.querySelectorAll("#view tbody tr[data-i]")){
+    const d=TS.days[+tr.dataset.i];
+    if(d.hours>0&&!Object.keys(d.projects).length){if(await saveRow(tr,{[pid]:Math.round(d.hours*100)/100}))n++}
+  }
+  flash(`${n} ✓`);viewTimesheet();
+}
+
+/* ---------------- Payroll ---------------- */
+async function viewPayroll(){
+  const p=await api(`payroll?month=${S.month}`);
+  const sum=k=>p.rows.reduce((a,r)=>a+r[k],0);
+  const staff=isStaff();
+  $("#view").innerHTML=`<div class="card"><div class="bar">${monthInput()}<span class="mute">${t("period")}: ${p.start} → ${p.end}</span><span style="flex:1"></span>
+   ${staff?`<a class="b" style="text-decoration:none" href="/api/export/payroll?month=${S.month}">${t("export")}</a>`:""}</div>
+   ${staff?`<div class="grid"><div class="kpi"><span class="mute">${t("net")}</span><b>${fmt(sum("net"))}</b></div><div class="kpi"><span class="mute">${t("otPay")}</span><b>${fmt(sum("overtime_pay"))}</b></div>
+    <div class="kpi"><span class="mute">${t("ot")}</span><b>${fmt(sum("overtime"))}</b></div><div class="kpi"><span class="mute">${t("worked")}</span><b>${fmt(sum("hours"))}</b></div></div>`:""}
+   <div class="tw"><table><thead><tr><th>${t("employee")}</th><th class="n">${t("salary")}</th><th class="n">${t("health")}</th><th class="n">${t("worked")}</th><th class="n">${t("leave")}</th><th class="n">${t("ot")}</th>
+   <th class="n">${t("rate")}</th><th class="n">${t("otPay")}</th><th class="n">${t("absent")}</th><th class="n">${t("absDed")}</th><th class="n">${t("credits")}</th><th class="n">${t("debits")}</th><th class="n">${t("net")}</th>${staff?"<th></th>":""}</tr></thead><tbody>
+   ${p.rows.map(r=>`<tr><td>${esc(r.name)} ${r.active?"":`<span class="pill">off</span>`}</td><td class="n">${fmt(r.salary,0)}</td><td class="n">${fmt(r.health,0)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.leave_credit)}</td>
+    <td class="n">${fmt(r.overtime)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(r.overtime_pay)}</td><td class="n">${r.absent_days}</td><td class="n neg">${r.absence_deduction?"−"+fmt(r.absence_deduction):""}</td>
+    <td class="n pos">${r.credits?fmt(r.credits):""}</td><td class="n neg">${r.debits?"−"+fmt(r.debits):""}</td><td class="n"><b>${fmt(r.net)}</b></td>
+    ${staff?`<td><button class="b sec" data-adj="${r.emp_id}">${t("adj")}${r.adjustments.length?` (${r.adjustments.length})`:""}</button></td>`:""}</tr>`).join("")||`<tr><td colspan="14" class="mute">${t("none")}</td></tr>`}
+   ${staff&&p.rows.length?`<tr class="tot"><td>${t("total2")}</td><td class="n">${fmt(sum("salary"),0)}</td><td class="n">${fmt(sum("health"),0)}</td><td class="n">${fmt(sum("hours"))}</td><td class="n">${fmt(sum("leave_credit"))}</td><td class="n">${fmt(sum("overtime"))}</td><td></td><td class="n">${fmt(sum("overtime_pay"))}</td><td class="n">${sum("absent_days")}</td><td class="n">${fmt(sum("absence_deduction"))}</td><td class="n">${fmt(sum("credits"))}</td><td class="n">${fmt(sum("debits"))}</td><td class="n">${fmt(sum("net"))}</td><td></td></tr>`:""}
+   </tbody></table></div><div id="adjbox"></div>
+   <p class="mute">${t("net")} = ${t("salary")} + ${t("health")} + ${t("otPay")} − ${t("absDed")} + ${t("credits")} − ${t("debits")}</p></div>`;
+  bindBar(viewPayroll);
+  document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>adjPanel(p,+b.dataset.adj));
+}
+function adjPanel(p,eid){
+  const r=p.rows.find(x=>x.emp_id===eid);
+  $("#adjbox").innerHTML=`<div class="card" style="margin-top:12px"><h3>${t("adj")} — ${esc(r.name)}</h3>
+   <table><tbody>${r.adjustments.map(a=>`<tr><td>${t(a.kind)}</td><td class="n">${fmt(a.amount)}</td><td>${esc(a.note)}</td><td><button class="b sec" data-d="${a.id}">${t("del")}</button></td></tr>`).join("")}</tbody></table>
+   <form class="form" id="af"><label>${t("kind")}<select id="ak"><option value="credit">${t("credit")}</option><option value="debit">${t("debit")}</option><option value="advance">${t("advance")}</option></select></label>
+   <label>${t("amount")}<input id="aa" type="number" step="0.01" min="0" required></label><label>${t("note")}<input id="an"></label><button class="b">${t("add")}</button></form></div>`;
+  $("#af").onsubmit=async e=>{e.preventDefault();try{await post("adjustments",{emp_id:eid,month:S.month,kind:$("#ak").value,amount:$("#aa").value,note:$("#an").value});viewPayroll()}catch(x){flash(x.message,"err")}};
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await api("adjustments?id="+b.dataset.d,{method:"DELETE"});viewPayroll()});
+  $("#adjbox").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------------- Project report ---------------- */
+async function viewReport(){
+  const r=await api(`report/projects?month=${S.month}`);
+  const by={};r.rows.forEach(x=>{(by[x.project]=by[x.project]||[]).push(x)});
+  const grand=r.rows.reduce((a,x)=>a+x.hours,0);
+  $("#view").innerHTML=`<div class="card"><div class="bar">${monthInput()}<span class="mute">${t("period")}: ${r.start} → ${r.end}</span><span style="flex:1"></span>
+   <a class="b" style="text-decoration:none" href="/api/export/projects?month=${S.month}">${t("export")}</a></div>
+   ${Object.keys(by).map(pn=>{const tot=by[pn].reduce((a,x)=>a+x.hours,0);return `<h3>${esc(pn)} <span class="pill">${fmt(tot)} h</span></h3>
+    <div class="tw"><table><tbody>${by[pn].map(x=>`<tr><td>${esc(x.emp)}</td><td class="n">${fmt(x.hours)}</td></tr>`).join("")}</tbody></table></div>`}).join("")||`<p class="mute">${t("none")}</p>`}
+   ${grand?`<p><b>${t("total2")}: ${fmt(grand)} h</b></p>`:""}</div>`;
+  bindBar(viewReport);
+}
+
+/* ---------------- Employees & projects ---------------- */
+async function viewEmployees(){
+  await loadLists();
+  $("#view").innerHTML=`<div class="card"><h3>${t("addEmp")}</h3><form class="form" id="nf"><label>${t("name")}<input id="nn" required></label><label>${t("salary")}<input id="ns" type="number" step="0.01" value="0"></label>
+   <label>${t("health")}<input id="nh" type="number" step="0.01" value="0"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="nl" checked> ${t("loginCreate")}</label><button class="b">${t("add")}</button></form><div id="newlogin"></div></div>
+   <div class="card"><div class="tw"><table><thead><tr><th>${t("name")}</th><th>${t("salary")}</th><th>${t("health")}</th><th>${t("startMonth")}</th><th>${t("active")}</th><th></th><th></th></tr></thead><tbody>
+   ${S.employees.map(e=>`<tr data-e="${e.id}"><td><input data-k="name" value="${esc(e.name)}"></td><td><input data-k="salary" type="number" step="0.01" style="width:100px" value="${e.salary}"></td>
+    <td><input data-k="health" type="number" step="0.01" style="width:80px" value="${e.health}"></td><td><input data-k="month" type="month" style="width:150px"></td>
+    <td><input data-k="active" type="checkbox" ${e.active?"checked":""}></td><td><button class="b" data-save>${t("save")}</button></td><td><button class="b sec" data-login>${t("resetLogin")}</button></td></tr>`).join("")}</tbody></table></div><p class="mute">${t("empOnly")}</p></div>`;
+  $("#nf").onsubmit=async e=>{e.preventDefault();try{const r=await post("employees",{name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value,create_login:$("#nl").checked});
+    if(r.login)showLogin(r.login);await viewEmployees()}catch(x){flash(x.message,"err")}};
+  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");const g=k=>tr.querySelector(`[data-k=${k}]`);
+    try{await post("employees",{id:+tr.dataset.e,name:g("name").value,salary:g("salary").value,health:g("health").value,month:g("month").value||null,active:g("active").checked},"PUT");flash("✓ "+t("saved"))}catch(x){flash(x.message,"err")}});
+  document.querySelectorAll("[data-login]").forEach(b=>b.onclick=async()=>{const r=await post("employees/login",{emp_id:+b.closest("tr").dataset.e});showLogin(r)});
+}
+function showLogin(l){const e=$("#newlogin");if(e)e.innerHTML=`<div class="msg ok">${t("tempPw")}: <b>${esc(l.username)}</b> / <b dir="ltr">${esc(l.password)}</b></div>`;else alert(`${l.username} / ${l.password}`)}
+async function viewProjects(){
+  await loadLists();
+  $("#view").innerHTML=`<div class="card"><form class="form" id="pf"><label>${t("name")}<input id="pn" required></label><button class="b">${t("add")}</button></form></div>
+   <div class="card"><div class="tw"><table><tbody>${S.projects.map(p=>`<tr data-p="${p.id}"><td><input value="${esc(p.name)}" data-k="name"></td><td><label><input type="checkbox" data-k="active" ${p.active?"checked":""}> ${t("active")}</label></td><td><button class="b" data-save>${t("save")}</button></td></tr>`).join("")}</tbody></table></div></div>`;
+  $("#pf").onsubmit=async e=>{e.preventDefault();try{await post("projects",{name:$("#pn").value});viewProjects()}catch(x){flash(x.message,"err")}};
+  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");try{await post("projects",{id:+tr.dataset.p,name:tr.querySelector("[data-k=name]").value,active:tr.querySelector("[data-k=active]").checked},"PUT");flash("✓ "+t("saved"))}catch(x){flash(x.message,"err")}});
+}
+
+/* ---------------- Admin ---------------- */
+async function viewAdmin(){
+  const [s,users]=await Promise.all([api("settings"),api("users")]);
+  const st=S.me.statuses;
+  const kinds=[["work",t("kindWork")],["leave",t("kindLeave")],["off",t("kindOff")],["absent",t("kindAbsent")]];
+  $("#view").innerHTML=`<div class="card"><h3>${t("settings")}</h3><form class="form" id="sf">
+    <label>Company<input data-s="company" value="${esc(s.company)}"></label><label>${t("dayHours")}<input data-s="day_hours" type="number" step="0.25" value="${s.day_hours}"></label>
+    <label>${t("stdHours")}<input data-s="std_hours" type="number" value="${s.std_hours}"></label><label>${t("otMult")}<input data-s="ot_mult" type="number" step="0.05" value="${s.ot_mult}"></label>
+    <label>${t("cycle")}<input data-s="cycle_start_day" type="number" min="1" max="28" value="${s.cycle_start_day}"></label></form>
+    <h4>${t("statusRules")}</h4><table><tbody>${st.map(x=>`<tr data-c="${esc(x.code)}"><td>${esc(x.code)}</td><td><input data-k="label_en" value="${esc(x.label_en)}"></td>
+     <td><select data-k="kind">${kinds.map(([k,l])=>`<option value="${k}" ${k===x.kind?"selected":""}>${l}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>
+    <p><button class="b" id="ss">${t("save")}</button></p></div>
+   <div class="card"><h3>${t("users")}</h3><div class="tw"><table><tbody>${users.map(u=>`<tr><td>${esc(u.username)}</td><td>${u.role}</td><td>${esc(u.emp||"")}</td><td>${u.id===S.me.id?"":`<button class="b sec" data-du="${u.id}">${t("del")}</button>`}</td></tr>`).join("")}</tbody></table></div>
+    <form class="form" id="uf" style="margin-top:10px"><label>${t("username")}<input id="uu" required></label><label>${t("password")}<input id="up" type="text" minlength="6" required></label>
+    <label>${t("role")}<select id="ur"><option>admin</option><option>hr</option><option>employee</option></select></label>
+    <label>${t("employee")}<select id="ue"><option value=""></option>${S.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select></label><button class="b">${t("add")}</button></form></div>
+   <div class="card"><h3>${t("import")}</h3><div class="form"><label>${t("tsFile")}<input type="file" id="f1" accept=".xlsx"></label><button class="b" data-imp="ts">${t("upload")}</button></div><br>
+    <div class="form"><label>${t("salFile")}<input type="file" id="f2" accept=".xlsx"></label><button class="b" data-imp="sal">${t("upload")}</button></div><pre id="impout" class="mute"></pre></div>`;
+  $("#ss").onclick=async()=>{const b={};document.querySelectorAll("[data-s]").forEach(i=>b[i.dataset.s]=i.value);
+    b.statuses=[...document.querySelectorAll("tr[data-c]")].map(tr=>({code:tr.dataset.c,label_en:tr.querySelector("[data-k=label_en]").value,kind:tr.querySelector("[data-k=kind]").value}));
+    try{await post("settings",b,"PUT");S.me=await api("me");flash("✓ "+t("saved"))}catch(x){flash(x.message,"err")}};
+  $("#uf").onsubmit=async e=>{e.preventDefault();try{await post("users",{username:$("#uu").value,password:$("#up").value,role:$("#ur").value,emp_id:$("#ue").value||null});viewAdmin()}catch(x){flash(x.message,"err")}};
+  document.querySelectorAll("[data-du]").forEach(b=>b.onclick=async()=>{if(confirm(t("delConfirm"))){await api("users?id="+b.dataset.du,{method:"DELETE"});viewAdmin()}});
+  document.querySelectorAll("[data-imp]").forEach(b=>b.onclick=async()=>{
+    const f=$(b.dataset.imp==="ts"?"#f1":"#f2").files[0];if(!f)return;b.disabled=true;
+    try{const r=await api("import"+(b.dataset.imp==="sal"?"?kind=salaries":""),{method:"POST",body:f});$("#impout").textContent=JSON.stringify(r,null,1);await loadLists()}catch(x){flash(x.message,"err")}b.disabled=false});
+}
+boot();
+</script>
+</body>
+</html>
