@@ -9,6 +9,13 @@ import secrets
 import sqlite3
 import difflib
 
+try:  # only needed when DATABASE_URL points at Postgres / Supabase
+    import psycopg
+    from psycopg.rows import dict_row
+except ImportError:  # pragma: no cover
+    psycopg = None
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 DB_PATH = os.environ.get("TS_DB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "timesheet.db"))
 
 # code (stored in entries.status), English label, kind
@@ -53,12 +60,96 @@ CREATE INDEX IF NOT EXISTS idx_entries_date ON entries(date);
 """
 
 
+# Tables whose "INSERT OR REPLACE/IGNORE" must become "ON CONFLICT" on Postgres: name -> (columns, primary key)
+_TABLES = {
+    "settings": (["key", "value"], ["key"]),
+    "statuses": (["code", "label_en", "kind", "sort"], ["code"]),
+    "pay_history": (["emp_id", "month", "salary", "health"], ["emp_id", "month"]),
+    "entries": (["emp_id", "date", "status", "time_in", "time_out", "note"], ["emp_id", "date"]),
+    "project_hours": (["emp_id", "date", "project_id", "hours"], ["emp_id", "date", "project_id"]),
+}
+_OR = re.compile(r"INSERT OR (IGNORE|REPLACE) INTO (\w+)\s*(?:\(([^)]*)\))?\s*(VALUES.*)$", re.S | re.I)
+
+
+def to_pg(sql):
+    """Translate the app's SQLite-flavoured SQL to Postgres."""
+    m = _OR.match(sql.strip())
+    if m:
+        mode, table, cols, rest = m.groups()
+        known = _TABLES.get(table)
+        cols_l = [c.strip() for c in cols.split(",")] if cols else (known[0] if known else None)
+        base = f"INSERT INTO {table}" + (f"({','.join(cols_l)})" if cols_l else "") + f" {rest}"
+        pk = known[1] if known else None
+        upd = [c for c in (cols_l or []) if pk and c not in pk]
+        if mode.upper() == "REPLACE" and pk and upd:
+            sql = base + f" ON CONFLICT({','.join(pk)}) DO UPDATE SET " + ",".join(f"{c}=EXCLUDED.{c}" for c in upd)
+        else:
+            sql = base + " ON CONFLICT DO NOTHING"
+    return sql.replace("?", "%s")
+
+
+class Conn:
+    """One connection object for both backends: SQLite (default, a local file) or
+    Postgres/Supabase (set the DATABASE_URL environment variable)."""
+
+    def __init__(self):
+        self.pg = bool(DATABASE_URL)
+        self.raw = None
+        self.connect()
+
+    def connect(self):
+        if self.pg:
+            if psycopg is None:
+                raise RuntimeError('DATABASE_URL is set but the Postgres driver is missing. Run: pip install "psycopg[binary]"')
+            extra = {} if "sslmode=" in DATABASE_URL else {"sslmode": "require"}
+            # prepare_threshold=None keeps it compatible with Supabase's connection poolers
+            self.raw = psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=15,
+                                       prepare_threshold=None, **extra)
+        else:
+            os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+            self.raw = sqlite3.connect(DB_PATH, check_same_thread=False, timeout=30)
+            self.raw.row_factory = sqlite3.Row
+            self.raw.execute("PRAGMA foreign_keys=ON")
+
+    def reconnect(self):
+        try:
+            self.raw.close()
+        except Exception:
+            pass
+        self.connect()
+
+    def execute(self, sql, params=()):
+        return self.raw.execute(to_pg(sql) if self.pg else sql, params)
+
+    def executemany(self, sql, rows):
+        cur = self.raw.cursor()
+        cur.executemany(to_pg(sql) if self.pg else sql, rows)
+        return cur
+
+    def commit(self):
+        self.raw.commit()
+
+    def rollback(self):
+        self.raw.rollback()
+
+    def init_schema(self):
+        if self.pg:
+            sql = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "supabase_schema.sql"), encoding="utf8").read()
+            sql = "\n".join(l for l in sql.splitlines() if not l.strip().startswith("--"))
+            for stmt in sql.split(";"):
+                if stmt.strip():
+                    self.raw.execute(stmt)
+        else:
+            self.raw.executescript(SCHEMA)
+        self.raw.commit()
+
+
 def connect():
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-    c = sqlite3.connect(DB_PATH, check_same_thread=False, timeout=30)
-    c.row_factory = sqlite3.Row
-    c.execute("PRAGMA foreign_keys=ON")
-    return c
+    return Conn()
+
+
+# errors that mean 'the connection to the database was lost' (e.g. Supabase closed an idle connection)
+DB_ERRORS = (psycopg.OperationalError, psycopg.InterfaceError) if psycopg else ()
 
 
 def hash_pw(pw, salt):
@@ -66,7 +157,7 @@ def hash_pw(pw, salt):
 
 
 def init_db(db):
-    db.executescript(SCHEMA)
+    db.init_schema()
     for k, v in DEFAULT_SETTINGS.items():
         db.execute("INSERT OR IGNORE INTO settings VALUES(?,?)", (k, v))
     for i, (code, en, kind) in enumerate(DEFAULT_STATUSES):
@@ -77,8 +168,17 @@ def init_db(db):
     db.commit()
 
 
+_CACHE = {}
+
+
+def invalidate_cache():
+    _CACHE.clear()
+
+
 def settings(db):
-    return {r["key"]: r["value"] for r in db.execute("SELECT key,value FROM settings")}
+    if "settings" not in _CACHE:
+        _CACHE["settings"] = {r["key"]: r["value"] for r in db.execute("SELECT key,value FROM settings")}
+    return dict(_CACHE["settings"])
 
 
 # ---------------------------------------------------------------- time helpers
@@ -129,19 +229,23 @@ def day_calc(status_kind, tin, tout, day_hours):
 
 
 def kinds(db):
-    return {r["code"]: r["kind"] for r in db.execute("SELECT code,kind FROM statuses")}
+    if "kinds" not in _CACHE:
+        _CACHE["kinds"] = {r["code"]: r["kind"] for r in db.execute("SELECT code,kind FROM statuses")}
+    return dict(_CACHE["kinds"])
 
 
-def timesheet(db, emp_id, start, end):
+def timesheet(db, emp_id, start, end, rows=None, with_projects=True):
     st = settings(db)
     dh = float(st["day_hours"])
     kmap = kinds(db)
-    rows = {r["date"]: dict(r) for r in db.execute(
-        "SELECT * FROM entries WHERE emp_id=? AND date BETWEEN ? AND ?", (emp_id, start.isoformat(), end.isoformat()))}
+    if rows is None:
+        rows = {r["date"]: dict(r) for r in db.execute(
+            "SELECT * FROM entries WHERE emp_id=? AND date BETWEEN ? AND ?", (emp_id, start.isoformat(), end.isoformat()))}
     ph = {}
-    for r in db.execute("SELECT date,project_id,hours FROM project_hours WHERE emp_id=? AND date BETWEEN ? AND ?",
-                        (emp_id, start.isoformat(), end.isoformat())):
-        ph.setdefault(r["date"], {})[str(r["project_id"])] = r["hours"]
+    if with_projects:
+        for r in db.execute("SELECT date,project_id,hours FROM project_hours WHERE emp_id=? AND date BETWEEN ? AND ?",
+                            (emp_id, start.isoformat(), end.isoformat())):
+            ph.setdefault(r["date"], {})[str(r["project_id"])] = r["hours"]
     out = []
     d = start
     while d <= end:
@@ -156,14 +260,15 @@ def timesheet(db, emp_id, start, end):
     return out
 
 
-def pay_for(db, emp, month):
-    h = db.execute("SELECT salary,health FROM pay_history WHERE emp_id=? AND month<=? ORDER BY month DESC LIMIT 1",
-                   (emp["id"], month)).fetchone()
-    if h:
-        return h["salary"], h["health"]
-    if db.execute("SELECT 1 FROM pay_history WHERE emp_id=?", (emp["id"],)).fetchone():
-        return 0.0, 0.0  # has pay history, but none yet for this month
-    return emp["salary"], emp["health"]
+def pay_for(hist, emp, month):
+    """hist: {emp_id: [(month, salary, health), ...] sorted by month}."""
+    rows = hist.get(emp["id"])
+    if not rows:
+        return emp["salary"], emp["health"]
+    before = [r for r in rows if r[0] <= month]
+    if before:
+        return before[-1][1], before[-1][2]
+    return 0.0, 0.0  # has pay history, but none yet for this month
 
 
 def payroll(db, month):
@@ -173,13 +278,20 @@ def payroll(db, month):
     adj = {}
     for a in db.execute("SELECT * FROM adjustments WHERE month=? ORDER BY id", (month,)):
         adj.setdefault(a["emp_id"], []).append(dict(a))
+    # a few bulk queries instead of several per employee (matters when the database is remote)
+    by_emp = {}
+    for r in db.execute("SELECT * FROM entries WHERE date BETWEEN ? AND ?", (start.isoformat(), end.isoformat())):
+        by_emp.setdefault(r["emp_id"], {})[r["date"]] = dict(r)
+    hist = {}
+    for r in db.execute("SELECT emp_id,month,salary,health FROM pay_history ORDER BY month"):
+        hist.setdefault(r["emp_id"], []).append((r["month"], r["salary"], r["health"]))
     res = []
-    for emp in db.execute("SELECT * FROM employees ORDER BY active DESC, name"):
-        ts = timesheet(db, emp["id"], start, end)
+    for emp in db.execute("SELECT * FROM employees ORDER BY active DESC, name").fetchall():
+        ts = timesheet(db, emp["id"], start, end, rows=by_emp.get(emp["id"], {}), with_projects=False)
         has_data = any(t["status"] for t in ts)
         if not emp["active"] and not has_data:
             continue
-        salary, health = pay_for(db, emp, month)
+        salary, health = pay_for(hist, emp, month)
         if not has_data and not salary:
             continue
         hrs = sum(t["hours"] for t in ts)
@@ -260,6 +372,7 @@ def import_timesheet(db, data, only_data_after=None):
                     db.execute("INSERT INTO projects(name) VALUES(?)", (str(pn).strip(),))
                     row = db.execute("SELECT id FROM projects WHERE name=?", (str(pn).strip(),)).fetchone()
                 proj_cols[c] = row["id"]
+        entry_rows, ph_rows = [], []
         for r in range(14, ws.max_row + 1):
             d = ws.cell(r, 2).value
             if not isinstance(d, (dt.datetime, dt.date)):
@@ -273,15 +386,19 @@ def import_timesheet(db, data, only_data_after=None):
                 db.execute("INSERT INTO statuses VALUES(?,?,?,?)", (status, status, "work", 99))
                 known.add(status)
                 stats["new_statuses"].append(status)
-            db.execute("INSERT OR REPLACE INTO entries(emp_id,date,status,time_in,time_out) VALUES(?,?,?,?,?)",
-                       (eid, d.isoformat(), status, _tstr(ws.cell(r, 5).value), _tstr(ws.cell(r, 6).value)))
+            entry_rows.append((eid, d.isoformat(), status, _tstr(ws.cell(r, 5).value), _tstr(ws.cell(r, 6).value)))
             stats["entries"] += 1
             for c, pid in proj_cols.items():
                 h = _hours(ws.cell(r, c).value)
                 if h > 0:
-                    db.execute("INSERT OR REPLACE INTO project_hours VALUES(?,?,?,?)", (eid, d.isoformat(), pid, round(h, 2)))
+                    ph_rows.append((eid, d.isoformat(), pid, round(h, 2)))
                     stats["project_rows"] += 1
+        if entry_rows:  # batched: far fewer round trips to a remote database
+            db.executemany("INSERT OR REPLACE INTO entries(emp_id,date,status,time_in,time_out) VALUES(?,?,?,?,?)", entry_rows)
+        if ph_rows:
+            db.executemany("INSERT OR REPLACE INTO project_hours VALUES(?,?,?,?)", ph_rows)
     db.commit()
+    invalidate_cache()
     return stats
 
 

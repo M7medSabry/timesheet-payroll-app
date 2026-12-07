@@ -63,8 +63,10 @@ class H(BaseHTTPRequestHandler):
         return SESSIONS.get(t.value) if t else None
 
     def body(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        return self.rfile.read(n) if n else b""
+        if not hasattr(self, "_body"):
+            n = int(self.headers.get("Content-Length") or 0)
+            self._body = self.rfile.read(n) if n else b""
+        return self._body
 
     def json_body(self):
         try:
@@ -78,16 +80,28 @@ class H(BaseHTTPRequestHandler):
         try:
             if u.path.startswith("/api/"):
                 with LOCK:
-                    self.api(method, u.path[5:], q)
+                    try:
+                        self.api(method, u.path[5:], q)
+                    except core.DB_ERRORS:  # connection dropped: reconnect and retry once
+                        DB.reconnect()
+                        self.api(method, u.path[5:], q)
+                    DB.commit()  # ends the read transaction (writes already committed)
             elif method == "GET":
                 self.static(u.path)
             else:
                 raise Err(405, "method not allowed")
         except Err as e:
+            self.rollback_quietly()
             self.send(e.code, {"error": e.msg})
         except Exception as e:  # noqa
-            DB.rollback()
+            self.rollback_quietly()
             self.send(500, {"error": f"server error: {e}"})
+
+    def rollback_quietly(self):
+        try:
+            DB.rollback()
+        except Exception:
+            pass
 
     do_GET = lambda s: s.handle_any("GET")
     do_POST = lambda s: s.handle_any("POST")
@@ -164,6 +178,7 @@ class H(BaseHTTPRequestHandler):
                     db.execute("INSERT INTO employees(name,salary,health,std_hours,active) VALUES(?,?,?,?,1)",
                                (name, float(b.get("salary") or 0), float(b.get("health") or 0), b.get("std_hours") or None))
                 except Exception:
+                    DB.rollback()
                     raise Err(400, "employee name already exists")
                 eid = db.execute("SELECT id FROM employees WHERE name=?", (name,)).fetchone()["id"]
                 login = None
@@ -198,6 +213,7 @@ class H(BaseHTTPRequestHandler):
                 try:
                     db.execute("INSERT INTO projects(name) VALUES(?)", (str(b.get("name", "")).strip(),))
                 except Exception:
+                    DB.rollback()
                     raise Err(400, "project name missing or already exists")
             elif m == "PUT":
                 db.execute("UPDATE projects SET name=?,active=? WHERE id=?",
@@ -302,6 +318,7 @@ class H(BaseHTTPRequestHandler):
                     if s.get("kind") in ("work", "leave", "off", "absent"):
                         db.execute("UPDATE statuses SET kind=?,label_en=? WHERE code=?", (s["kind"], s.get("label_en", ""), s["code"]))
                 db.commit()
+                core.invalidate_cache()
             return self.send(200, core.settings(db))
         if route == "users":
             self.need("admin")
@@ -315,6 +332,7 @@ class H(BaseHTTPRequestHandler):
                 try:
                     new_user(b["username"].strip(), b["password"], b["role"], b.get("emp_id") or None)
                 except Exception:
+                    DB.rollback()
                     raise Err(400, "username already exists")
                 return self.send(200, {"ok": True})
             if m == "DELETE":
@@ -353,5 +371,7 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", sys.argv[1] if len(sys.argv) > 1 else 8000))
     host = os.environ.get("HOST", "127.0.0.1")
+    where = "Supabase/Postgres (DATABASE_URL)" if core.DATABASE_URL else f"SQLite file {core.DB_PATH}"
+    print(f"Database: {where}")
     print(f"Timesheet app running at http://{host}:{port}   (first login: admin / admin - change it!)")
     ThreadingHTTPServer((host, port), H).serve_forever()

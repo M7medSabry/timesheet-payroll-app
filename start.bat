@@ -2,6 +2,8 @@
 cd /d "%~dp0"
 set HOST=0.0.0.0
 set PORT=8000
+rem Optional: put your Supabase connection string on one line in database_url.txt to use Supabase instead of the local file
+if exist database_url.txt set /p DATABASE_URL=<database_url.txt
 echo ==========================================================
 echo  Timesheet and Payroll
 echo  On this PC:        http://localhost:%PORT%

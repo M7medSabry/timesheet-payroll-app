@@ -1,0 +1,2 @@
+openpyxl
+psycopg[binary]   # only needed when using Supabase / Postgres (DATABASE_URL)

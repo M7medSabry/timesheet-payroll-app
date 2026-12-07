@@ -27,3 +27,23 @@ For internet access put it behind HTTPS (e.g. Caddy/nginx reverse proxy); the ap
 
 ## Easy start on Windows
 Double-click `start.bat` (starts the server, opens the browser and prints the address other PCs on your network can use, e.g. `http://192.168.1.20:8000`; only the server PC needs the files). To start with Windows, put a shortcut to it in the folder opened by `Win+R` > `shell:startup`.
+
+## Using Supabase (online Postgres database) instead of the local file
+By default data is stored in `data/timesheet.db`. To store it in Supabase instead:
+
+1. In Supabase open your project -> **Connect** -> **Session pooler** and copy the connection string
+   (`postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@...pooler.supabase.com:5432/postgres`).
+   Use the *Session pooler* (works over IPv4, which most office networks need), not the "Direct connection".
+   Set/reset the database password under Project Settings -> Database. If the password has special characters
+   (`@ : / # ?`) URL-encode them (e.g. `@` -> `%40`).
+2. On the server PC: `pip install "psycopg[binary]"`
+3. Save the connection string, on one line, in a file named `database_url.txt` next to `start.bat`
+   (it is git-ignored - never commit it, it contains the password). `start.bat` picks it up automatically.
+   Or set it manually: `set DATABASE_URL=postgresql://...` then `python server.py`.
+4. Start the app. The window shows `Database: Supabase/Postgres`. The tables are created automatically
+   (`supabase_schema.sql`, row-level security on, so salaries are not readable through Supabase's public API).
+5. Existing data: either re-import your Excel files in Admin > Import, or copy the local database up once with
+   `python migrate_to_supabase.py` (with `DATABASE_URL` set; the Supabase database must still be empty).
+
+Remove `database_url.txt` to go back to the local file. Back-ups: Supabase keeps daily backups on paid plans;
+on the free plan export regularly (Dashboard -> Database -> Backups, or `pg_dump`).
