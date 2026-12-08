@@ -94,7 +94,7 @@ const T = {
   otMult:"Overtime multiplier",cycle:"Payroll month starts on day (1 = calendar month)",lockThrough:"Lock entries up to (employees can't edit; HR can)",company:"Company name",
   statusRules:"Status rules",kWork:"Work – hours from in/out",kLeave:"Paid day (counts a standard day)",kOff:"Weekly day off (hours worked = overtime)",kAbsent:"Unpaid (deducted)",
   noLib:"The Excel library did not load. Check your internet connection and reload.",notAllowed:"You are not allowed to do this.",lang:"العربية",addEmp:"Add employee",
-  confirm:"Are you sure?",edit:"Edit",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
+  confirm:"Are you sure?",edit:"Edit",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
   importDone:"Import finished",allEmp:"Everyone",lockedUser:"locked",newUser:"Add a user",reset:"Reset PIN & link",
   formula:"Net = Salary + Health + Overtime pay − Absence deduction + Credits − Advances & deductions"},
  ar:{app:"الحضور والرواتب",overview:"نظرة عامة",timesheet:"سجل الحضور",payroll:"الرواتب",report:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",account:"حسابي",
@@ -111,7 +111,7 @@ const T = {
   otMult:"معامل الإضافي",cycle:"يبدأ شهر الرواتب في اليوم (1 = شهر ميلادي)",lockThrough:"قفل التسجيلات حتى (لا يعدّلها الموظف؛ والموارد البشرية تعدّل)",company:"اسم الشركة",
   statusRules:"قواعد الحالات",kWork:"عمل – الساعات من الحضور والانصراف",kLeave:"يوم مدفوع (يحتسب يوماً قياسياً)",kOff:"عطلة أسبوعية (ساعات العمل = إضافي)",kAbsent:"غير مدفوع (يُخصم)",
   noLib:"تعذّر تحميل مكتبة Excel. تأكد من الإنترنت وأعد تحميل الصفحة.",notAllowed:"غير مسموح لك بهذا الإجراء.",lang:"English",addEmp:"إضافة موظف",
-  confirm:"هل أنت متأكد؟",edit:"تعديل",delEmp:"حذف هذا الموظف وجميع سجلات الحضور والمشاريع والرواتب الخاصة به ودخوله؟ لا يمكن التراجع.",delUser:"حذف هذا المستخدم؟",
+  confirm:"هل أنت متأكد؟",edit:"تعديل",forgot:"نسيت الرقم السري؟",forgotText:"اطلب من المدير أو الموارد البشرية إعادة تعيينه. سيعطونك رقماً سرياً جديداً أو رابطاً شخصياً، ثم تختار رقمك السري بعد الدخول.",unlock:"فتح القفل",unlocked:"تم فتح الحساب",delEmp:"حذف هذا الموظف وجميع سجلات الحضور والمشاريع والرواتب الخاصة به ودخوله؟ لا يمكن التراجع.",delUser:"حذف هذا المستخدم؟",
   importDone:"اكتمل الاستيراد",allEmp:"الجميع",lockedUser:"مقفل",newUser:"إضافة مستخدم",reset:"إعادة تعيين الرقم السري والرابط",
   formula:"الصافي = الراتب + الصحي + أجر الإضافي − خصم الغياب + الدائن − السلف والخصومات"}
 };
@@ -246,7 +246,7 @@ function renderLogin(){
    <form id="f" style="display:flex;flex-direction:column;gap:10px"><input id="u" placeholder="${t("name")}" autocomplete="username" required>
    <input id="p" type="password" placeholder="${t("pin")}" autocomplete="current-password" required>
    <div class="err" id="e">${esc(flashError)}</div><button class="btn" id="go">${t("signin")}</button></form>
-   <button class="btn ghost" id="lg" type="button">${t("lang")}</button></div></div>`;
+   <details><summary>${t("forgot")}</summary><p class="muted">${t("forgotText")}</p></details><button class="btn ghost" id="lg" type="button">${t("lang")}</button></div></div>`;
   flashError="";
   $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
   $("#f").onsubmit=async e=>{
@@ -432,7 +432,7 @@ async function vAdmin(){
      <td><select data-k="kind">${["work","leave","off","absent"].map(k=>`<option value="${k}" ${k===x.kind?"selected":""}>${kindLabel(k)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></details>
     <p><button class="btn" id="ss">${t("save")}</button></p></div>
    <div class="card"><h3>${t("users")}</h3><div class="tw"><table><tbody>${users.map(u=>`<tr><td>${esc(u.username)}</td><td>${u.role}</td><td>${esc(u.emp||"")}</td><td>${u.locked?`<span class="tag warn">${t("lockedUser")}</span>`:""}</td>
-     <td><button class="btn ghost" data-eu="${u.id}">${t("edit")}</button> <button class="btn ghost" data-reset="${u.id}">${t("reset")}</button> ${u.id===ME.user.id?"":`<button class="btn ghost" data-du="${u.id}">${t("del")}</button>`}</td></tr>`).join("")}</tbody></table></div>
+     <td>${u.locked?`<button class="btn" data-ul="${u.id}">${t("unlock")}</button> `:""}<button class="btn ghost" data-eu="${u.id}">${t("edit")}</button> <button class="btn ghost" data-reset="${u.id}">${t("reset")}</button> ${u.id===ME.user.id?"":`<button class="btn ghost" data-du="${u.id}">${t("del")}</button>`}</td></tr>`).join("")}</tbody></table></div>
     <h3 style="margin-top:14px">${t("newUser")}</h3><form class="form" id="uf"><label>${t("username")}<input id="uu" required></label><label>${t("role")}<select id="ur"><option>admin</option><option>hr</option><option>employee</option></select></label>
     <label>${t("employee")}<select id="ue"><option value=""></option>${ME.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select></label><button class="btn">${t("add")}</button></form></div>
    <div class="card"><h3>${t("import")}</h3><div class="form"><label>${t("tsFile")}<input type="file" id="f1" accept=".xlsx,.xlsm"></label><button class="btn" data-imp="ts">${t("upload")}</button></div><br>
@@ -442,6 +442,7 @@ async function vAdmin(){
     try{await api("app_settings_save",{p_settings:b,p_statuses:st});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}};
   $("#uf").onsubmit=async e=>{e.preventDefault();try{showCreds(await api("app_user_save",{p_data:{username:$("#uu").value,role:$("#ur").value,emp_id:$("#ue").value||null}}));vAdmin()}catch(x){toast(x.message,true)}};
   document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{try{showCreds(await api("app_user_reset",{p_id:+b.dataset.reset}));vAdmin()}catch(x){toast(x.message,true)}});
+  document.querySelectorAll("[data-ul]").forEach(b=>b.onclick=async()=>{try{await api("app_user_unlock",{p_id:+b.dataset.ul});toast("✓ "+t("unlocked"));vAdmin()}catch(x){toast(x.message,true)}});
   document.querySelectorAll("[data-eu]").forEach(b=>b.onclick=()=>{
     const u=users.find(x=>x.id===+b.dataset.eu),{d,close}=modal(`<h2>${t("edit")} — ${esc(u.username)}</h2><form class="form" id="ef"><label>${t("username")}<input id="eun" value="${esc(u.username)}" required></label>
      <label>${t("role")}<select id="er">${["admin","hr","employee"].map(r=>`<option ${r===u.role?"selected":""}>${r}</option>`).join("")}</select></label>
