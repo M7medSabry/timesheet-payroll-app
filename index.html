@@ -94,9 +94,9 @@ const T = {
   otMult:"Overtime multiplier",cycle:"Payroll month starts on day (1 = calendar month)",lockThrough:"Lock entries up to (employees can't edit; HR can)",company:"Company name",
   statusRules:"Status rules",kWork:"Work – hours from in/out",kLeave:"Paid day (counts a standard day)",kOff:"Weekly day off (hours worked = overtime)",kAbsent:"Unpaid (deducted)",
   noLib:"The Excel library did not load. Check your internet connection and reload.",notAllowed:"You are not allowed to do this.",lang:"العربية",addEmp:"Add employee",
-  confirm:"Are you sure?",edit:"Edit",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
+  confirm:"Are you sure?",edit:"Edit",carry:"Carried over",payable:"Payable",paid:"Paid",remaining:"Remaining",pay:"Payment",payNote:"Whatever is not paid now is added to next month as a credit.",payFull:"Pay in full",clearPay:"Clear payment",stale:"Payroll changed after this payment was recorded. Save the payment again to refresh what carries forward.",unpaidPrev:"Unpaid balance from the previous month is included.",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
   importDone:"Import finished",allEmp:"Everyone",lockedUser:"locked",newUser:"Add a user",reset:"Reset PIN & link",
-  formula:"Net = Salary + Health + Overtime pay − Absence deduction + Credits − Advances & deductions"},
+  formula:"Net = Salary + Health + Overtime pay − Absence deduction + Credits − Advances & deductions. Payable = Net + amount carried over from last month. Remaining = Payable − Paid."},
  ar:{app:"الحضور والرواتب",overview:"نظرة عامة",timesheet:"سجل الحضور",payroll:"الرواتب",report:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",account:"حسابي",
   signin:"دخول",name:"الاسم",pin:"الرقم السري",signout:"خروج",wrong:"الاسم أو الرقم السري غير صحيح",hello:"أهلاً",month:"شهر الرواتب",employee:"الموظف",date:"التاريخ",day:"اليوم",status:"الحالة",in:"الحضور",out:"الانصراف",
   hours:"الساعات",ot:"إضافي",total:"الإجمالي",saved:"تم الحفظ",export:"تصدير Excel",fillProj:"املأ الأيام بدون ساعات مشروع على:",apply:"تطبيق",salary:"الراتب",health:"صحي",rate:"سعر الساعة",
@@ -111,9 +111,9 @@ const T = {
   otMult:"معامل الإضافي",cycle:"يبدأ شهر الرواتب في اليوم (1 = شهر ميلادي)",lockThrough:"قفل التسجيلات حتى (لا يعدّلها الموظف؛ والموارد البشرية تعدّل)",company:"اسم الشركة",
   statusRules:"قواعد الحالات",kWork:"عمل – الساعات من الحضور والانصراف",kLeave:"يوم مدفوع (يحتسب يوماً قياسياً)",kOff:"عطلة أسبوعية (ساعات العمل = إضافي)",kAbsent:"غير مدفوع (يُخصم)",
   noLib:"تعذّر تحميل مكتبة Excel. تأكد من الإنترنت وأعد تحميل الصفحة.",notAllowed:"غير مسموح لك بهذا الإجراء.",lang:"English",addEmp:"إضافة موظف",
-  confirm:"هل أنت متأكد؟",edit:"تعديل",forgot:"نسيت الرقم السري؟",forgotText:"اطلب من المدير أو الموارد البشرية إعادة تعيينه. سيعطونك رقماً سرياً جديداً أو رابطاً شخصياً، ثم تختار رقمك السري بعد الدخول.",unlock:"فتح القفل",unlocked:"تم فتح الحساب",delEmp:"حذف هذا الموظف وجميع سجلات الحضور والمشاريع والرواتب الخاصة به ودخوله؟ لا يمكن التراجع.",delUser:"حذف هذا المستخدم؟",
+  confirm:"هل أنت متأكد؟",edit:"تعديل",carry:"مرحّل",payable:"المستحق",paid:"المدفوع",remaining:"المتبقي",pay:"الدفع",payNote:"أي مبلغ لم يُدفع الآن يُضاف إلى الشهر التالي كدائن.",payFull:"دفع كامل",clearPay:"مسح الدفعة",stale:"تغيّر كشف الراتب بعد تسجيل هذه الدفعة. احفظ الدفعة مرة أخرى لتحديث المبلغ المرحّل.",unpaidPrev:"يشمل الرصيد غير المدفوع من الشهر السابق.",forgot:"نسيت الرقم السري؟",forgotText:"اطلب من المدير أو الموارد البشرية إعادة تعيينه. سيعطونك رقماً سرياً جديداً أو رابطاً شخصياً، ثم تختار رقمك السري بعد الدخول.",unlock:"فتح القفل",unlocked:"تم فتح الحساب",delEmp:"حذف هذا الموظف وجميع سجلات الحضور والمشاريع والرواتب الخاصة به ودخوله؟ لا يمكن التراجع.",delUser:"حذف هذا المستخدم؟",
   importDone:"اكتمل الاستيراد",allEmp:"الجميع",lockedUser:"مقفل",newUser:"إضافة مستخدم",reset:"إعادة تعيين الرقم السري والرابط",
-  formula:"الصافي = الراتب + الصحي + أجر الإضافي − خصم الغياب + الدائن − السلف والخصومات"}
+  formula:"الصافي = الراتب + الصحي + أجر الإضافي − خصم الغياب + الدائن − السلف والخصومات. المستحق = الصافي + المرحّل من الشهر السابق. المتبقي = المستحق − المدفوع."}
 };
 const DAYS_AR={Mon:"الإثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت",Sun:"الأحد"};
 let lang="en";
@@ -167,6 +167,8 @@ const Calc={
     const byEmp={};data.entries.forEach(e=>{(byEmp[e.emp_id]=byEmp[e.emp_id]||{})[e.date]=e});
     const hist={};data.pay_history.slice().sort((a,b)=>a.month<b.month?-1:1).forEach(h=>{(hist[h.emp_id]=hist[h.emp_id]||[]).push(h)});
     const adj={};data.adjustments.forEach(a=>{(adj[a.emp_id]=adj[a.emp_id]||[]).push(a)});
+    const pays={},prevM=(()=>{const y=+month.slice(0,4),m=+month.slice(5,7);return m>1?`${y}-${pad(m-1)}`:`${y-1}-12`})();
+    (data.payments||[]).forEach(x=>{pays[x.emp_id+"|"+x.month]=x});
     const rows=[];
     data.employees.slice().sort((a,b)=>(b.active-a.active)||a.name.localeCompare(b.name,"en")).forEach(emp=>{
       let hrs=0,ot=0,credit=0,absent=0,has=false;
@@ -176,15 +178,18 @@ const Calc={
         has=true;const c=Calc.dayCalc(kmap[e.status],e.time_in,e.time_out,dh);
         hrs+=c.hours;ot+=c.overtime;credit+=c.credit;absent+=c.absent;
       }
-      if(!emp.active&&!has)return;
+      const pp=pays[emp.id+"|"+prevM],carry=pp?Math.round((pp.payable-pp.paid)*100)/100:0;
+      if(!emp.active&&!has&&!carry)return;
       const[salary,health]=Calc.payFor(hist,emp,month);
-      if(!has&&!salary)return;
+      if(!has&&!salary&&!carry)return;
       const sh=emp.std_hours||std,rate=sh?salary/sh:0,otPay=ot*rate*mult,absDed=absent*dh*rate;
       const list=adj[emp.id]||[];
       const cr=list.filter(a=>a.kind==="credit").reduce((s,a)=>s+a.amount,0);
       const de=list.filter(a=>a.kind!=="credit").reduce((s,a)=>s+a.amount,0);
       rows.push({emp_id:emp.id,name:emp.name,active:emp.active,salary,health,std_hours:sh,hours:hrs,leave_credit:credit,overtime:ot,absent_days:absent,rate,
         overtime_pay:otPay,absence_deduction:absDed,credits:cr,debits:de,net:salary+health+otPay-absDed+cr-de,adjustments:list,has_data:has});
+      const r=rows[rows.length-1],cp=pays[emp.id+"|"+month];r.carry=carry;r.payable=Math.round((r.net+carry)*100)/100;
+      r.paid=cp?cp.paid:null;r.pay_note=cp?cp.note:"";r.remaining=cp?Math.round((r.payable-cp.paid)*100)/100:null;r.stale=!!cp&&Math.abs(cp.payable-r.payable)>0.01;
     });
     return{month,start,end,rows};
   }
@@ -361,14 +366,28 @@ async function fillProjects(){
 async function vPayroll(){
   const p=await loadPay(),rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0),st=staff();
   $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(p.start)} → ${isoDate(p.end)}</span><span class="sp"></span>${st?`<button class="btn" id="xl">${t("export")}</button>`:""}</div>
-   <div class="tw"><table><thead><tr><th>${t("employee")}</th><th class="n">${t("salary")}</th><th class="n">${t("health")}</th><th class="n">${t("worked")}</th><th class="n">${t("leave")}</th><th class="n">${t("ot")}</th><th class="n">${t("rate")}</th><th class="n">${t("otPay")}</th><th class="n">${t("absent")}</th><th class="n">${t("absDed")}</th><th class="n">${t("credits")}</th><th class="n">${t("debits")}</th><th class="n">${t("net")}</th>${st?"<th></th>":""}</tr></thead><tbody>
-   ${rows.map(r=>`<tr><td>${esc(r.name)}${r.active?"":` <span class="tag">off</span>`}</td><td class="n">${fmt(r.salary,0)}</td><td class="n">${fmt(r.health,0)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.leave_credit)}</td><td class="n">${fmt(r.overtime)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(r.overtime_pay)}</td><td class="n">${r.absent_days}</td><td class="n neg">${r.absence_deduction?"−"+fmt(r.absence_deduction):""}</td><td class="n pos">${r.credits?fmt(r.credits):""}</td><td class="n neg">${r.debits?"−"+fmt(r.debits):""}</td><td class="n"><b>${fmt(r.net)}</b></td>
-    ${st?`<td><button class="btn ghost" data-adj="${r.emp_id}">${t("adj")}${r.adjustments.length?` (${r.adjustments.length})`:""}</button></td>`:""}</tr>`).join("")||`<tr><td colspan="14" class="muted">${t("none")}</td></tr>`}
-   ${st&&rows.length?`<tr class="tot"><td>${t("total")}</td><td class="n">${fmt(sum("salary"),0)}</td><td class="n">${fmt(sum("health"),0)}</td><td class="n">${fmt(sum("hours"))}</td><td class="n">${fmt(sum("leave_credit"))}</td><td class="n">${fmt(sum("overtime"))}</td><td></td><td class="n">${fmt(sum("overtime_pay"))}</td><td class="n">${sum("absent_days")}</td><td class="n">${fmt(sum("absence_deduction"))}</td><td class="n">${fmt(sum("credits"))}</td><td class="n">${fmt(sum("debits"))}</td><td class="n">${fmt(sum("net"))}</td><td></td></tr>`:""}
+   <div class="tw"><table><thead><tr><th>${t("employee")}</th><th class="n">${t("salary")}</th><th class="n">${t("health")}</th><th class="n">${t("worked")}</th><th class="n">${t("leave")}</th><th class="n">${t("ot")}</th><th class="n">${t("rate")}</th><th class="n">${t("otPay")}</th><th class="n">${t("absent")}</th><th class="n">${t("absDed")}</th><th class="n">${t("credits")}</th><th class="n">${t("debits")}</th><th class="n">${t("net")}</th><th class="n">${t("carry")}</th><th class="n">${t("payable")}</th><th class="n">${t("paid")}</th><th class="n">${t("remaining")}</th>${st?"<th></th>":""}</tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.name)}${r.active?"":` <span class="tag">off</span>`}</td><td class="n">${fmt(r.salary,0)}</td><td class="n">${fmt(r.health,0)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.leave_credit)}</td><td class="n">${fmt(r.overtime)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(r.overtime_pay)}</td><td class="n">${r.absent_days}</td><td class="n neg">${r.absence_deduction?"−"+fmt(r.absence_deduction):""}</td><td class="n pos">${r.credits?fmt(r.credits):""}</td><td class="n neg">${r.debits?"−"+fmt(r.debits):""}</td><td class="n"><b>${fmt(r.net)}</b></td><td class="n ${r.carry>0?"pos":r.carry<0?"neg":""}">${r.carry?fmt(r.carry):""}</td><td class="n"><b>${fmt(r.payable)}</b></td><td class="n">${r.paid==null?"":fmt(r.paid)}${r.stale?` <span class="tag warn" title="${esc(t("stale"))}">!</span>`:""}</td><td class="n ${r.remaining>0?"neg":""}">${r.remaining==null?"":fmt(r.remaining)}</td>
+    ${st?`<td style="white-space:nowrap"><button class="btn ghost" data-pay="${r.emp_id}">${t("pay")}</button> <button class="btn ghost" data-adj="${r.emp_id}">${t("adj")}${r.adjustments.length?` (${r.adjustments.length})`:""}</button></td>`:""}</tr>`).join("")||`<tr><td colspan="18" class="muted">${t("none")}</td></tr>`}
+   ${st&&rows.length?`<tr class="tot"><td>${t("total")}</td><td class="n">${fmt(sum("salary"),0)}</td><td class="n">${fmt(sum("health"),0)}</td><td class="n">${fmt(sum("hours"))}</td><td class="n">${fmt(sum("leave_credit"))}</td><td class="n">${fmt(sum("overtime"))}</td><td></td><td class="n">${fmt(sum("overtime_pay"))}</td><td class="n">${sum("absent_days")}</td><td class="n">${fmt(sum("absence_deduction"))}</td><td class="n">${fmt(sum("credits"))}</td><td class="n">${fmt(sum("debits"))}</td><td class="n">${fmt(sum("net"))}</td><td class="n">${fmt(sum("carry"))}</td><td class="n">${fmt(sum("payable"))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+(r.paid||0),0))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+(r.remaining||0),0))}</td><td></td></tr>`:""}
    </tbody></table></div><p class="muted">${t("formula")}</p></div>`;
   bindBar(vPayroll);
+  document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>payDrawer(+b.dataset.pay));
   document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>adjDrawer(+b.dataset.adj));
   if(st&&$("#xl"))$("#xl").onclick=()=>exportPayroll(p);
+}
+function payDrawer(eid){
+  const r=S.pay.rows.find(x=>x.emp_id===eid);
+  const {d,close}=modal(`<h2>${t("pay")} — ${esc(r.name)}</h2>
+   <table><tbody><tr><td>${t("net")}</td><td class="n">${fmt(r.net)}</td></tr><tr><td>${t("carry")}</td><td class="n">${fmt(r.carry)}</td></tr><tr class="tot"><td>${t("payable")}</td><td class="n">${fmt(r.payable)}</td></tr></tbody></table>
+   ${r.carry?`<p class="muted">${t("unpaidPrev")}</p>`:""}${r.stale?`<p class="err">${t("stale")}</p>`:""}
+   <form class="form" id="pf"><label>${t("paid")}<input id="pa" type="number" step="0.01" min="0" value="${r.paid==null?r.payable:r.paid}" required></label><label>${t("note")}<input id="pn" value="${esc(r.pay_note)}"></label>
+   <button class="btn">${t("save")}</button><button class="btn ghost" type="button" id="pfull">${t("payFull")}</button></form>
+   <p class="muted">${t("payNote")}</p><div id="rem" class="muted"></div>${r.paid==null?"":`<button class="btn bad" id="pclr">${t("clearPay")}</button>`}<button class="btn ghost" data-close>×</button>`);
+  const upd=()=>{d.querySelector("#rem").textContent=`${t("remaining")}: ${fmt(r.payable-(+d.querySelector("#pa").value||0))}`};upd();
+  d.querySelector("#pa").oninput=upd;d.querySelector("#pfull").onclick=()=>{d.querySelector("#pa").value=r.payable;upd()};
+  d.querySelector("#pf").onsubmit=async e=>{e.preventDefault();try{await api("app_payment_save",{p_emp:eid,p_month:S.month,p_payable:r.payable,p_paid:+d.querySelector("#pa").value,p_note:d.querySelector("#pn").value});close();vPayroll()}catch(x){toast(x.message,true)}};
+  const c=d.querySelector("#pclr");if(c)c.onclick=async()=>{try{await api("app_payment_save",{p_emp:eid,p_month:S.month,p_payable:0,p_paid:null});close();vPayroll()}catch(x){toast(x.message,true)}};
 }
 function adjDrawer(eid){
   const r=S.pay.rows.find(x=>x.emp_id===eid);
@@ -467,13 +486,13 @@ function exportTimesheet(days,projs,calc){
 }
 function exportPayroll(p){
   if(!needXlsx())return;const dh=ME.settings.day_hours,mult=ME.settings.ot_mult;
-  const hdr=["Employee","Salary","Health","Worked hrs","Leave credit hrs","Overtime hrs","Hourly rate","Overtime pay","Absent days","Absence deduction","Credits","Debits/advances","Net salary"];
+  const hdr=["Employee","Salary","Health","Worked hrs","Leave credit hrs","Overtime hrs","Hourly rate","Overtime pay","Absent days","Absence deduction","Credits","Debits/advances","Net salary","Carried over","Payable","Paid","Remaining"];
   const aoa=[[`Payroll ${p.month} (${isoDate(p.start)} to ${isoDate(p.end)})`],hdr];
-  p.rows.forEach(r=>aoa.push([r.name,r.salary,r.health,+r.hours.toFixed(4),r.leave_credit,+r.overtime.toFixed(4),null,null,r.absent_days,null,r.credits,r.debits,null]));
+  p.rows.forEach(r=>aoa.push([r.name,r.salary,r.health,+r.hours.toFixed(4),r.leave_credit,+r.overtime.toFixed(4),null,null,r.absent_days,null,r.credits,r.debits,null,r.carry,null,r.paid,null]));
   const ws=XLSX.utils.aoa_to_sheet(aoa),first=3,last=first+p.rows.length-1,F=(a,f)=>{ws[a]={t:"n",f}};
-  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,`I${n}*${dh}*G${n}`);F(`M${n}`,`B${n}+C${n}+H${n}-J${n}+K${n}-L${n}`)});
-  ws[`A${last+1}`]={t:"s",v:"Total"};"BCDEFHIJKLM".split("").forEach(c=>F(`${c}${last+1}`,`SUM(${c}${first}:${c}${last})`));
-  ws["!ref"]=`A1:M${last+1}`;ws["!cols"]=[{wch:24},...Array(12).fill({wch:15})];
+  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,`I${n}*${dh}*G${n}`);F(`M${n}`,`B${n}+C${n}+H${n}-J${n}+K${n}-L${n}`);F(`O${n}`,`M${n}+N${n}`);if(r.paid!=null)F(`Q${n}`,`O${n}-P${n}`)});
+  ws[`A${last+1}`]={t:"s",v:"Total"};"BCDEFHIJKLMNOPQ".split("").forEach(c=>F(`${c}${last+1}`,`SUM(${c}${first}:${c}${last})`));
+  ws["!ref"]=`A1:Q${last+1}`;ws["!cols"]=[{wch:24},...Array(16).fill({wch:15})];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,`Payroll ${p.month}`);XLSX.writeFile(wb,`payroll-${p.month}.xlsx`);
 }
 
