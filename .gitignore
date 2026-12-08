@@ -1,6 +1,4 @@
-data/
-*.db
 __pycache__/
 *.pyc
-*.xlsx
-database_url.txt
+*.db
+.env

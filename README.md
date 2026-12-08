@@ -1,49 +1,33 @@
 # Timesheet & Payroll
 
-Replaces the monthly Excel timesheets + salary workbook.
+A web app that replaces the Excel timesheet and salary workbooks: employees enter their working hours and project hours, and payroll is calculated automatically.
 
-## Run
-    python3 server.py            # http://127.0.0.1:8000
-    PORT=8080 HOST=0.0.0.0 python3 server.py   # make it reachable on your office network
+It has **no server to run**. `index.html` is a static page (hosted on GitHub Pages) that talks to a Supabase database. Every PC just opens the web address.
 
-Needs Python 3.9+ and `openpyxl` (only for Excel import/export): `pip install openpyxl`.
-Data lives in `data/timesheet.db` (SQLite) - back up that one file.
+## Open it
+`https://m7medsabry.github.io/timesheet-payroll-app/` (after enabling Pages: repo **Settings → Pages → Deploy from branch → main / (root)**).
 
-First login: `admin` / `admin` (you must change the password immediately).
-For internet access put it behind HTTPS (e.g. Caddy/nginx reverse proxy); the app itself serves plain HTTP.
+## Signing in
+- **Name + PIN**: type the employee name (or username) and PIN.
+- **Personal link**: `…/timesheet-payroll-app/#k=KEY` signs in directly. Admin/HR create these from *Employees → Create / reset sign-in* (the PIN and link are shown once).
+- First login always asks the person to choose their own PIN (min 6 characters). 5 wrong PINs lock the account for 15 minutes.
+- Roles: **admin** (everything, settings, users, Excel import), **hr** (all employees, payroll, adjustments), **employee** (only their own timesheet and salary).
 
-## First-time setup
-1. Admin > Import: upload `Time Sheet Jan 2026.xlsx` (and the other months), then `Salaries -2026.xlsx`.
-2. Employees: check salaries; "Reset login" gives each employee a username and a one-time password.
-3. Admin > Settings: check the rules below.
-
-## Rules (all editable in Admin > Settings)
-- Hourly rate = salary / 192.  Overtime = hours beyond 9 in a day x 1.25 x rate (all hours on a weekly day off are overtime).
-- Net = salary + health + overtime pay - absence deduction + credits - advances/deductions.
-- Status types: work (hours from in/out, includes Permission), paid day (holiday, annual/sick leave, Revit course), weekly day off, unpaid (Absence, plain Leave: deducted 9h x rate per day).
-- Payroll month runs from the 27th of the previous month to the 26th (as in your January sheet). Set to 1 for calendar months.
+## Payroll rules
+- Hourly rate = salary / 192. Overtime = hours beyond 9 per day × rate × 1.25; every hour on a weekly day off is overtime.
+- Permission is paid; absence and plain leave are unpaid (9 h × rate deducted per day).
+- Net = salary + health + overtime − absence deduction + credits − advances & deductions.
 - Project hours for a day must add up to that day's worked hours.
-- Employees see/edit only their own timesheet and payroll row; `hr` manages everyone's data; `admin` also manages settings/users/import.
+- Payroll month runs from the 27th of the previous month to the 26th (Admin → Settings).
+- Admin can set a "lock entries up to" date so employees can't change old days.
 
-## Easy start on Windows
-Double-click `start.bat` (starts the server, opens the browser and prints the address other PCs on your network can use, e.g. `http://192.168.1.20:8000`; only the server PC needs the files). To start with Windows, put a shortcut to it in the folder opened by `Win+R` > `shell:startup`.
+## Importing the old Excel files
+Admin → Import: upload a timesheet workbook (one sheet per employee) and the salaries workbook.
 
-## Using Supabase (online Postgres database) instead of the local file
-By default data is stored in `data/timesheet.db`. To store it in Supabase instead:
+## How the data is protected
+The page is public, the data is not. Tables have row-level security with no policies, so nothing can be read directly; the page can only call the `app_*` database functions (`supabase/*.sql`), and each one checks the signed-in person's key and role. The publishable key in `index.html` is public by design.
 
-1. In Supabase open your project -> **Connect** -> **Session pooler** and copy the connection string
-   (`postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@...pooler.supabase.com:5432/postgres`).
-   Use the *Session pooler* (works over IPv4, which most office networks need), not the "Direct connection".
-   Set/reset the database password under Project Settings -> Database. If the password has special characters
-   (`@ : / # ?`) URL-encode them (e.g. `@` -> `%40`).
-2. On the server PC: `pip install "psycopg[binary]"`
-3. Save the connection string, on one line, in a file named `database_url.txt` next to `start.bat`
-   (it is git-ignored - never commit it, it contains the password). `start.bat` picks it up automatically.
-   Or set it manually: `set DATABASE_URL=postgresql://...` then `python server.py`.
-4. Start the app. The window shows `Database: Supabase/Postgres`. The tables are created automatically
-   (`supabase_schema.sql`, row-level security on, so salaries are not readable through Supabase's public API).
-5. Existing data: either re-import your Excel files in Admin > Import, or copy the local database up once with
-   `python migrate_to_supabase.py` (with `DATABASE_URL` set; the Supabase database must still be empty).
-
-Remove `database_url.txt` to go back to the local file. Back-ups: Supabase keeps daily backups on paid plans;
-on the free plan export regularly (Dashboard -> Database -> Backups, or `pg_dump`).
+## Files
+- `index.html`, `logo.png`: the app.
+- `supabase/01_auth.sql … 04_unique_names.sql`: database schema and functions, applied in order.
+- `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.

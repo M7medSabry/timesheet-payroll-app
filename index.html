@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Timesheet &amp; Payroll</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--fg:#202b3c;--muted:#53657b;--line:#d9e2ec;--accent:#205c9b;--soft:#f3f6fa;--ok:#1d8a5a;--warn:#c27a0e;--bad:#c0392f;--teal:#259b86;--gold:#c49346;--violet:#8d83ba}
+@media (prefers-color-scheme:dark){:root{--bg:#151b25;--panel:#202a38;--fg:#eef4fa;--muted:#b7c4d4;--line:#3b4b5e;--accent:#89bfff;--soft:#182230;--ok:#4fc08d;--warn:#e3a54b;--bad:#ee7168}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI Variable","Aptos","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px #192d4510}
+header .plate{background:#fff;border-radius:7px;padding:4px 7px;display:block}header img{height:26px;width:auto;display:block}
+header h1{font-size:16px;margin:0;font-weight:650}header .sp{flex:1}
+header .who{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto}
+nav button{flex:0 0 auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:38px;white-space:nowrap}
+nav button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.brand{display:none}
+main{max-width:1520px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:16px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#103450,#1c5b72);color:#fff;border-radius:12px;padding:24px}
+.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;color:#e5f0fa}
+.hero:after{content:"";position:absolute;inset-inline-end:-36px;top:-86px;width:240px;height:240px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 32px #ffffff09,0 0 0 64px #ffffff06;pointer-events:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:14px 16px;box-shadow:0 4px 18px #0a24400a}
+.kpi:nth-child(4n+2){border-top-color:var(--teal)}.kpi:nth-child(4n+3){border-top-color:var(--gold)}.kpi:nth-child(4n+4){border-top-color:var(--violet)}
+.kpi b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.kpi span{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;box-shadow:0 5px 22px #0b25400c}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.muted{color:var(--muted);font-size:12px}
+input,select,textarea{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:38px;max-width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;text-decoration:none;font:inherit;cursor:pointer;min-height:38px}
+@media(prefers-color-scheme:dark){.btn{color:#0d1b2a}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.btn.bad{background:var(--bad);color:#fff}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar label{display:flex;gap:6px;align-items:center;color:var(--muted)}.bar .sp{flex:1}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:74vh}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+th{background:var(--soft);color:var(--muted);font-weight:600;position:sticky;top:0;z-index:1}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tr.off td{background:var(--soft)}tr.bad td{background:color-mix(in srgb,var(--bad) 13%,transparent)}tr.tot td{font-weight:700;background:var(--soft)}
+td input[type=time]{width:112px}td input.p{width:70px;text-align:end}td select{max-width:170px}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;border:1px solid var(--line);background:var(--soft)}.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+.pos{color:var(--ok)}.neg{color:var(--bad)}.err{color:var(--bad)}
+.saved{font-size:11px;color:var(--ok);min-width:56px;display:inline-block}
+.form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.form label{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px}
+.login{max-width:430px;margin:11vh auto;padding:0 14px;display:flex;flex-direction:column;gap:12px}.login .card{display:flex;flex-direction:column;gap:12px}
+.login input,.login .btn{width:100%}.login img{height:34px;width:auto;align-self:flex-start;background:#fff;border-radius:7px;padding:5px 8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;max-width:92vw;font-size:13px}
+.toast.err{background:var(--bad);color:#fff}
+.drawer-bg{position:fixed;inset:0;background:rgba(8,12,20,.5);z-index:40}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(520px,100%);background:var(--panel);border-inline-start:1px solid var(--line);z-index:41;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.drawer h2{margin:0;font-size:18px}
+.secret{font:600 15px ui-monospace,Consolas,monospace;background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;direction:ltr;text-align:left}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+@media (min-width:861px){
+ header{margin-inline-start:224px}
+ nav{position:fixed;z-index:20;inset-block:0;inset-inline-start:0;width:224px;padding:14px 12px 18px;background:linear-gradient(180deg,#12263b,#172d43);flex-direction:column;gap:3px;overflow-y:auto}
+ .brand{display:block;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;padding:12px 12px 16px;border-bottom:1px solid #ffffff22;margin-bottom:10px}
+ nav button{border-radius:7px;text-align:start;color:#dce7f3;background:transparent;border:1px solid transparent;min-height:42px;padding:9px 14px;font-weight:500}
+ nav button:hover{background:#2b4561;color:#fff}nav button.on{color:#fff;background:#2d5579;border-color:#496b8c;box-shadow:inset 3px 0 0 #87c9f2}
+ main{margin-inline-start:224px;padding:26px}
+}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:18px}}
+@media print{nav,header .r,.bar .btn,.btn{display:none!important}header,main{margin:0!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+"use strict";
+/* ================================================================= config */
+const SB = "https://erdcqmefnrrcozbasctc.supabase.co";
+const ANON = "sb_publishable_RuqBjaaXsRDRJzDuGobChw_ibrhzJxp"; // public by design; every call is also checked against the person's own key
+
+/* ================================================================= text */
+const T = {
+ en:{app:"Timesheet & Payroll",overview:"Overview",timesheet:"Timesheet",payroll:"Payroll",report:"Project hours",employees:"Employees",projects:"Projects",admin:"Admin",account:"My account",
+  signin:"Sign in",name:"Name",pin:"PIN",signout:"Sign out",wrong:"Wrong name or PIN",hello:"Hello",month:"Payroll month",employee:"Employee",date:"Date",day:"Day",status:"Status",in:"In",out:"Out",
+  hours:"Hours",ot:"Overtime",total:"Total",saved:"saved",export:"Export Excel",fillProj:"Fill days without project hours with:",apply:"Apply",salary:"Salary",health:"Health",rate:"Rate/hr",
+  otPay:"Overtime pay",absent:"Absent days",absDed:"Absence ded.",credits:"Credits",debits:"Advances & deductions",net:"Net salary",worked:"Worked hrs",leave:"Leave hrs",period:"Period",
+  add:"Add",save:"Save",active:"Active",adj:"Adjustments",kind:"Type",amount:"Amount",note:"Note",credit:"Credit (+)",debit:"Deduction (−)",advance:"Advance (−)",del:"Delete",
+  none:"No data for this period.",loading:"Loading…",activeEmp:"Active employees",netPay:"Net payroll",myNet:"My net salary",leaveDays:"Paid leave days",
+  startMonth:"Salary effective from month (optional)",signinCol:"Sign-in",makeLogin:"Create / reset sign-in",credsTitle:"Sign-in details (shown once)",username:"Username",link:"Personal link",copy:"Copy",copied:"Copied",
+  credsNote:"Give the person the PIN, or send the personal link. They must choose their own PIN the first time. Save these now: they cannot be shown again.",
+  newPinTitle:"Choose your own PIN",newPinText:"Your PIN must be at least 6 characters.",newPin:"New PIN",repeatPin:"Repeat PIN",pinMismatch:"The two PINs are different",
+  changePin:"Change PIN",newLink:"Create a new personal link",newLinkNote:"Your old link stops working.",settings:"Settings",users:"Users",role:"Role",import:"Import from Excel",
+  tsFile:"Timesheet workbook (.xlsx, one sheet per employee)",salFile:"Salary workbook (.xlsx)",upload:"Import",dayHours:"Standard day (hours; overtime after)",stdHours:"Standard month (hours, for hourly rate)",
+  otMult:"Overtime multiplier",cycle:"Payroll month starts on day (1 = calendar month)",lockThrough:"Lock entries up to (employees can't edit; HR can)",company:"Company name",
+  statusRules:"Status rules",kWork:"Work – hours from in/out",kLeave:"Paid day (counts a standard day)",kOff:"Weekly day off (hours worked = overtime)",kAbsent:"Unpaid (deducted)",
+  noLib:"The Excel library did not load. Check your internet connection and reload.",notAllowed:"You are not allowed to do this.",lang:"العربية",addEmp:"Add employee",
+  confirm:"Are you sure?",importDone:"Import finished",allEmp:"Everyone",lockedUser:"locked",newUser:"Add a user",reset:"Reset PIN & link",
+  formula:"Net = Salary + Health + Overtime pay − Absence deduction + Credits − Advances & deductions"},
+ ar:{app:"الحضور والرواتب",overview:"نظرة عامة",timesheet:"سجل الحضور",payroll:"الرواتب",report:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",account:"حسابي",
+  signin:"دخول",name:"الاسم",pin:"الرقم السري",signout:"خروج",wrong:"الاسم أو الرقم السري غير صحيح",hello:"أهلاً",month:"شهر الرواتب",employee:"الموظف",date:"التاريخ",day:"اليوم",status:"الحالة",in:"الحضور",out:"الانصراف",
+  hours:"الساعات",ot:"إضافي",total:"الإجمالي",saved:"تم الحفظ",export:"تصدير Excel",fillProj:"املأ الأيام بدون ساعات مشروع على:",apply:"تطبيق",salary:"الراتب",health:"صحي",rate:"سعر الساعة",
+  otPay:"أجر الإضافي",absent:"أيام الغياب",absDed:"خصم الغياب",credits:"دائن",debits:"سلف وخصومات",net:"صافي الراتب",worked:"ساعات العمل",leave:"ساعات الإجازات",period:"الفترة",
+  add:"إضافة",save:"حفظ",active:"نشط",adj:"التسويات",kind:"النوع",amount:"المبلغ",note:"ملاحظة",credit:"دائن (+)",debit:"خصم (−)",advance:"سلفة (−)",del:"حذف",
+  none:"لا توجد بيانات لهذه الفترة.",loading:"جارٍ التحميل…",activeEmp:"الموظفون النشطون",netPay:"صافي الرواتب",myNet:"صافي راتبي",leaveDays:"أيام الإجازات المدفوعة",
+  startMonth:"الراتب ساري من شهر (اختياري)",signinCol:"الدخول",makeLogin:"إنشاء / إعادة تعيين الدخول",credsTitle:"بيانات الدخول (تظهر مرة واحدة)",username:"اسم المستخدم",link:"الرابط الشخصي",copy:"نسخ",copied:"تم النسخ",
+  credsNote:"أعطِ الشخص الرقم السري أو أرسل له الرابط الشخصي. عليه اختيار رقم سري خاص به عند أول دخول. احفظ هذه البيانات الآن فلن تظهر مرة أخرى.",
+  newPinTitle:"اختر رقمك السري",newPinText:"يجب ألا يقل الرقم السري عن 6 خانات.",newPin:"الرقم السري الجديد",repeatPin:"أعد كتابة الرقم السري",pinMismatch:"الرقمان غير متطابقين",
+  changePin:"تغيير الرقم السري",newLink:"إنشاء رابط شخصي جديد",newLinkNote:"الرابط القديم سيتوقف عن العمل.",settings:"الإعدادات",users:"المستخدمون",role:"الصلاحية",import:"استيراد من Excel",
+  tsFile:"ملف الحضور (.xlsx، ورقة لكل موظف)",salFile:"ملف الرواتب (.xlsx)",upload:"استيراد",dayHours:"يوم العمل القياسي (ساعات؛ الإضافي بعده)",stdHours:"ساعات الشهر القياسية (لحساب سعر الساعة)",
+  otMult:"معامل الإضافي",cycle:"يبدأ شهر الرواتب في اليوم (1 = شهر ميلادي)",lockThrough:"قفل التسجيلات حتى (لا يعدّلها الموظف؛ والموارد البشرية تعدّل)",company:"اسم الشركة",
+  statusRules:"قواعد الحالات",kWork:"عمل – الساعات من الحضور والانصراف",kLeave:"يوم مدفوع (يحتسب يوماً قياسياً)",kOff:"عطلة أسبوعية (ساعات العمل = إضافي)",kAbsent:"غير مدفوع (يُخصم)",
+  noLib:"تعذّر تحميل مكتبة Excel. تأكد من الإنترنت وأعد تحميل الصفحة.",notAllowed:"غير مسموح لك بهذا الإجراء.",lang:"English",addEmp:"إضافة موظف",
+  confirm:"هل أنت متأكد؟",importDone:"اكتمل الاستيراد",allEmp:"الجميع",lockedUser:"مقفل",newUser:"إضافة مستخدم",reset:"إعادة تعيين الرقم السري والرابط",
+  formula:"الصافي = الراتب + الصحي + أجر الإضافي − خصم الغياب + الدائن − السلف والخصومات"}
+};
+const DAYS_AR={Mon:"الإثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت",Sun:"الأحد"};
+let lang="en";
+try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ar")?"ar":"en")}catch(e){}
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+
+/* ================================================================= helpers */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d=2)=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pad=n=>String(n).padStart(2,"0");
+const isoDate=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function toast(msg,bad){const e=document.createElement("div");e.className="toast"+(bad?" err":"");e.textContent=msg;document.body.appendChild(e);setTimeout(()=>e.remove(),bad?6000:2600)}
+function copyText(s){try{navigator.clipboard.writeText(s);toast(t("copied"))}catch(e){prompt(t("copy"),s)}}
+const readStore=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
+const writeStore=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+
+/* ================================================================= payroll arithmetic (same rules as the Excel sheets, see README) */
+const Calc={
+  workedMinutes(tin,tout){if(!tin||!tout)return 0;const[a,b]=[tin,tout].map(x=>{const p=x.split(":");return+p[0]*60+ +p[1]});return b<a?b+1440-a:b-a},
+  dayCalc(kind,tin,tout,dh){
+    const h=Calc.workedMinutes(tin,tout)/60;
+    if(kind==="work")return{hours:h,overtime:Math.max(0,h-dh),credit:0,absent:0};
+    if(kind==="off")return{hours:h,overtime:h,credit:0,absent:0};
+    if(kind==="leave")return{hours:0,overtime:0,credit:dh,absent:0};
+    if(kind==="absent")return{hours:0,overtime:0,credit:0,absent:1};
+    return{hours:h,overtime:0,credit:0,absent:0};
+  },
+  /* payroll month 'YYYY-MM' -> [start, end] dates; cycle day 27 means 27th of last month to the 26th */
+  period(month,cycle){
+    const y=+month.slice(0,4),m=+month.slice(5,7),c=+cycle;
+    if(c<=1)return[new Date(y,m-1,1),new Date(y,m,0)];
+    const dim=(yy,mm)=>new Date(yy,mm,0).getDate();
+    const py=m>1?y:y-1,pm=m>1?m-1:12;
+    return[new Date(py,pm-1,Math.min(c,dim(py,pm))),addDays(new Date(y,m-1,Math.min(c,dim(y,m))),-1)];
+  },
+  payFor(hist,emp,month){
+    const rows=hist[emp.id];
+    if(!rows||!rows.length)return[emp.salary,emp.health];
+    const before=rows.filter(r=>r.month<=month);
+    return before.length?[before[before.length-1].salary,before[before.length-1].health]:[0,0];
+  },
+  /* data = reply of app_payroll_data; settings/statuses from app_me */
+  payroll(data,settings,statuses,month){
+    const dh=+settings.day_hours,std=+settings.std_hours,mult=+settings.ot_mult;
+    const [start,end]=Calc.period(month,settings.cycle_start_day);
+    const kmap={};statuses.forEach(s=>kmap[s.code]=s.kind);
+    const byEmp={};data.entries.forEach(e=>{(byEmp[e.emp_id]=byEmp[e.emp_id]||{})[e.date]=e});
+    const hist={};data.pay_history.slice().sort((a,b)=>a.month<b.month?-1:1).forEach(h=>{(hist[h.emp_id]=hist[h.emp_id]||[]).push(h)});
+    const adj={};data.adjustments.forEach(a=>{(adj[a.emp_id]=adj[a.emp_id]||[]).push(a)});
+    const rows=[];
+    data.employees.slice().sort((a,b)=>(b.active-a.active)||a.name.localeCompare(b.name,"en")).forEach(emp=>{
+      let hrs=0,ot=0,credit=0,absent=0,has=false;
+      for(let d=start;d<=end;d=addDays(d,1)){
+        const e=(byEmp[emp.id]||{})[isoDate(d)];
+        if(!e||!e.status)continue;
+        has=true;const c=Calc.dayCalc(kmap[e.status],e.time_in,e.time_out,dh);
+        hrs+=c.hours;ot+=c.overtime;credit+=c.credit;absent+=c.absent;
+      }
+      if(!emp.active&&!has)return;
+      const[salary,health]=Calc.payFor(hist,emp,month);
+      if(!has&&!salary)return;
+      const sh=emp.std_hours||std,rate=sh?salary/sh:0,otPay=ot*rate*mult,absDed=absent*dh*rate;
+      const list=adj[emp.id]||[];
+      const cr=list.filter(a=>a.kind==="credit").reduce((s,a)=>s+a.amount,0);
+      const de=list.filter(a=>a.kind!=="credit").reduce((s,a)=>s+a.amount,0);
+      rows.push({emp_id:emp.id,name:emp.name,active:emp.active,salary,health,std_hours:sh,hours:hrs,leave_credit:credit,overtime:ot,absent_days:absent,rate,
+        overtime_pay:otPay,absence_deduction:absDed,credits:cr,debits:de,net:salary+health+otPay-absDed+cr-de,adjustments:list,has_data:has});
+    });
+    return{month,start,end,rows};
+  }
+};
+
+/* ================================================================= server calls */
+let KEY=readStore("ts_key"),ME=null,flashError="";
+const S={tab:"overview",emp:null,month:null,pay:null,fill:""};
+async function rpc(fn,args){
+  const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){
+    const msg=(j&&(j.message||j.error))||r.statusText;
+    if(msg==="auth"){signOutLocal(lang==="ar"?"انتهت جلسة الدخول. سجّل الدخول من جديد.":"Your sign-in expired. Please sign in again.");throw new Error("auth")}
+    throw new Error(msg==="forbidden"?t("notAllowed"):msg);
+  }
+  return j;
+}
+const api=(fn,args)=>rpc(fn,Object.assign({p_key:KEY},args||{}));
+function signOutLocal(msg){KEY="";ME=null;writeStore("ts_key","");flashError=msg||"";render()}
+const staff=()=>ME&&ME.user.role!=="employee";
+
+async function boot(){
+  const m=/[#&]k=([^&]+)/.exec(location.hash);
+  if(m){KEY=decodeURIComponent(m[1]);writeStore("ts_key",KEY);history.replaceState(null,"",location.pathname+location.search)} // personal link
+  if(KEY){try{await loadMe()}catch(e){ME=null}}
+  render();
+}
+async function loadMe(){
+  ME=await api("app_me");
+  if(!S.month)S.month=defaultMonth();
+  if(!S.emp)S.emp=ME.user.emp_id||(ME.employees.find(e=>e.active)||ME.employees[0]||{}).id||null;
+}
+function defaultMonth(){const c=+ME.settings.cycle_start_day,n=new Date();let y=n.getFullYear(),m=n.getMonth()+1;if(c>1&&n.getDate()>=c){m++;if(m>12){m=1;y++}}return`${y}-${pad(m)}`}
+const periodNow=()=>Calc.period(S.month,ME.settings.cycle_start_day);
+
+/* ================================================================= shell */
+function setLang(l){lang=l;writeStore("lang",l);render()}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t("app");
+  if(!ME)return renderLogin();
+  if(ME.user.must_change)return renderNewPin();
+  const tabs=[["overview",t("overview")],["timesheet",t("timesheet")],["payroll",t("payroll")]];
+  if(staff())tabs.push(["report",t("report")],["employees",t("employees")],["projects",t("projects")]);
+  if(ME.user.role==="admin")tabs.push(["admin",t("admin")]);
+  tabs.push(["account",t("account")]);
+  $("#app").innerHTML=`<header><span class="plate"><img src="logo.png" alt=""></span><h1>${esc(ME.settings.company)} · ${t("app")}</h1><span class="sp"></span>
+    <span class="who">${esc(ME.user.username)} · ${esc(ME.user.role)}</span><button class="btn ghost" id="lg">${t("lang")}</button><button class="btn ghost" id="lo">${t("signout")}</button></header>
+   <nav><div class="brand">${esc(ME.settings.company)} / ${t("app").toUpperCase()}</div>${tabs.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</nav>
+   <main id="view"><p class="muted">${t("loading")}</p></main>`;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+  $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
+  $("#lo").onclick=async()=>{try{await api("app_logout")}catch(e){}signOutLocal("")};
+  const views={overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,report:vReport,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount};
+  Promise.resolve(views[S.tab]()).catch(e=>{if(e.message!=="auth")$("#view").innerHTML=`<div class="card err">${esc(e.message)}</div>`});
+}
+function renderLogin(){
+  $("#app").innerHTML=`<div class="login"><div class="card"><img src="logo.png" alt=""><h2 style="margin:0">${t("app")}</h2>
+   <form id="f" style="display:flex;flex-direction:column;gap:10px"><input id="u" placeholder="${t("name")}" autocomplete="username" required>
+   <input id="p" type="password" placeholder="${t("pin")}" autocomplete="current-password" required>
+   <div class="err" id="e">${esc(flashError)}</div><button class="btn" id="go">${t("signin")}</button></form>
+   <button class="btn ghost" id="lg" type="button">${t("lang")}</button></div></div>`;
+  flashError="";
+  $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
+  $("#f").onsubmit=async e=>{
+    e.preventDefault();$("#go").disabled=true;$("#e").textContent="";
+    try{
+      const r=await rpc("app_login",{p_name:$("#u").value,p_pin:$("#p").value});
+      if(!r.ok){$("#e").textContent=r.error==="Wrong name or PIN"?t("wrong"):r.error;$("#go").disabled=false;return}
+      KEY=r.key;writeStore("ts_key",KEY);await loadMe();render();
+    }catch(x){$("#e").textContent=x.message;$("#go").disabled=false}
+  };
+}
+function renderNewPin(){
+  $("#app").innerHTML=`<div class="login"><div class="card"><img src="logo.png" alt=""><h2 style="margin:0">${t("newPinTitle")}</h2><p class="muted">${t("newPinText")}</p>
+   <form id="f" style="display:flex;flex-direction:column;gap:10px"><input id="p1" type="password" placeholder="${t("newPin")}" minlength="6" autocomplete="new-password" required>
+   <input id="p2" type="password" placeholder="${t("repeatPin")}" minlength="6" autocomplete="new-password" required><div class="err" id="e"></div><button class="btn">${t("save")}</button></form></div></div>`;
+  $("#f").onsubmit=async e=>{e.preventDefault();
+    if($("#p1").value!==$("#p2").value){$("#e").textContent=t("pinMismatch");return}
+    try{await api("app_set_pin",{p_pin:$("#p1").value});ME.user.must_change=0;render()}catch(x){$("#e").textContent=x.message}};
+}
+
+/* ----- pieces shared by several views */
+const monthBox=()=>`<label>${t("month")} <input type="month" id="mon" value="${S.month}"></label>`;
+const empBox=()=>staff()?`<label>${t("employee")} <select id="emp">${ME.employees.filter(e=>e.active||e.id==S.emp).map(e=>`<option value="${e.id}" ${e.id==S.emp?"selected":""}>${esc(e.name)}</option>`).join("")}</select></label>`:"";
+function bindBar(fn){const m=$("#mon");if(m)m.onchange=()=>{S.month=m.value||S.month;S.pay=null;fn()};const e=$("#emp");if(e)e.onchange=()=>{S.emp=+e.value;fn()}}
+function modal(html){
+  const bg=document.createElement("div");bg.className="drawer-bg";const d=document.createElement("div");d.className="drawer";d.innerHTML=html;
+  const close=()=>{bg.remove();d.remove()};bg.onclick=close;document.body.append(bg,d);d.querySelectorAll("[data-close]").forEach(b=>b.onclick=close);return{d,close};
+}
+function showCreds(r){
+  const link=`${location.origin}${location.pathname}#k=${r.link_key}`;
+  const {d}=modal(`<h2>${t("credsTitle")}</h2><p class="muted">${t("credsNote")}</p>
+    <div><div class="muted">${t("name")}</div><div class="secret">${esc(r.name||r.username)}</div></div>
+    <div><div class="muted">${t("username")}</div><div class="secret">${esc(r.username)}</div></div>
+    <div><div class="muted">${t("pin")}</div><div class="secret">${esc(r.pin)}</div></div>
+    <div><div class="muted">${t("link")}</div><div class="secret">${esc(link)}</div><p><button class="btn ghost" id="cl">${t("copy")} ${t("link")}</button></p></div>
+    <button class="btn" data-close>OK</button>`);
+  d.querySelector("#cl").onclick=()=>copyText(link);
+}
+const kindLabel=k=>({work:t("kWork"),leave:t("kLeave"),off:t("kOff"),absent:t("kAbsent")}[k]);
+
+/* ================================================================= overview */
+async function loadPay(){
+  const[s,e]=periodNow();
+  const data=await api("app_payroll_data",{p_start:isoDate(s),p_end:isoDate(e),p_month:S.month});
+  S.pay=Calc.payroll(data,ME.settings,ME.statuses,S.month);return S.pay;
+}
+async function vOverview(){
+  const p=await loadPay(),rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0);
+  const kp=staff()
+   ?[[t("activeEmp"),rows.filter(r=>r.active).length],[t("worked"),fmt(sum("hours"),1)],[t("ot"),fmt(sum("overtime"),1)],[t("netPay"),fmt(sum("net"),0)]]
+   :(()=>{const r=rows[0]||{hours:0,overtime:0,leave_credit:0,net:0};return[[t("worked"),fmt(r.hours,1)],[t("ot"),fmt(r.overtime,1)],[t("leaveDays"),fmt(r.leave_credit/(+ME.settings.day_hours||9),0)],[t("myNet"),fmt(r.net,0)]]})();
+  $("#view").innerHTML=`<div class="hero"><h2>${t("hello")}, ${esc(ME.user.username)}</h2><p>${t("period")}: ${isoDate(p.start)} → ${isoDate(p.end)}</p></div>
+   <div class="bar" style="margin:0">${monthBox()}</div>
+   <div class="kpis">${kp.map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+   ${staff()?`<div class="card"><h3>${t("payroll")}</h3><div class="tw"><table><thead><tr><th>${t("employee")}</th><th class="n">${t("worked")}</th><th class="n">${t("ot")}</th><th class="n">${t("net")}</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.overtime)}</td><td class="n"><b>${fmt(r.net)}</b></td></tr>`).join("")||`<tr><td colspan="4" class="muted">${t("none")}</td></tr>`}</tbody></table></div></div>`:""}`;
+  bindBar(vOverview);
+}
+
+/* ================================================================= timesheet */
+let TS=null;
+async function vTimesheet(){
+  if(!S.emp){$("#view").innerHTML=`<div class="card">${t("none")}</div>`;return}
+  const[s,e]=periodNow(),projs=ME.projects.filter(p=>p.active),kmap={};ME.statuses.forEach(x=>kmap[x.code]=x.kind);
+  const data=await api("app_timesheet",{p_emp:S.emp,p_start:isoDate(s),p_end:isoDate(e)});
+  const em={},pm={};data.entries.forEach(x=>em[x.date]=x);data.projects.forEach(x=>{(pm[x.date]=pm[x.date]||{})[x.project_id]=x.hours});
+  const days=[];for(let d=s;d<=e;d=addDays(d,1)){const k=isoDate(d),x=em[k]||{};days.push({date:k,dow:DOW[d.getDay()],status:x.status||"",time_in:x.time_in||"",time_out:x.time_out||"",projects:pm[k]||{}})}
+  TS={days,kmap,projs};
+  const opts=cur=>`<option value=""></option>`+ME.statuses.map(x=>`<option value="${esc(x.code)}" ${x.code===cur?"selected":""}>${esc(lang==="ar"?x.code:x.label_en)}</option>`).join("");
+  const calc=d=>d.status?Calc.dayCalc(kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours):{hours:0,overtime:0};
+  const lock=ME.settings.lock_through;
+  const rows=days.map((d,i)=>{const c=calc(d),kind=kmap[d.status],sum=Object.values(d.projects).reduce((a,b)=>a+b,0);
+    const locked=ME.user.role==="employee"&&lock&&d.date<=lock;
+    return`<tr data-i="${i}" class="${d.dow==="Fri"||kind==="off"?"off":""} ${sum>0&&Math.abs(sum-c.hours)>0.01?"bad":""}"><td>${d.date}</td><td>${lang==="ar"?DAYS_AR[d.dow]:d.dow}</td>
+     <td><select data-f="status" ${locked?"disabled":""}>${opts(d.status)}</select></td>
+     <td><input type="time" data-f="time_in" value="${d.time_in}" ${locked?"disabled":""}></td><td><input type="time" data-f="time_out" value="${d.time_out}" ${locked?"disabled":""}></td>
+     <td class="n" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n" data-c="ot">${c.overtime?fmt(c.overtime):""}</td>
+     ${projs.map(p=>`<td><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" value="${d.projects[p.id]??""}" ${locked?"disabled":""}></td>`).join("")}<td><span class="saved" data-c="saved">${locked?"🔒":""}</span></td></tr>`}).join("");
+  $("#view").innerHTML=`<div class="card"><div class="bar">${empBox()}${monthBox()}<span class="muted">${t("period")}: ${isoDate(s)} → ${isoDate(e)}</span><span class="sp"></span>
+   ${projs.length?`<label>${t("fillProj")} <select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label><button class="btn ghost" id="fpb">${t("apply")}</button>`:""}
+   <button class="btn" id="xl">${t("export")}</button></div>
+   <div class="tw"><table><thead><tr><th>${t("date")}</th><th>${t("day")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th>${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
+   <tbody>${rows}<tr class="tot"><td colspan="5">${t("total")}</td><td class="n" id="th"></td><td class="n" id="to"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></div>`;
+  totals();bindBar(vTimesheet);
+  document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr)));
+  const fb=$("#fpb");if(fb)fb.onclick=fillProjects;
+  $("#xl").onclick=()=>exportTimesheet(days,projs,calc);
+}
+function totals(){const dh=+ME.settings.day_hours;let h=0,o=0;TS.days.forEach(d=>{if(d.status){const c=Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,dh);h+=c.hours;o+=c.overtime}});$("#th").textContent=fmt(h);$("#to").textContent=fmt(o)}
+async function saveRow(tr,override){
+  const d=TS.days[+tr.dataset.i],g=f=>tr.querySelector(`[data-f=${f}]`).value,mark=tr.querySelector("[data-c=saved]");
+  const projects=override||{};if(!override)tr.querySelectorAll("[data-p]").forEach(i=>{if(i.value)projects[i.dataset.p]=+i.value});
+  try{
+    await api("app_save_entry",{p_emp:S.emp,p_date:d.date,p_status:g("status"),p_in:g("time_in"),p_out:g("time_out"),p_note:"",p_projects:projects});
+    Object.assign(d,{status:g("status"),time_in:g("time_in"),time_out:g("time_out"),projects});
+    const c=d.status?Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours):{hours:0,overtime:0};
+    tr.querySelector("[data-c=hours]").textContent=c.hours?fmt(c.hours):"";tr.querySelector("[data-c=ot]").textContent=c.overtime?fmt(c.overtime):"";
+    tr.classList.remove("bad");mark.textContent="✓ "+t("saved");setTimeout(()=>{mark.textContent=""},1800);totals();return true;
+  }catch(e){if(e.message!=="auth"){tr.classList.add("bad");toast(`${d.date}: ${e.message}`,true)}return false}
+}
+async function fillProjects(){
+  const pid=$("#fp").value;if(!pid)return;let n=0;
+  for(const tr of document.querySelectorAll("#view tbody tr[data-i]")){
+    const d=TS.days[+tr.dataset.i];if(!d.status)continue;
+    const c=Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours);
+    if(c.hours>0&&!Object.keys(d.projects).length){if(await saveRow(tr,{[pid]:Math.round(c.hours*100)/100}))n++}
+  }
+  toast(`${n} ✓`);vTimesheet();
+}
+
+/* ================================================================= payroll */
+async function vPayroll(){
+  const p=await loadPay(),rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0),st=staff();
+  $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(p.start)} → ${isoDate(p.end)}</span><span class="sp"></span>${st?`<button class="btn" id="xl">${t("export")}</button>`:""}</div>
+   <div class="tw"><table><thead><tr><th>${t("employee")}</th><th class="n">${t("salary")}</th><th class="n">${t("health")}</th><th class="n">${t("worked")}</th><th class="n">${t("leave")}</th><th class="n">${t("ot")}</th><th class="n">${t("rate")}</th><th class="n">${t("otPay")}</th><th class="n">${t("absent")}</th><th class="n">${t("absDed")}</th><th class="n">${t("credits")}</th><th class="n">${t("debits")}</th><th class="n">${t("net")}</th>${st?"<th></th>":""}</tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.name)}${r.active?"":` <span class="tag">off</span>`}</td><td class="n">${fmt(r.salary,0)}</td><td class="n">${fmt(r.health,0)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.leave_credit)}</td><td class="n">${fmt(r.overtime)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(r.overtime_pay)}</td><td class="n">${r.absent_days}</td><td class="n neg">${r.absence_deduction?"−"+fmt(r.absence_deduction):""}</td><td class="n pos">${r.credits?fmt(r.credits):""}</td><td class="n neg">${r.debits?"−"+fmt(r.debits):""}</td><td class="n"><b>${fmt(r.net)}</b></td>
+    ${st?`<td><button class="btn ghost" data-adj="${r.emp_id}">${t("adj")}${r.adjustments.length?` (${r.adjustments.length})`:""}</button></td>`:""}</tr>`).join("")||`<tr><td colspan="14" class="muted">${t("none")}</td></tr>`}
+   ${st&&rows.length?`<tr class="tot"><td>${t("total")}</td><td class="n">${fmt(sum("salary"),0)}</td><td class="n">${fmt(sum("health"),0)}</td><td class="n">${fmt(sum("hours"))}</td><td class="n">${fmt(sum("leave_credit"))}</td><td class="n">${fmt(sum("overtime"))}</td><td></td><td class="n">${fmt(sum("overtime_pay"))}</td><td class="n">${sum("absent_days")}</td><td class="n">${fmt(sum("absence_deduction"))}</td><td class="n">${fmt(sum("credits"))}</td><td class="n">${fmt(sum("debits"))}</td><td class="n">${fmt(sum("net"))}</td><td></td></tr>`:""}
+   </tbody></table></div><p class="muted">${t("formula")}</p></div>`;
+  bindBar(vPayroll);
+  document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>adjDrawer(+b.dataset.adj));
+  if(st&&$("#xl"))$("#xl").onclick=()=>exportPayroll(p);
+}
+function adjDrawer(eid){
+  const r=S.pay.rows.find(x=>x.emp_id===eid);
+  const {d,close}=modal(`<h2>${t("adj")} — ${esc(r.name)}</h2>
+   <table><tbody>${r.adjustments.map(a=>`<tr><td>${t(a.kind)}</td><td class="n">${fmt(a.amount)}</td><td>${esc(a.note)}</td><td><button class="btn ghost" data-del="${a.id}">${t("del")}</button></td></tr>`).join("")}</tbody></table>
+   <form class="form" id="af"><label>${t("kind")}<select id="ak"><option value="credit">${t("credit")}</option><option value="debit">${t("debit")}</option><option value="advance">${t("advance")}</option></select></label>
+   <label>${t("amount")}<input id="aa" type="number" step="0.01" min="0" required></label><label>${t("note")}<input id="an"></label><button class="btn">${t("add")}</button></form><button class="btn ghost" data-close>×</button>`);
+  d.querySelector("#af").onsubmit=async e=>{e.preventDefault();try{await api("app_adjust_add",{p_emp:eid,p_month:S.month,p_kind:d.querySelector("#ak").value,p_amount:+d.querySelector("#aa").value,p_note:d.querySelector("#an").value});close();vPayroll()}catch(x){toast(x.message,true)}};
+  d.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await api("app_adjust_delete",{p_id:+b.dataset.del});close();vPayroll()});
+}
+
+/* ================================================================= project report */
+async function vReport(){
+  const[s,e]=periodNow(),rows=await api("app_report_projects",{p_start:isoDate(s),p_end:isoDate(e)});
+  const by={};rows.forEach(x=>(by[x.project]=by[x.project]||[]).push(x));const grand=rows.reduce((a,x)=>a+x.hours,0);
+  $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(s)} → ${isoDate(e)}</span><span class="sp"></span><button class="btn" id="xl">${t("export")}</button></div>
+   ${Object.keys(by).map(pn=>`<h3>${esc(pn)} <span class="tag">${fmt(by[pn].reduce((a,x)=>a+x.hours,0))} h</span></h3><div class="tw"><table><tbody>${by[pn].map(x=>`<tr><td>${esc(x.emp)}</td><td class="n">${fmt(x.hours)}</td></tr>`).join("")}</tbody></table></div>`).join("")||`<p class="muted">${t("none")}</p>`}
+   ${grand?`<p><b>${t("total")}: ${fmt(grand)} h</b></p>`:""}</div>`;
+  bindBar(vReport);$("#xl").onclick=()=>exportAoa("project-hours-"+S.month,[["Project","Employee","Hours"],...rows.map(x=>[x.project,x.emp,x.hours])]);
+}
+
+/* ================================================================= employees, projects */
+async function vEmployees(){
+  $("#view").innerHTML=`<div class="card"><h3>${t("addEmp")}</h3><form class="form" id="nf"><label>${t("name")}<input id="nn" required></label><label>${t("salary")}<input id="ns" type="number" step="0.01" value="0" min="0"></label><label>${t("health")}<input id="nh" type="number" step="0.01" value="0" min="0"></label><button class="btn">${t("add")}</button></form></div>
+   <div class="card"><div class="tw"><table><thead><tr><th>${t("name")}</th><th>${t("salary")}</th><th>${t("health")}</th><th>${t("startMonth")}</th><th>${t("active")}</th><th></th><th>${t("signinCol")}</th></tr></thead><tbody>
+   ${ME.employees.map(e=>`<tr data-e="${e.id}"><td><input data-k="name" value="${esc(e.name)}"></td><td><input data-k="salary" type="number" step="0.01" min="0" style="width:105px" value="${e.salary}"></td><td><input data-k="health" type="number" step="0.01" min="0" style="width:85px" value="${e.health}"></td>
+    <td><input data-k="month" type="month" style="width:150px"></td><td><input data-k="active" type="checkbox" ${e.active?"checked":""}></td><td><button class="btn" data-save>${t("save")}</button></td><td><button class="btn ghost" data-login>${t("makeLogin")}</button></td></tr>`).join("")}</tbody></table></div></div>`;
+  $("#nf").onsubmit=async e=>{e.preventDefault();try{const r=await api("app_employee_save",{p_data:{name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value}});await loadMe();toast("✓ "+t("saved"));vEmployees();
+    if(confirm(t("makeLogin")+"?")){showCreds(await api("app_employee_login",{p_emp:r.id}))}}catch(x){toast(x.message,true)}};
+  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr"),g=k=>tr.querySelector(`[data-k=${k}]`);
+    try{await api("app_employee_save",{p_data:{id:+tr.dataset.e,name:g("name").value,salary:g("salary").value,health:g("health").value,month:g("month").value||null,active:g("active").checked}});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}});
+  document.querySelectorAll("[data-login]").forEach(b=>b.onclick=async()=>{try{showCreds(await api("app_employee_login",{p_emp:+b.closest("tr").dataset.e}))}catch(x){toast(x.message,true)}});
+}
+async function vProjects(){
+  $("#view").innerHTML=`<div class="card"><form class="form" id="pf"><label>${t("name")}<input id="pn" required></label><button class="btn">${t("add")}</button></form></div>
+   <div class="card"><div class="tw"><table><tbody>${ME.projects.map(p=>`<tr data-p="${p.id}"><td><input data-k="name" value="${esc(p.name)}"></td><td><label><input type="checkbox" data-k="active" ${p.active?"checked":""}> ${t("active")}</label></td><td><button class="btn" data-save>${t("save")}</button></td></tr>`).join("")}</tbody></table></div></div>`;
+  $("#pf").onsubmit=async e=>{e.preventDefault();try{await api("app_project_save",{p_data:{name:$("#pn").value}});await loadMe();vProjects()}catch(x){toast(x.message,true)}};
+  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");try{await api("app_project_save",{p_data:{id:+tr.dataset.p,name:tr.querySelector("[data-k=name]").value,active:tr.querySelector("[data-k=active]").checked}});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}});
+}
+
+/* ================================================================= account */
+async function vAccount(){
+  $("#view").innerHTML=`<div class="card"><h3>${t("changePin")}</h3><form class="form" id="pf"><label>${t("newPin")}<input id="p1" type="password" minlength="6" required autocomplete="new-password"></label>
+   <label>${t("repeatPin")}<input id="p2" type="password" minlength="6" required autocomplete="new-password"></label><button class="btn">${t("save")}</button></form></div>
+   <div class="card"><h3>${t("link")}</h3><p class="muted">${t("newLinkNote")}</p><button class="btn ghost" id="nl">${t("newLink")}</button><div id="lk"></div></div>`;
+  $("#pf").onsubmit=async e=>{e.preventDefault();if($("#p1").value!==$("#p2").value)return toast(t("pinMismatch"),true);try{await api("app_set_pin",{p_pin:$("#p1").value});toast("✓ "+t("saved"));e.target.reset()}catch(x){toast(x.message,true)}};
+  $("#nl").onclick=async()=>{try{const r=await api("app_new_link"),link=`${location.origin}${location.pathname}#k=${r.link_key}`;$("#lk").innerHTML=`<div class="secret" style="margin-top:10px">${esc(link)}</div><p><button class="btn ghost" id="cp">${t("copy")}</button></p>`;$("#cp").onclick=()=>copyText(link)}catch(x){toast(x.message,true)}};
+}
+
+/* ================================================================= admin */
+async function vAdmin(){
+  const users=await api("app_users_list"),s=ME.settings;
+  $("#view").innerHTML=`<div class="card"><h3>${t("settings")}</h3><form class="form" id="sf">
+    <label>${t("company")}<input data-s="company" value="${esc(s.company)}"></label><label>${t("dayHours")}<input data-s="day_hours" type="number" step="0.25" value="${esc(s.day_hours)}"></label>
+    <label>${t("stdHours")}<input data-s="std_hours" type="number" value="${esc(s.std_hours)}"></label><label>${t("otMult")}<input data-s="ot_mult" type="number" step="0.05" value="${esc(s.ot_mult)}"></label>
+    <label>${t("cycle")}<input data-s="cycle_start_day" type="number" min="1" max="28" value="${esc(s.cycle_start_day)}"></label>
+    <label>${t("lockThrough")}<input data-s="lock_through" type="date" value="${esc(s.lock_through||"")}"></label></form>
+    <details><summary>${t("statusRules")}</summary><table><tbody>${ME.statuses.map(x=>`<tr data-c="${esc(x.code)}"><td>${esc(x.code)}</td><td><input data-k="label_en" value="${esc(x.label_en)}"></td>
+     <td><select data-k="kind">${["work","leave","off","absent"].map(k=>`<option value="${k}" ${k===x.kind?"selected":""}>${kindLabel(k)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></details>
+    <p><button class="btn" id="ss">${t("save")}</button></p></div>
+   <div class="card"><h3>${t("users")}</h3><div class="tw"><table><tbody>${users.map(u=>`<tr><td>${esc(u.username)}</td><td>${u.role}</td><td>${esc(u.emp||"")}</td><td>${u.locked?`<span class="tag warn">${t("lockedUser")}</span>`:""}</td>
+     <td><button class="btn ghost" data-reset="${u.id}">${t("reset")}</button> ${u.id===ME.user.id?"":`<button class="btn ghost" data-du="${u.id}">${t("del")}</button>`}</td></tr>`).join("")}</tbody></table></div>
+    <h3 style="margin-top:14px">${t("newUser")}</h3><form class="form" id="uf"><label>${t("username")}<input id="uu" required></label><label>${t("role")}<select id="ur"><option>admin</option><option>hr</option><option>employee</option></select></label>
+    <label>${t("employee")}<select id="ue"><option value=""></option>${ME.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select></label><button class="btn">${t("add")}</button></form></div>
+   <div class="card"><h3>${t("import")}</h3><div class="form"><label>${t("tsFile")}<input type="file" id="f1" accept=".xlsx,.xlsm"></label><button class="btn" data-imp="ts">${t("upload")}</button></div><br>
+    <div class="form"><label>${t("salFile")}<input type="file" id="f2" accept=".xlsx,.xlsm"></label><button class="btn" data-imp="sal">${t("upload")}</button></div><pre id="impout" class="muted" style="white-space:pre-wrap"></pre></div>`;
+  $("#ss").onclick=async()=>{const b={};document.querySelectorAll("[data-s]").forEach(i=>b[i.dataset.s]=i.value);
+    const st=[...document.querySelectorAll("tr[data-c]")].map(tr=>({code:tr.dataset.c,label_en:tr.querySelector("[data-k=label_en]").value,kind:tr.querySelector("[data-k=kind]").value}));
+    try{await api("app_settings_save",{p_settings:b,p_statuses:st});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}};
+  $("#uf").onsubmit=async e=>{e.preventDefault();try{showCreds(await api("app_user_save",{p_data:{username:$("#uu").value,role:$("#ur").value,emp_id:$("#ue").value||null}}));vAdmin()}catch(x){toast(x.message,true)}};
+  document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{try{showCreds(await api("app_user_reset",{p_id:+b.dataset.reset}));vAdmin()}catch(x){toast(x.message,true)}});
+  document.querySelectorAll("[data-du]").forEach(b=>b.onclick=async()=>{if(confirm(t("confirm"))){try{await api("app_user_delete",{p_id:+b.dataset.du});vAdmin()}catch(x){toast(x.message,true)}}});
+  document.querySelectorAll("[data-imp]").forEach(b=>b.onclick=()=>runImport(b));
+}
+
+/* ================================================================= Excel: export */
+function needXlsx(){if(typeof XLSX==="undefined"){toast(t("noLib"),true);return false}return true}
+function exportAoa(name,aoa){if(!needXlsx())return;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),"Sheet1");XLSX.writeFile(wb,name+".xlsx")}
+function exportTimesheet(days,projs,calc){
+  if(!needXlsx())return;const emp=ME.employees.find(e=>e.id==S.emp);
+  const aoa=[[ME.settings.company,"Report Working Hours",emp.name,S.month],[],["Date","Day","Status","Time in","Time out","Worked hrs","Overtime hrs",...projs.map(p=>p.name)]];
+  days.forEach(d=>{const c=calc(d);aoa.push([d.date,d.dow,d.status,d.time_in,d.time_out,+c.hours.toFixed(2),+c.overtime.toFixed(2),...projs.map(p=>d.projects[p.id]??null)])});
+  const n=aoa.length,col=i=>XLSX.utils.encode_col(i);
+  aoa.push(["Total","","","","",{f:`SUM(F4:F${n})`},{f:`SUM(G4:G${n})`},...projs.map((p,i)=>({f:`SUM(${col(7+i)}4:${col(7+i)}${n})`}))]);
+  const ws=XLSX.utils.aoa_to_sheet(aoa.map(r=>r.map(c=>c&&typeof c==="object"?null:c)));
+  aoa[aoa.length-1].forEach((c,i)=>{if(c&&typeof c==="object")ws[XLSX.utils.encode_cell({r:aoa.length-1,c:i})]={t:"n",f:c.f}});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,emp.name.slice(0,30));XLSX.writeFile(wb,`timesheet-${emp.name.replace(/\s+/g,"-")}-${S.month}.xlsx`);
+}
+function exportPayroll(p){
+  if(!needXlsx())return;const dh=ME.settings.day_hours,mult=ME.settings.ot_mult;
+  const hdr=["Employee","Salary","Health","Worked hrs","Leave credit hrs","Overtime hrs","Hourly rate","Overtime pay","Absent days","Absence deduction","Credits","Debits/advances","Net salary"];
+  const aoa=[[`Payroll ${p.month} (${isoDate(p.start)} to ${isoDate(p.end)})`],hdr];
+  p.rows.forEach(r=>aoa.push([r.name,r.salary,r.health,+r.hours.toFixed(4),r.leave_credit,+r.overtime.toFixed(4),null,null,r.absent_days,null,r.credits,r.debits,null]));
+  const ws=XLSX.utils.aoa_to_sheet(aoa),first=3,last=first+p.rows.length-1,F=(a,f)=>{ws[a]={t:"n",f}};
+  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,`I${n}*${dh}*G${n}`);F(`M${n}`,`B${n}+C${n}+H${n}-J${n}+K${n}-L${n}`)});
+  ws[`A${last+1}`]={t:"s",v:"Total"};"BCDEFHIJKLM".split("").forEach(c=>F(`${c}${last+1}`,`SUM(${c}${first}:${c}${last})`));
+  ws["!ref"]=`A1:M${last+1}`;ws["!cols"]=[{wch:24},...Array(12).fill({wch:15})];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,`Payroll ${p.month}`);XLSX.writeFile(wb,`payroll-${p.month}.xlsx`);
+}
+
+/* ================================================================= Excel: import (reads the company's workbooks in the browser, sends rows to Supabase in chunks) */
+const ALIASES={"gehad rizk":"Gehad Rezk","zeiad":"Zeyad Ashraf","ibrahiem attalah":"Ebrahim Atallah","basma elbehery":"Basma Mohamed"};
+const ARABIC=/[؀-ۿ]/;
+const xlDate=v=>{if(typeof v!=="number"||v<60)return null;const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)};
+const xlTime=v=>{if(typeof v==="number"){const m=Math.round(v*1440)%1440;return`${pad(Math.floor(m/60))}:${pad(m%60)}`}if(typeof v==="string"){const m=/^(\d{1,2}):(\d{2})/.exec(v.trim());if(m)return`${pad(+m[1])}:${m[2]}`}return""};
+const xlHours=v=>typeof v==="number"?(v>0&&v<1?v*24:v):0;
+const bigrams=s=>{const a=new Set();for(let i=0;i<s.length-1;i++)a.add(s.slice(i,i+2));return a};
+function dice(a,b){const x=bigrams(a),y=bigrams(b);if(!x.size||!y.size)return 0;let n=0;x.forEach(g=>{if(y.has(g))n++});return 2*n/(x.size+y.size)}
+const titleCase=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+
+/* Pure transformation (also unit-tested on the real files): sheet rows -> import payload */
+function parseTimesheetSheets(sheets,knownStatuses){
+  const out={employees:[],projects:[],statuses:[],entries:[],project_hours:[],skipped:[]};const projSet=new Set(),stSet=new Set();
+  for(const sh of sheets){
+    const rows=sh.rows;
+    if(!rows[12]||rows[12][0]!=="Month"||rows[12][3]!=="Status"){out.skipped.push(sh.name);continue}
+    const name=sh.name.trim();out.employees.push({name,active:sh.hidden?0:1});
+    const cols={};
+    for(let c=7;c<=12;c++){const pn=rows[12][c];if(pn&&!/^(project|prohect) /i.test(String(pn).trim())){cols[c]=String(pn).trim();projSet.add(cols[c])}}
+    for(let r=13;r<rows.length;r++){
+      const row=rows[r]||[],date=xlDate(row[1]);if(!date)continue;
+      const status=row[3]==null?"":String(row[3]).trim();if(!status)continue;
+      if(!knownStatuses.has(status))stSet.add(status);
+      out.entries.push({name,date,status,time_in:xlTime(row[4]),time_out:xlTime(row[5])});
+      for(const c in cols){const h=xlHours(row[c]);if(h>0)out.project_hours.push({name,date,project:cols[c],hours:Math.round(h*100)/100})}
+    }
+  }
+  out.projects=[...projSet];out.statuses=[...stSet];return out;
+}
+function parseSalarySheets(sheets,knownNames){
+  const MON=[["JAN",1],["FEB",2],["MAR",3],["APR",4],["MAY",5],["JUN",6],["JUL",7],["AUG",8],["SEP",9],["OCT",10],["NOV",11],["DEC",12]];
+  const lower=new Map(knownNames.map(n=>[n.toLowerCase(),n])),pay=[],newStaff=new Set();
+  const resolve=raw=>{
+    let k=String(raw).trim().toLowerCase();k=(ALIASES[k]||k).toLowerCase();
+    if(lower.has(k))return lower.get(k);
+    let best=null,bs=0;lower.forEach((orig,nm)=>{const s=dice(k,nm);if(s>bs){bs=s;best=orig}});
+    if(best&&bs>=0.8)return best;
+    const nn=titleCase(String(raw).trim());newStaff.add(nn);lower.set(nn.toLowerCase(),nn);return nn;
+  };
+  for(const sh of sheets){
+    const m=/^([A-Za-z]+)\s+(\d{4})/.exec(sh.name.trim());if(!m)continue;
+    const mo=MON.find(([p])=>m[1].toUpperCase().startsWith(p));if(!mo)continue;
+    for(let r=3;r<Math.min(sh.rows.length,40);r++){
+      const row=sh.rows[r]||[],nm=row[1],sal=row[2];
+      if(!nm||typeof sal!=="number")continue;
+      const key=String(nm).trim().toLowerCase();if(ARABIC.test(key)||key.startsWith("home"))continue;
+      pay.push({name:resolve(nm),month:`${m[2]}-${pad(mo[1])}`,salary:sal,health:typeof row[3]==="number"?row[3]:0});
+    }
+  }
+  return{pay,new_staff:[...newStaff]};
+}
+function readWorkbook(file){
+  return file.arrayBuffer().then(buf=>{
+    const wb=XLSX.read(buf,{type:"array"});
+    return wb.SheetNames.map((n,i)=>({name:n,hidden:!!(wb.Workbook&&wb.Workbook.Sheets&&wb.Workbook.Sheets[i]&&wb.Workbook.Sheets[i].Hidden),
+      rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null,blankrows:true})}));
+  });
+}
+async function chunked(key,items,extra,size=400,onProgress){
+  let total=0;for(let i=0;i<items.length;i+=size){const r=await api("app_import",{p_data:Object.assign({[key]:items.slice(i,i+size)},extra||{})});total+=r[key]||0;if(onProgress)onProgress(Math.min(i+size,items.length),items.length)}return total;
+}
+async function runImport(btn){
+  if(!needXlsx())return;
+  const isTs=btn.dataset.imp==="ts",f=$(isTs?"#f1":"#f2").files[0],out=$("#impout");if(!f)return;
+  btn.disabled=true;out.textContent=t("loading");
+  try{
+    const sheets=await readWorkbook(f);
+    if(isTs){
+      const p=parseTimesheetSheets(sheets,new Set(ME.statuses.map(s=>s.code)));
+      await api("app_import",{p_data:{statuses:p.statuses,employees:p.employees,projects:p.projects}});
+      const e=await chunked("entries",p.entries,null,400,(a,b)=>out.textContent=`entries ${a}/${b}`);
+      const h=await chunked("project_hours",p.project_hours,null,400);
+      out.textContent=`${t("importDone")}: ${p.employees.length} employees, ${p.entries.length} days (${e} saved), ${p.project_hours.length} project-hour rows (${h} saved)${p.skipped.length?`\nSkipped sheets: ${p.skipped.join(", ")}`:""}${p.statuses.length?`\nNew statuses: ${p.statuses.join(", ")}`:""}`;
+    }else{
+      await loadMe();
+      const p=parseSalarySheets(sheets,ME.employees.map(e=>e.name));
+      if(p.new_staff.length)await api("app_import",{p_data:{new_staff:p.new_staff}});
+      const n=await chunked("pay",p.pay,null,300);
+      out.textContent=`${t("importDone")}: ${p.pay.length} salary rows (${n} saved)${p.new_staff.length?`\nNew employees: ${p.new_staff.join(", ")}`:""}`;
+    }
+    await loadMe();
+  }catch(x){out.textContent="";if(x.message!=="auth")toast(x.message,true)}
+  btn.disabled=false;
+}
+
+/* ================================================================= go */
+if(typeof window!=="undefined")window.addEventListener("DOMContentLoaded",boot);
+</script>
+</body>
+</html>
