@@ -96,7 +96,7 @@ const T = {
   noLib:"The Excel library did not load. Check your internet connection and reload.",notAllowed:"You are not allowed to do this.",lang:"العربية",addEmp:"Add employee",
   confirm:"Are you sure?",edit:"Edit",regular:"Regular hrs",basic:"Basic pay",hoursPay:"Pay by regular hours when they differ from the standard month (extra becomes overtime)",on:"On",off:"Off",carry:"Carried over",payable:"Payable",paid:"Paid",remaining:"Remaining",pay:"Payment",payNote:"Whatever is not paid now is added to next month as a credit.",payFull:"Pay in full",clearPay:"Clear payment",stale:"Payroll changed after this payment was recorded. Save the payment again to refresh what carries forward.",unpaidPrev:"Unpaid balance from the previous month is included.",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
   importDone:"Import finished",allEmp:"Everyone",lockedUser:"locked",newUser:"Add a user",reset:"Reset PIN & link",
-  formula:"Net = Basic pay + Health + Overtime pay − Absence deduction + Credits − Advances & deductions. Basic pay = Salary when regular hours reach the standard month; otherwise regular hours × hourly rate (hours above it count as overtime). Payable = Net + amount carried over from last month. Remaining = Payable − Paid."},
+  formula:"Net = Basic pay + Health + Overtime pay − Absence deduction + Credits − Advances & deductions. Basic pay = Salary minus any missing regular hours × hourly rate (absent days are not counted here, they have their own deduction); regular hours above the standard month count as overtime. Payable = Net + amount carried over from last month. Remaining = Payable − Paid."},
  ar:{app:"الحضور والرواتب",overview:"نظرة عامة",timesheet:"سجل الحضور",payroll:"الرواتب",report:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",account:"حسابي",
   signin:"دخول",name:"الاسم",pin:"الرقم السري",signout:"خروج",wrong:"الاسم أو الرقم السري غير صحيح",hello:"أهلاً",month:"شهر الرواتب",employee:"الموظف",date:"التاريخ",day:"اليوم",status:"الحالة",in:"الحضور",out:"الانصراف",
   hours:"الساعات",ot:"إضافي",total:"الإجمالي",saved:"تم الحفظ",export:"تصدير Excel",fillProj:"املأ الأيام بدون ساعات مشروع على:",apply:"تطبيق",salary:"الراتب",health:"صحي",rate:"سعر الساعة",
@@ -184,9 +184,9 @@ const Calc={
       if(!has&&!salary&&!carry)return;
       const sh=emp.std_hours||std,rate=sh?salary/sh:0;
       /* hours-based pay: regular hours (up to a full day, plus paid leave/permission) are compared with the standard month.
-         Fewer -> basic pay = regular hours x rate. More -> basic pay = salary and the extra hours are paid as overtime. */
+         Missing hours (other than absent days, which have their own deduction) reduce basic pay at the hourly rate. Hours above the standard month are paid as overtime. */
       const regular=Math.max(0,hrs-ot)+credit;let basic=salary,extra=0;
-      if(hoursPay&&has){if(regular<sh-1e-9)basic=regular*rate;else extra=regular-sh}
+      if(hoursPay&&has){const target=sh-absent*dh;/* absent days are deducted once, by the absence line */if(regular<target-1e-9)basic=salary-(target-regular)*rate;else if(regular>sh)extra=regular-sh}
       const otTot=ot+extra,otPay=otTot*rate*mult,absDed=absent*dh*rate;
       const list=adj[emp.id]||[];
       const cr=list.filter(a=>a.kind==="credit").reduce((s,a)=>s+a.amount,0);
@@ -417,8 +417,8 @@ async function vReport(){
 /* ================================================================= employees, projects */
 async function vEmployees(){
   $("#view").innerHTML=`<div class="card"><h3>${t("addEmp")}</h3><form class="form" id="nf"><label>${t("name")}<input id="nn" required></label><label>${t("salary")}<input id="ns" type="number" step="0.01" value="0" min="0"></label><label>${t("health")}<input id="nh" type="number" step="0.01" value="0" min="0"></label><button class="btn">${t("add")}</button></form></div>
-   <div class="card"><div class="tw"><table><thead><tr><th>${t("name")}</th><th>${t("salary")}</th><th>${t("health")}</th><th>${t("startMonth")}</th><th>${t("active")}</th><th></th><th>${t("signinCol")}</th>${ME.user.role==="admin"?"<th></th>":""}</tr></thead><tbody>
-   ${ME.employees.map(e=>`<tr data-e="${e.id}"><td><input data-k="name" value="${esc(e.name)}"></td><td><input data-k="salary" type="number" step="0.01" min="0" style="width:105px" value="${e.salary}"></td><td><input data-k="health" type="number" step="0.01" min="0" style="width:85px" value="${e.health}"></td>
+   <div class="card"><div class="tw"><table><thead><tr><th>ID</th><th>${t("name")}</th><th>${t("salary")}</th><th>${t("health")}</th><th>${t("startMonth")}</th><th>${t("active")}</th><th></th><th>${t("signinCol")}</th>${ME.user.role==="admin"?"<th></th>":""}</tr></thead><tbody>
+   ${ME.employees.map(e=>`<tr data-e="${e.id}"><td class="n">${e.id}</td><td><input data-k="name" value="${esc(e.name)}"></td><td><input data-k="salary" type="number" step="0.01" min="0" style="width:105px" value="${e.salary}"></td><td><input data-k="health" type="number" step="0.01" min="0" style="width:85px" value="${e.health}"></td>
     <td><input data-k="month" type="month" style="width:150px"></td><td><input data-k="active" type="checkbox" ${e.active?"checked":""}></td><td><button class="btn" data-save>${t("save")}</button></td><td><button class="btn ghost" data-login>${t("makeLogin")}</button></td>${ME.user.role==="admin"?`<td><button class="btn bad" data-delemp>${t("del")}</button></td>`:""}</tr>`).join("")}</tbody></table></div></div>`;
   $("#nf").onsubmit=async e=>{e.preventDefault();try{const r=await api("app_employee_save",{p_data:{name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value}});await loadMe();toast("✓ "+t("saved"));vEmployees();
     if(confirm(t("makeLogin")+"?")){showCreds(await api("app_employee_login",{p_emp:r.id}))}}catch(x){toast(x.message,true)}};
@@ -496,7 +496,7 @@ function exportPayroll(p){
   const aoa=[[`Payroll ${p.month} (${isoDate(p.start)} to ${isoDate(p.end)})`],hdr];
   p.rows.forEach(r=>aoa.push([r.name,r.salary,r.health,+r.hours.toFixed(4),r.leave_credit,+r.overtime.toFixed(4),null,null,r.absent_days,null,r.credits,r.debits,null,r.carry,null,r.paid,null,+r.regular.toFixed(4),null]));
   const ws=XLSX.utils.aoa_to_sheet(aoa),first=3,last=first+p.rows.length-1,F=(a,f)=>{ws[a]={t:"n",f}};
-  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,`I${n}*${dh}*G${n}`);F(`S${n}`,hp&&r.has_data?`IF(R${n}<${r.std_hours},R${n}*G${n},B${n})`:`B${n}`);F(`M${n}`,`S${n}+C${n}+H${n}-J${n}+K${n}-L${n}`);F(`O${n}`,`M${n}+N${n}`);if(r.paid!=null)F(`Q${n}`,`O${n}-P${n}`)});
+  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,`I${n}*${dh}*G${n}`);F(`S${n}`,hp&&r.has_data?`IF(R${n}<${r.std_hours}-I${n}*${dh},B${n}-(${r.std_hours}-I${n}*${dh}-R${n})*G${n},B${n})`:`B${n}`);F(`M${n}`,`S${n}+C${n}+H${n}-J${n}+K${n}-L${n}`);F(`O${n}`,`M${n}+N${n}`);if(r.paid!=null)F(`Q${n}`,`O${n}-P${n}`)});
   ws[`A${last+1}`]={t:"s",v:"Total"};"BCDEFHIJKLMNOPQRS".split("").forEach(c=>F(`${c}${last+1}`,`SUM(${c}${first}:${c}${last})`));
   ws["!ref"]=`A1:S${last+1}`;ws["!cols"]=[{wch:24},...Array(18).fill({wch:15})];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,`Payroll ${p.month}`);XLSX.writeFile(wb,`payroll-${p.month}.xlsx`);
