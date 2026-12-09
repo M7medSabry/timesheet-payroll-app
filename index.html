@@ -94,7 +94,7 @@ const T = {
   otMult:"Overtime multiplier",cycle:"Payroll month starts on day (1 = calendar month)",lockThrough:"Lock entries up to (employees can't edit; HR can)",company:"Company name",
   statusRules:"Status rules",kWork:"Work – hours from in/out",kLeave:"Paid day (counts a standard day)",kOff:"Weekly day off (hours worked = overtime)",kAbsent:"Unpaid (deducted)",
   noLib:"The Excel library did not load. Check your internet connection and reload.",notAllowed:"You are not allowed to do this.",lang:"العربية",addEmp:"Add employee",
-  confirm:"Are you sure?",edit:"Edit",code:"Code",regular:"Regular hrs",basic:"Basic pay",hoursPay:"Pay by regular hours when they differ from the standard month (extra becomes overtime)",on:"On",off:"Off",carry:"Carried over",payable:"Payable",paid:"Paid",remaining:"Remaining",pay:"Payment",payNote:"Whatever is not paid now is added to next month as a credit.",payFull:"Pay in full",clearPay:"Clear payment",stale:"Payroll changed after this payment was recorded. Save the payment again to refresh what carries forward.",unpaidPrev:"Unpaid balance from the previous month is included.",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
+  confirm:"Are you sure?",edit:"Edit",code:"Code",overhead:"Overhead",ohItem:"Expense",ohPaid:"Paid",ohTotal:"Total overhead",ohShare:"Overhead share",labour:"Labour cost",projCost:"Total project cost",pctHours:"% of hours",ohNote:"Overhead is shared across projects in proportion to the project hours logged in this payroll month. Labour cost = project hours × the employee's hourly rate.",ohNoHours:"No project hours this month, so the overhead cannot be shared.",regular:"Regular hrs",basic:"Basic pay",hoursPay:"Pay by regular hours when they differ from the standard month (extra becomes overtime)",on:"On",off:"Off",carry:"Carried over",payable:"Payable",paid:"Paid",remaining:"Remaining",pay:"Payment",payNote:"Whatever is not paid now is added to next month as a credit.",payFull:"Pay in full",clearPay:"Clear payment",stale:"Payroll changed after this payment was recorded. Save the payment again to refresh what carries forward.",unpaidPrev:"Unpaid balance from the previous month is included.",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
   importDone:"Import finished",allEmp:"Everyone",lockedUser:"locked",newUser:"Add a user",reset:"Reset PIN & link",
   formula:"Net = Basic pay + Health + Overtime pay − Absence deduction + Credits − Advances & deductions. Basic pay = Salary minus any missing regular hours × hourly rate (absent days are not counted here, they have their own deduction); regular hours above the standard month count as overtime. Payable = Net + amount carried over from last month. Remaining = Payable − Paid."},
  ar:{app:"الحضور والرواتب",overview:"نظرة عامة",timesheet:"سجل الحضور",payroll:"الرواتب",report:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",account:"حسابي",
@@ -111,7 +111,7 @@ const T = {
   otMult:"معامل الإضافي",cycle:"يبدأ شهر الرواتب في اليوم (1 = شهر ميلادي)",lockThrough:"قفل التسجيلات حتى (لا يعدّلها الموظف؛ والموارد البشرية تعدّل)",company:"اسم الشركة",
   statusRules:"قواعد الحالات",kWork:"عمل – الساعات من الحضور والانصراف",kLeave:"يوم مدفوع (يحتسب يوماً قياسياً)",kOff:"عطلة أسبوعية (ساعات العمل = إضافي)",kAbsent:"غير مدفوع (يُخصم)",
   noLib:"تعذّر تحميل مكتبة Excel. تأكد من الإنترنت وأعد تحميل الصفحة.",notAllowed:"غير مسموح لك بهذا الإجراء.",lang:"English",addEmp:"إضافة موظف",
-  confirm:"هل أنت متأكد؟",edit:"تعديل",code:"الكود",regular:"ساعات عادية",basic:"الأساسي",hoursPay:"احسب الأجر بالساعات العادية عندما تختلف عن ساعات الشهر القياسية (الزيادة تُحتسب إضافي)",on:"مفعّل",off:"متوقف",carry:"مرحّل",payable:"المستحق",paid:"المدفوع",remaining:"المتبقي",pay:"الدفع",payNote:"أي مبلغ لم يُدفع الآن يُضاف إلى الشهر التالي كدائن.",payFull:"دفع كامل",clearPay:"مسح الدفعة",stale:"تغيّر كشف الراتب بعد تسجيل هذه الدفعة. احفظ الدفعة مرة أخرى لتحديث المبلغ المرحّل.",unpaidPrev:"يشمل الرصيد غير المدفوع من الشهر السابق.",forgot:"نسيت الرقم السري؟",forgotText:"اطلب من المدير أو الموارد البشرية إعادة تعيينه. سيعطونك رقماً سرياً جديداً أو رابطاً شخصياً، ثم تختار رقمك السري بعد الدخول.",unlock:"فتح القفل",unlocked:"تم فتح الحساب",delEmp:"حذف هذا الموظف وجميع سجلات الحضور والمشاريع والرواتب الخاصة به ودخوله؟ لا يمكن التراجع.",delUser:"حذف هذا المستخدم؟",
+  confirm:"هل أنت متأكد؟",edit:"تعديل",code:"الكود",overhead:"المصروفات العامة",ohItem:"البند",ohPaid:"مدفوع",ohTotal:"إجمالي المصروفات العامة",ohShare:"نصيب المشروع من المصروفات",labour:"تكلفة العمالة",projCost:"إجمالي تكلفة المشروع",pctHours:"% من الساعات",ohNote:"توزّع المصروفات العامة على المشاريع بنسبة ساعات المشروع في شهر الرواتب. تكلفة العمالة = ساعات المشروع × سعر ساعة الموظف.",ohNoHours:"لا توجد ساعات مشاريع هذا الشهر، لذلك لا يمكن توزيع المصروفات.",regular:"ساعات عادية",basic:"الأساسي",hoursPay:"احسب الأجر بالساعات العادية عندما تختلف عن ساعات الشهر القياسية (الزيادة تُحتسب إضافي)",on:"مفعّل",off:"متوقف",carry:"مرحّل",payable:"المستحق",paid:"المدفوع",remaining:"المتبقي",pay:"الدفع",payNote:"أي مبلغ لم يُدفع الآن يُضاف إلى الشهر التالي كدائن.",payFull:"دفع كامل",clearPay:"مسح الدفعة",stale:"تغيّر كشف الراتب بعد تسجيل هذه الدفعة. احفظ الدفعة مرة أخرى لتحديث المبلغ المرحّل.",unpaidPrev:"يشمل الرصيد غير المدفوع من الشهر السابق.",forgot:"نسيت الرقم السري؟",forgotText:"اطلب من المدير أو الموارد البشرية إعادة تعيينه. سيعطونك رقماً سرياً جديداً أو رابطاً شخصياً، ثم تختار رقمك السري بعد الدخول.",unlock:"فتح القفل",unlocked:"تم فتح الحساب",delEmp:"حذف هذا الموظف وجميع سجلات الحضور والمشاريع والرواتب الخاصة به ودخوله؟ لا يمكن التراجع.",delUser:"حذف هذا المستخدم؟",
   importDone:"اكتمل الاستيراد",allEmp:"الجميع",lockedUser:"مقفل",newUser:"إضافة مستخدم",reset:"إعادة تعيين الرقم السري والرابط",
   formula:"الصافي = الراتب + الصحي + أجر الإضافي − خصم الغياب + الدائن − السلف والخصومات. المستحق = الصافي + المرحّل من الشهر السابق. المتبقي = المستحق − المدفوع."}
 };
@@ -239,7 +239,7 @@ function render(){
   if(!ME)return renderLogin();
   if(ME.user.must_change)return renderNewPin();
   const tabs=[["overview",t("overview")],["timesheet",t("timesheet")],["payroll",t("payroll")]];
-  if(staff())tabs.push(["report",t("report")],["employees",t("employees")],["projects",t("projects")]);
+  if(staff())tabs.push(["report",t("report")],["overhead",t("overhead")],["employees",t("employees")],["projects",t("projects")]);
   if(ME.user.role==="admin")tabs.push(["admin",t("admin")]);
   tabs.push(["account",t("account")]);
   $("#app").innerHTML=`<header><span class="plate"><img src="logo.png" alt=""></span><h1>${esc(ME.settings.company)} · ${t("app")}</h1><span class="sp"></span>
@@ -249,7 +249,7 @@ function render(){
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
   $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
   $("#lo").onclick=async()=>{try{await api("app_logout")}catch(e){}signOutLocal("")};
-  const views={overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,report:vReport,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount};
+  const views={overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,report:vReport,overhead:vOverhead,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount};
   Promise.resolve(views[S.tab]()).catch(e=>{if(e.message!=="auth")$("#view").innerHTML=`<div class="card err">${esc(e.message)}</div>`});
 }
 function renderLogin(){
@@ -413,6 +413,33 @@ async function vReport(){
    ${Object.keys(by).map(pn=>`<h3>${esc(pn)} <span class="tag">${fmt(by[pn].reduce((a,x)=>a+x.hours,0))} h</span></h3><div class="tw"><table><tbody>${by[pn].map(x=>`<tr><td>${esc(x.emp)}</td><td class="n">${fmt(x.hours)}</td></tr>`).join("")}</tbody></table></div>`).join("")||`<p class="muted">${t("none")}</p>`}
    ${grand?`<p><b>${t("total")}: ${fmt(grand)} h</b></p>`:""}</div>`;
   bindBar(vReport);$("#xl").onclick=()=>exportAoa("project-hours-"+S.month,[["Project","Employee","Hours"],...rows.map(x=>[x.project,x.emp,x.hours])]);
+}
+
+/* ================================================================= overhead */
+async function vOverhead(){
+  const[s,e]=periodNow();
+  const[items,rep,pay]=await Promise.all([api("app_overhead_list",{p_month:S.month}),api("app_report_projects",{p_start:isoDate(s),p_end:isoDate(e)}),loadPay()]);
+  const rate={};pay.rows.forEach(r=>rate[r.name]=r.rate);
+  const total=items.reduce((a,x)=>a+x.amount,0),paid=items.filter(x=>x.paid).reduce((a,x)=>a+x.amount,0);
+  const pj={};rep.forEach(x=>{const o=pj[x.project]=pj[x.project]||{hours:0,labour:0};o.hours+=x.hours;o.labour+=x.hours*(rate[x.emp]||0)});
+  const names=Object.keys(pj).sort((a,b)=>a.localeCompare(b)),hrs=names.reduce((a,n)=>a+pj[n].hours,0);
+  const row=n=>{const sh=hrs?total*pj[n].hours/hrs:0;return{n,h:pj[n].hours,pct:hrs?pj[n].hours/hrs*100:0,lab:pj[n].labour,sh,all:pj[n].labour+sh}};
+  const rows=names.map(row);
+  $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(s)} → ${isoDate(e)}</span><span class="sp"></span><button class="btn" id="xl">${t("export")}</button></div>
+   <form class="form" id="of"><label>${t("ohItem")}<input id="on" required></label><label>${t("amount")}<input id="oa" type="number" step="0.01" min="0" required style="width:130px"></label><label>${t("note")}<input id="oo"></label><button class="btn">${t("add")}</button></form></div>
+   <div class="card"><div class="tw"><table><thead><tr><th>${t("ohItem")}</th><th class="n">${t("amount")}</th><th>${t("note")}</th><th>${t("ohPaid")}</th><th></th></tr></thead><tbody>
+   ${items.map(x=>`<tr data-o="${x.id}"><td><input data-k="name" value="${esc(x.name)}"></td><td><input data-k="amount" type="number" step="0.01" min="0" style="width:120px" value="${x.amount}"></td><td><input data-k="note" value="${esc(x.note)}"></td><td><input data-k="paid" type="checkbox" ${x.paid?"checked":""}></td><td style="white-space:nowrap"><button class="btn" data-save>${t("save")}</button> <button class="btn ghost" data-del>${t("del")}</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">${t("none")}</td></tr>`}
+   ${items.length?`<tr class="tot"><td>${t("ohTotal")}</td><td class="n">${fmt(total)}</td><td></td><td class="n">${fmt(paid)}</td><td></td></tr>`:""}</tbody></table></div></div>
+   <div class="card"><h3>${t("report")}</h3>${hrs||!total?"":`<p class="err">${t("ohNoHours")}</p>`}
+   <div class="tw"><table><thead><tr><th>${t("projects")}</th><th class="n">${t("hours")}</th><th class="n">${t("pctHours")}</th><th class="n">${t("labour")}</th><th class="n">${t("ohShare")}</th><th class="n">${t("projCost")}</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${fmt(r.h)}</td><td class="n">${fmt(r.pct,1)}%</td><td class="n">${fmt(r.lab)}</td><td class="n">${fmt(r.sh)}</td><td class="n"><b>${fmt(r.all)}</b></td></tr>`).join("")||`<tr><td colspan="6" class="muted">${t("none")}</td></tr>`}
+   ${rows.length?`<tr class="tot"><td>${t("total")}</td><td class="n">${fmt(hrs)}</td><td></td><td class="n">${fmt(rows.reduce((a,r)=>a+r.lab,0))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+r.sh,0))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+r.all,0))}</td></tr>`:""}</tbody></table></div><p class="muted">${t("ohNote")}</p></div>`;
+  bindBar(vOverhead);
+  $("#of").onsubmit=async ev=>{ev.preventDefault();try{await api("app_overhead_save",{p_data:{month:S.month,name:$("#on").value,amount:$("#oa").value,note:$("#oo").value,paid:false}});vOverhead()}catch(x){toast(x.message,true)}};
+  document.querySelectorAll("[data-o] [data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr"),g=k=>tr.querySelector(`[data-k=${k}]`);
+    try{await api("app_overhead_save",{p_data:{id:+tr.dataset.o,month:S.month,name:g("name").value,amount:g("amount").value,note:g("note").value,paid:g("paid").checked}});toast("✓ "+t("saved"));vOverhead()}catch(x){toast(x.message,true)}});
+  document.querySelectorAll("[data-o] [data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm")))return;try{await api("app_overhead_delete",{p_id:+b.closest("tr").dataset.o});vOverhead()}catch(x){toast(x.message,true)}});
+  $("#xl").onclick=()=>exportAoa("overhead-"+S.month,[["Expense","Amount","Note","Paid"],...items.map(x=>[x.name,x.amount,x.note,x.paid?"yes":"no"]),["Total",total],[],["Project","Hours","% of hours","Labour cost","Overhead share","Total project cost"],...rows.map(r=>[r.n,+r.h.toFixed(2),+r.pct.toFixed(2),+r.lab.toFixed(2),+r.sh.toFixed(2),+r.all.toFixed(2)])]);
 }
 
 /* ================================================================= employees, projects */

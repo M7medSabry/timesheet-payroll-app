@@ -1,0 +1,2 @@
+-- Monthly overhead expenses (rent, utilities...). Shared across projects in proportion to project hours (computed in the page).
+-- Applied as migration "overheads": table public.overheads + app_overhead_list / app_overhead_save / app_overhead_delete (staff only).
