@@ -96,7 +96,7 @@ const T = {
   noLib:"The Excel library did not load. Check your internet connection and reload.",notAllowed:"You are not allowed to do this.",lang:"العربية",addEmp:"Add employee",
   confirm:"Are you sure?",edit:"Edit",code:"Code",overhead:"Overhead",ohItem:"Expense",ohPaid:"Paid",ohTotal:"Total overhead",ohShare:"Overhead share",labour:"Labour cost",projCost:"Total project cost",pctHours:"% of hours",ohNote:"Overhead is shared across projects in proportion to the project hours logged in this payroll month. Labour cost = project hours × the employee's hourly rate.",ohNoHours:"No project hours this month, so the overhead cannot be shared.",regular:"Regular hrs",basic:"Basic pay",hoursPay:"Pay by regular hours when they differ from the standard month (extra becomes overtime)",on:"On",off:"Off",carry:"Carried over",payable:"Payable",paid:"Paid",remaining:"Remaining",pay:"Payment",payNote:"Whatever is not paid now is added to next month as a credit.",payFull:"Pay in full",clearPay:"Clear payment",stale:"Payroll changed after this payment was recorded. Save the payment again to refresh what carries forward.",unpaidPrev:"Unpaid balance from the previous month is included.",forgot:"Forgot your PIN?",forgotText:"Ask your admin or HR to reset it. They will give you a new PIN or a personal link, and you will choose your own PIN after signing in.",unlock:"Unlock",unlocked:"Account unlocked",delEmp:"Delete this employee and ALL their timesheet, project and salary records, and their sign-in? This cannot be undone.",delUser:"Delete this user?",
   importDone:"Import finished",allEmp:"Everyone",lockedUser:"locked",newUser:"Add a user",reset:"Reset PIN & link",
-  formula:"Net = Basic pay + Health + Overtime pay − Absence deduction + Credits − Advances & deductions. Basic pay = the full salary only when regular hours equal the standard month; with fewer hours it is regular hours × hourly rate (absent days are then already reflected, so not deducted again); hours above the standard month count as overtime. Payable = Net + amount carried over from last month. Remaining = Payable − Paid."},
+  formula:"Net = Basic pay + Health + Overtime pay − Absence deduction + Credits − Advances & deductions. If an employee has no worked hours in the month, Net = Credits only. Basic pay = the full salary only when regular hours equal the standard month; with fewer hours it is regular hours × hourly rate (absent days are then already reflected, so not deducted again); hours above the standard month count as overtime. Payable = Net + amount carried over from last month. Remaining = Payable − Paid."},
  ar:{app:"الحضور والرواتب",overview:"نظرة عامة",timesheet:"سجل الحضور",payroll:"الرواتب",report:"ساعات المشاريع",employees:"الموظفون",projects:"المشاريع",admin:"الإدارة",account:"حسابي",
   signin:"دخول",name:"الاسم",pin:"الرقم السري",signout:"خروج",wrong:"الاسم أو الرقم السري غير صحيح",hello:"أهلاً",month:"شهر الرواتب",employee:"الموظف",date:"التاريخ",day:"اليوم",status:"الحالة",in:"الحضور",out:"الانصراف",
   hours:"الساعات",ot:"إضافي",total:"الإجمالي",saved:"تم الحفظ",export:"تصدير Excel",fillProj:"املأ الأيام بدون ساعات مشروع على:",apply:"تطبيق",salary:"الراتب",health:"صحي",rate:"سعر الساعة",
@@ -190,12 +190,15 @@ const Calc={
       let hoursBased=false;
       if(hoursPay&&has){if(regular<sh-1e-9){basic=regular*rate;hoursBased=true}else if(regular>sh)extra=regular-sh}
       /* when basic pay is hours x rate, absent days already produce no hours, so they are not deducted a second time */
-      const otTot=ot+extra,otPay=otTot*rate*mult,absDed=hoursBased?0:absent*dh*rate;
+      /* no worked hours (and no paid leave) in the month: nothing is earned, net salary = credits only */
+      const zero=hoursPay&&hrs<1e-9&&credit<1e-9;
+      if(zero){basic=0;extra=0}
+      const otTot=ot+extra,otPay=otTot*rate*mult,absDed=(hoursBased||zero)?0:absent*dh*rate;
       const list=adj[emp.id]||[];
       const cr=list.filter(a=>a.kind==="credit").reduce((s,a)=>s+a.amount,0);
       const de=list.filter(a=>a.kind!=="credit").reduce((s,a)=>s+a.amount,0);
-      rows.push({emp_id:emp.id,code:emp.code||"",name:emp.name,active:emp.active,salary,health,std_hours:sh,hours:hrs,leave_credit:credit,overtime:otTot,regular,basic,hours_based:hoursBased,extra_ot:extra,absent_days:absent,rate,
-        overtime_pay:otPay,absence_deduction:absDed,credits:cr,debits:de,net:basic+health+otPay-absDed+cr-de,adjustments:list,has_data:has});
+      rows.push({emp_id:emp.id,code:emp.code||"",name:emp.name,active:emp.active,salary,health:zero?0:health,zero_hours:zero,std_hours:sh,hours:hrs,leave_credit:credit,overtime:otTot,regular,basic,hours_based:hoursBased,extra_ot:extra,absent_days:absent,rate,
+        overtime_pay:otPay,absence_deduction:absDed,credits:cr,debits:de,net:zero?cr:basic+health+otPay-absDed+cr-de,adjustments:list,has_data:has});
       const r=rows[rows.length-1],cp=pays[emp.id+"|"+month];r.carry=carry;r.payable=Math.round((r.net+carry)*100)/100;
       r.paid=cp?cp.paid:null;r.pay_note=cp?cp.note:"";r.remaining=cp?Math.round((r.payable-cp.paid)*100)/100:null;r.stale=!!cp&&Math.abs(cp.payable-r.payable)>0.01;
     });
@@ -526,7 +529,7 @@ function exportPayroll(p){
   const aoa=[[`Payroll ${p.month} (${isoDate(p.start)} to ${isoDate(p.end)})`],hdr];
   p.rows.forEach(r=>aoa.push([r.name,r.salary,r.health,+r.hours.toFixed(4),r.leave_credit,+r.overtime.toFixed(4),null,null,r.absent_days,null,r.credits,r.debits,null,r.carry,null,r.paid,null,+r.regular.toFixed(4),null,r.code]));
   const ws=XLSX.utils.aoa_to_sheet(aoa),first=3,last=first+p.rows.length-1,F=(a,f)=>{ws[a]={t:"n",f}};
-  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,hp&&r.has_data?`IF(R${n}<${r.std_hours},0,I${n}*${dh}*G${n})`:`I${n}*${dh}*G${n}`);F(`S${n}`,hp&&r.has_data?`IF(R${n}<${r.std_hours},R${n}*G${n},B${n})`:`B${n}`);F(`M${n}`,`S${n}+C${n}+H${n}-J${n}+K${n}-L${n}`);F(`O${n}`,`M${n}+N${n}`);if(r.paid!=null)F(`Q${n}`,`O${n}-P${n}`)});
+  p.rows.forEach((r,i)=>{const n=first+i;F(`G${n}`,`B${n}/${r.std_hours}`);F(`H${n}`,`F${n}*G${n}*${mult}`);F(`J${n}`,hp&&r.has_data?`IF(R${n}<${r.std_hours},0,I${n}*${dh}*G${n})`:`I${n}*${dh}*G${n}`);F(`S${n}`,hp&&r.has_data?`IF(R${n}<${r.std_hours},R${n}*G${n},B${n})`:`B${n}`);F(`M${n}`,hp?`IF(AND(D${n}=0,E${n}=0),K${n},S${n}+C${n}+H${n}-J${n}+K${n}-L${n})`:`S${n}+C${n}+H${n}-J${n}+K${n}-L${n}`);F(`O${n}`,`M${n}+N${n}`);if(r.paid!=null)F(`Q${n}`,`O${n}-P${n}`)});
   ws[`A${last+1}`]={t:"s",v:"Total"};"BCDEFHIJKLMNOPQRS".split("").forEach(c=>F(`${c}${last+1}`,`SUM(${c}${first}:${c}${last})`));
   ws["!ref"]=`A1:T${last+1}`;ws["!cols"]=[{wch:24},...Array(19).fill({wch:15})];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,`Payroll ${p.month}`);XLSX.writeFile(wb,`payroll-${p.month}.xlsx`);
