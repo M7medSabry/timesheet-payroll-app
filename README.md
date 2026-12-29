@@ -21,6 +21,12 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - Payroll month runs from the 27th of the previous month to the 26th (Admin → Settings).
 - Admin can set a "lock entries up to" date so employees can't change old days.
 
+## Tasks
+- **Tasks**: Admin/HR schedule tasks per employee on a weekly grid (repeat, drag to move). Employees see only their own tasks, log hours and submit them.
+- **Task review**: Admin/HR approve a submitted task, return it with remarks, or reopen an approved one.
+- Task hours never change pay. Payroll uses only the daily in/out times and statuses.
+- Needs `supabase/10_tasks.sql` in the database. Until it has been run, the task pages show a message and everything else works.
+
 ## Importing the old Excel files
 Admin → Import: upload a timesheet workbook (one sheet per employee) and the salaries workbook.
 
@@ -29,5 +35,5 @@ The page is public, the data is not. Tables have row-level security with no poli
 
 ## Files
 - `index.html`, `logo.png`: the app.
-- `supabase/01_auth.sql … 04_unique_names.sql`: database schema and functions, applied in order.
+- `supabase/01_auth.sql … 10_tasks.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.

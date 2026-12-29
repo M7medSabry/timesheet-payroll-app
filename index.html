@@ -6,67 +6,128 @@
 <meta name="referrer" content="no-referrer">
 <title>Timesheet &amp; Payroll</title>
 <link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=block">
 <style>
-:root{--bg:#eef2f7;--panel:#fff;--fg:#202b3c;--muted:#53657b;--line:#d9e2ec;--accent:#205c9b;--soft:#f3f6fa;--ok:#1d8a5a;--warn:#c27a0e;--bad:#c0392f;--teal:#259b86;--gold:#c49346;--violet:#8d83ba}
-@media (prefers-color-scheme:dark){:root{--bg:#151b25;--panel:#202a38;--fg:#eef4fa;--muted:#b7c4d4;--line:#3b4b5e;--accent:#89bfff;--soft:#182230;--ok:#4fc08d;--warn:#e3a54b;--bad:#ee7168}}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI Variable","Aptos","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px #192d4510}
-header .plate{background:#fff;border-radius:7px;padding:4px 7px;display:block}header img{height:26px;width:auto;display:block}
-header h1{font-size:16px;margin:0;font-weight:650}header .sp{flex:1}
-header .who{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto}
-nav button{flex:0 0 auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:38px;white-space:nowrap}
-nav button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.brand{display:none}
-main{max-width:1520px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:16px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#103450,#1c5b72);color:#fff;border-radius:12px;padding:24px}
-.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;color:#e5f0fa}
-.hero:after{content:"";position:absolute;inset-inline-end:-36px;top:-86px;width:240px;height:240px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 32px #ffffff09,0 0 0 64px #ffffff06;pointer-events:none}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:14px 16px;box-shadow:0 4px 18px #0a24400a}
-.kpi:nth-child(4n+2){border-top-color:var(--teal)}.kpi:nth-child(4n+3){border-top-color:var(--gold)}.kpi:nth-child(4n+4){border-top-color:var(--violet)}
-.kpi b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.kpi span{color:var(--muted);font-size:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;box-shadow:0 5px 22px #0b25400c}
-.card h3{margin:0 0 10px;font-size:15px}
-.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.muted{color:var(--muted);font-size:12px}
-input,select,textarea{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:38px;max-width:100%}
-input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
-.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;text-decoration:none;font:inherit;cursor:pointer;min-height:38px}
-@media(prefers-color-scheme:dark){.btn{color:#0d1b2a}}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.btn.bad{background:var(--bad);color:#fff}.btn[disabled]{opacity:.5;cursor:not-allowed}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar label{display:flex;gap:6px;align-items:center;color:var(--muted)}.bar .sp{flex:1}
-.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:74vh}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:start;padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
-th{background:var(--soft);color:var(--muted);font-weight:600;position:sticky;top:0;z-index:1}
-td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
-tr.off td{background:var(--soft)}tr.bad td{background:color-mix(in srgb,var(--bad) 13%,transparent)}tr.tot td{font-weight:700;background:var(--soft)}
-td input[type=time]{width:112px}td input.p{width:70px;text-align:end}td select{max-width:170px}
-.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;border:1px solid var(--line);background:var(--soft)}.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}
-.pos{color:var(--ok)}.neg{color:var(--bad)}.err{color:var(--bad)}
-.saved{font-size:11px;color:var(--ok);min-width:56px;display:inline-block}
-.form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.form label{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px}
-.login{max-width:430px;margin:11vh auto;padding:0 14px;display:flex;flex-direction:column;gap:12px}.login .card{display:flex;flex-direction:column;gap:12px}
-.login input,.login .btn{width:100%}.login img{height:34px;width:auto;align-self:flex-start;background:#fff;border-radius:7px;padding:5px 8px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;max-width:92vw;font-size:13px}
-.toast.err{background:var(--bad);color:#fff}
-.drawer-bg{position:fixed;inset:0;background:rgba(8,12,20,.5);z-index:40}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(520px,100%);background:var(--panel);border-inline-start:1px solid var(--line);z-index:41;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.drawer h2{margin:0;font-size:18px}
-.secret{font:600 15px ui-monospace,Consolas,monospace;background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;direction:ltr;text-align:left}
-details summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
-@media (min-width:861px){
- header{margin-inline-start:224px}
- nav{position:fixed;z-index:20;inset-block:0;inset-inline-start:0;width:224px;padding:14px 12px 18px;background:linear-gradient(180deg,#12263b,#172d43);flex-direction:column;gap:3px;overflow-y:auto}
- .brand{display:block;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;padding:12px 12px 16px;border-bottom:1px solid #ffffff22;margin-bottom:10px}
- nav button{border-radius:7px;text-align:start;color:#dce7f3;background:transparent;border:1px solid transparent;min-height:42px;padding:9px 14px;font-weight:500}
- nav button:hover{background:#2b4561;color:#fff}nav button.on{color:#fff;background:#2d5579;border-color:#496b8c;box-shadow:inset 3px 0 0 #87c9f2}
- main{margin-inline-start:224px;padding:26px}
-}
-@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:18px}}
-@media print{nav,header .r,.bar .btn,.btn{display:none!important}header,main{margin:0!important}}
+:root{color-scheme:light dark;
+--primary:light-dark(#003A3E,#96D0D6);--on-primary:light-dark(#fff,#00363A);--primary-hover:light-dark(#0F5257,#C6FAFF);
+--sec:light-dark(#D0E7E9,#384D4F);--on-sec:light-dark(#1F3436,#D0E7E9);
+--bg:light-dark(#F6F8F7,#111414);--card:light-dark(#fff,#191C1C);--low:light-dark(#EFF2F1,#1D2020);--high:light-dark(#E0E5E4,#323535);
+--tint:light-dark(#E9F3F4,#1B2B2D);--ink:light-dark(#191C1C,#E1E3E3);--muted:light-dark(#404849,#BFC8C9);--line:light-dark(#C5CDCE,#404849);
+--ok-bg:light-dark(#DCFCE7,#14532D);--ok:light-dark(#14532D,#DCFCE7);--rev:light-dark(#4C1D95,#E3DBFF);
+--warn-bg:light-dark(#FEF3C7,#5A3410);--warn:light-dark(#78350F,#FEF3C7);--err-bg:light-dark(#FFDAD6,#7A1016);--err-ink:light-dark(#690005,#FFDAD6);--err:light-dark(#BA1A1A,#FFB4AB);
+--sans:"Instrument Sans","IBM Plex Sans Arabic",system-ui,"Segoe UI",sans-serif;--serif:"Instrument Serif","IBM Plex Sans Arabic",Georgia,serif;--num:"Spline Sans Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.25px;line-height:1.15}
+h1{font-size:26px;line-height:1}h2{font-size:28px}h3{font-size:15px;font-weight:600}.big{font-size:28px;line-height:34px;font-variant-numeric:tabular-nums}
+:lang(ar) h1,:lang(ar) h2{letter-spacing:0;font-weight:600;font-size:23px;line-height:1.4}
+.mono{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:500}
+.mut{color:var(--muted)}.sm{font-size:13px}.teal{color:var(--primary)}.purple{color:var(--rev)}.red,.neg{color:var(--err)}.pos{color:light-dark(#14693A,#8FE0AE)}
+.ic{font-family:"Material Symbols Outlined";font-size:20px;line-height:1;width:1em;height:1em;overflow:hidden;display:inline-block;white-space:nowrap;flex:none;font-feature-settings:"liga";font-weight:400;letter-spacing:0;direction:ltr}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.end{justify-content:flex-end}.stack{display:grid;gap:4px}.sect{display:grid;gap:14px}
+.wrap,main{max-width:1440px;margin:0 auto;padding-inline:24px}
+main{padding-block:24px 64px;display:grid;gap:24px}main[inert]{opacity:.55}
+.loading{padding:64px 0;text-align:center;color:var(--muted)}
+
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:12px;display:grid;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.plate{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:block;flex:none}.plate img{height:22px;width:auto;display:block}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{padding:8px 12px;border:0;background:none;border-radius:8px;color:var(--muted);font-weight:600;white-space:nowrap;flex:none;cursor:pointer;transition:background .12s ease-out}
+nav button:hover{background:var(--low)}nav button[aria-current]{background:var(--sec);color:var(--on-sec)}
+nav button:focus-visible{outline-offset:-2px}
+.step{display:inline-flex;align-items:center;background:var(--low);border:1px solid var(--line);border-radius:8px}
+.step button{background:none;border:0;color:inherit;height:38px;min-width:36px;cursor:pointer;display:grid;place-items:center;border-radius:7px}
+.step button:hover:not(:disabled){background:var(--high)}.step button:disabled{opacity:.35;cursor:default}
+.step input{border:0!important;background:none!important;min-height:38px!important;width:165px!important;padding:4px 6px!important;font-size:14px!important;font-weight:500;text-align:center}
+.step .mono{padding-inline:6px;font-size:13px;white-space:nowrap}
+
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:8px;border:0;background:var(--primary);color:var(--on-primary);font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s ease-out}
+.btn:hover{background:var(--primary-hover)}.btn.sec{background:var(--sec);color:var(--on-sec)}.btn.pl{background:var(--low);color:var(--ink)}.btn.sec:hover,.btn.pl:hover{background:var(--high);color:var(--ink)}
+.btn.bad{background:var(--err-bg);color:var(--err-ink)}.btn.bad:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.sq{padding:0;width:40px}td .btn{min-height:36px;padding:6px 12px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-weight:600;font-size:12px;white-space:nowrap;background:var(--high);color:var(--muted)}
+.k-work{background:var(--sec);color:var(--on-sec)}.k-leave,.k-ok{background:var(--ok-bg);color:var(--ok)}.k-absent{background:var(--err-bg);color:var(--err-ink)}.k-warn{background:var(--warn-bg);color:var(--warn)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:16px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{padding:16px;gap:4px}.kpi>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tint{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px}
+.scroll{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{background:var(--low);text-align:start;font-size:13px;font-weight:600;color:var(--muted);padding:12px 14px;white-space:nowrap;position:sticky;top:0;z-index:2}
+td{padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+.n{text-align:end;white-space:nowrap}tr.tot td{background:var(--low);font-weight:600}
+.pin{position:sticky;inset-inline-start:0;z-index:1}th.pin{z-index:3}
+.act{position:sticky;inset-inline-end:0;z-index:1}th.act{z-index:3}
+.ts td{padding:6px 10px;white-space:nowrap}.ts tr.off td{background:var(--low)}.ts tr.bad td{background:var(--err-bg)}
+.ts input,.ts select{min-height:38px!important;font-size:14px!important;padding:6px 8px!important}
+.ts input[type=time]{width:118px}.ts select{width:170px}.ts input.p{width:76px;text-align:end}
+.saved{font-size:12px;color:light-dark(#14693A,#8FE0AE);min-width:60px;display:inline-block}
+.grid{table-layout:fixed;min-width:1060px}.grid th:first-child{width:200px}
+.grid td{vertical-align:top;padding:10px 8px;border-inline-start:1px solid var(--line)}
+.grid td:first-child{border-inline-start:0;background:var(--low);padding-inline:14px}
+.grid th.today{color:var(--primary);box-shadow:inset 0 -2px var(--primary)}.grid td.out{background:var(--low)}
+.task{display:grid;gap:6px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;transition:border-color .12s}
+.task:hover{border-color:var(--primary)}.task .pill{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.add{height:44px;width:100%;display:grid;place-items:center;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--muted);cursor:pointer}.add:hover{border-color:var(--primary);color:var(--primary)}
+.day{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line)}.day:first-child{border-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.people{display:grid;gap:8px;max-height:66vh;overflow:auto;padding:2px}
+.person{width:100%;text-align:start;border:1px solid var(--line);cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--low);border-radius:8px;padding:12px}
+.person:hover{border-color:var(--primary)}.person[aria-current=true]{background:var(--tint);border-color:var(--primary)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--high);display:grid;place-items:center;font-weight:600;flex:none}
+[aria-current=true]>.av,.av.lg{background:var(--primary);color:var(--on-primary)}.av.lg{width:56px;height:56px;font:400 26px var(--serif)}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+.fields{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 16px;align-items:end}
+.f{display:grid;gap:4px;align-content:start}.fields>*{grid-column:span 6}.fields>.f3{grid-column:span 3}.fields>.f4{grid-column:span 4}.fields>.f12{grid-column:span 12}
+.f>span,.lab{font-size:13px;font-weight:600;color:var(--muted)}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;font-size:16px}
+input:disabled,select:disabled{opacity:.6}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary);margin:0;flex:none}
+.check{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--low);border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer}
+.err{color:var(--err);font-weight:600}.err:empty{display:none}
+.bar{height:8px;border-radius:99px;background:var(--high);overflow:hidden}.bar i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.lines{display:grid;gap:6px}.lines>div{display:flex;justify-content:space-between;gap:12px}
+.empty{padding:48px 24px;text-align:center;justify-items:center;gap:12px}
+.secret{font:600 15px var(--num);background:var(--low);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;direction:ltr;text-align:left}
+details summary{cursor:pointer;color:var(--primary);font-weight:600;padding:6px 0}
+.login{max-width:440px;margin:10vh auto;padding:0 16px}.login .btn{width:100%}.login form{display:grid;gap:12px}
+
+dialog{border:0;background:var(--card);color:var(--ink);padding:0;margin:0;margin-inline-start:auto;height:100dvh;max-height:none;width:min(520px,100vw);max-width:none;border-start-start-radius:16px;border-end-start-radius:16px;box-shadow:0 12px 40px #0004;animation:in .22s cubic-bezier(.2,0,0,1)}
+dialog::backdrop{background:#0b151680}@keyframes in{from{transform:translateX(var(--from,40px));opacity:0}}[dir=rtl]{--from:-40px}
+.dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:4}
+.db{padding:20px 24px 24px;display:grid;gap:18px}
+.toast{inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;border-radius:8px;background:light-dark(#2E3131,#E1E3E3);color:light-dark(#EFF1F1,#2E3131);padding:12px 16px;width:max-content;max-width:calc(100vw - 32px);position:fixed;z-index:60}
+.toast.err{background:var(--err-bg);color:var(--err-ink)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.half,.three{grid-template-columns:minmax(0,1fr)}.people{display:flex;overflow-x:auto;padding-bottom:6px}.person{flex:0 0 250px}}
+@media(max-width:600px){.wrap,main{padding-inline:16px}header{position:static}.fields>*,.fields>.f3,.fields>.f4{grid-column:span 12}.fields>.f3{grid-column:span 6}.kpis{gap:10px}.kpi{padding:12px}.big,h2{font-size:25px}.kpi .ic{display:none}.card{padding:16px}.dh,.db{padding-inline:16px}h1{font-size:22px}.plate img{height:17px}.act{position:static}td.pin,th.pin{max-width:140px;white-space:normal}.grid th:first-child{width:130px}.grid{min-width:940px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{nav,.btn,.step button,.act{display:none!important}header{position:static}.scroll{max-height:none;overflow:visible}}
+.fields .grow{flex:1}
+.k-review{background:light-dark(#EDE9FE,#3B2A6B);color:var(--rev)}
+.cell{display:grid;gap:8px;align-content:start}.task.ret{border-color:var(--err)}.task b{font-weight:600;line-height:1.35;overflow-wrap:anywhere}.grid td.over{background:var(--tint)}
+.cell .task+.add{height:28px;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:0;border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;background:var(--high);color:var(--muted);min-height:32px}
+.chip.k-work{background:var(--sec);color:var(--on-sec)}.chip.k-ok{background:var(--ok-bg);color:var(--ok)}.chip.k-absent{background:var(--err-bg);color:var(--err-ink)}.chip.k-review{background:light-dark(#EDE9FE,#3B2A6B);color:var(--rev)}
+.chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--primary)}.chip.all[aria-pressed=true]{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.two.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.list{display:grid;gap:8px}
+.item{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;display:grid;gap:6px}.item:hover{border-color:var(--primary)}.item[aria-current=true]{background:var(--tint);border-color:var(--primary)}
+.tl{border-inline-start:2px solid var(--line);padding-inline-start:16px;display:grid;gap:14px;list-style:none;margin:0}
+textarea{min-height:68px;resize:vertical}.fields>.f8{grid-column:span 8}.fields:has(textarea){align-items:start}
+.step button.mono{padding-inline:8px;font-size:13px;white-space:nowrap}
+@media(min-width:601px){td.pin b{white-space:nowrap}.grid td.pin b{white-space:normal}.fields .span2{grid-column:span 2!important}}
+@media(max-width:1000px){.two.rev{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fields>.f8{grid-column:span 12}.fields>.f3x{grid-column:span 6}.fields>.btn{grid-column:span 12}}
+.task .mono{flex:none}
 </style>
 </head>
 <body>
@@ -115,6 +176,41 @@ const T = {
   importDone:"اكتمل الاستيراد",allEmp:"الجميع",lockedUser:"مقفل",newUser:"إضافة مستخدم",reset:"إعادة تعيين الرقم السري والرابط",
   formula:"الصافي = الراتب + الصحي + أجر الإضافي − خصم الغياب + الدائن − السلف والخصومات. المستحق = الصافي + المرحّل من الشهر السابق. المتبقي = المستحق − المدفوع."}
 };
+/* text added with the TempoLedger layout */
+Object.assign(T.en,{prev:"Previous month",next:"Next month",prevW:"Previous week",nextW:"Next week",close:"Close",cancel:"Cancel",
+  teamWeek:"Weekly team schedule",teamWeekSub:"Select a day to open that person's timesheet.",myWeek:"My week",openTs:"Open timesheet",openPay:"Open payroll",
+  tsSub:"Changes save as soon as you leave a field. A day turns red when its project hours don't match the hours worked.",
+  paySum:"Payroll summary",payTitle:"Employee payroll breakdown",paySub:"Record payments and adjustments for each person.",howCalc:"How net salary is worked out",
+  repTitle:"Project hours by employee",ohTitle:"Monthly overhead",addExpense:"Add expense",ohSplit:"Project cost allocation",projHours:"Project hours",
+  dir:"Team directory",dirSub:"Select a person to edit their profile and salary.",inactive:"Inactive",newEmp:"New employee",newEmpSub:"Fill in their details and salary.",
+  salTitle:"Salary",salSub:"Choose the month a changed salary starts from. Without a month, people who already have dated salaries keep their old pay.",activeSub:"Turn off to remove this person from new months and keep their past records.",
+  signinSub:"Creates a new PIN and personal link. The old ones stop working.",delTitle:"Delete employee",delSub:"Also deletes their timesheet, salary records and sign-in.",
+  discard:"Discard unsaved changes?",projSub:"Active projects appear as columns in the timesheet.",addProj:"Add project",settingsSub:"These apply to the whole company.",importSub:"Upload the old Excel workbooks.",days:"days",outMonth:"Other month",absentDays:"Absent days"});
+Object.assign(T.ar,{prev:"الشهر السابق",next:"الشهر التالي",prevW:"الأسبوع السابق",nextW:"الأسبوع التالي",close:"إغلاق",cancel:"إلغاء",
+  teamWeek:"جدول الفريق الأسبوعي",teamWeekSub:"اختر يوماً لفتح سجل حضور الموظف.",myWeek:"أسبوعي",openTs:"فتح سجل الحضور",openPay:"فتح الرواتب",
+  tsSub:"تُحفظ التغييرات تلقائياً. يظهر اليوم باللون الأحمر عندما لا تساوي ساعات المشاريع ساعات العمل.",
+  paySum:"ملخص الرواتب",payTitle:"تفاصيل رواتب الموظفين",paySub:"سجّل المدفوعات والتسويات لكل موظف.",howCalc:"كيف يُحسب صافي الراتب",
+  repTitle:"ساعات المشاريع حسب الموظف",ohTitle:"المصروفات العامة الشهرية",addExpense:"إضافة مصروف",ohSplit:"توزيع تكلفة المشاريع",projHours:"ساعات المشاريع",
+  dir:"دليل الفريق",dirSub:"اختر موظفاً لتعديل بياناته وراتبه.",inactive:"غير نشط",newEmp:"موظف جديد",newEmpSub:"أدخل بيانات الموظف وراتبه.",
+  salTitle:"الراتب",salSub:"اختر الشهر الذي يبدأ منه الراتب الجديد. بدون شهر، يبقى الراتب القديم لمن لديه رواتب مؤرخة.",activeSub:"أوقفه لإزالة الموظف من الأشهر الجديدة مع الاحتفاظ بسجلاته السابقة.",
+  signinSub:"ينشئ رقماً سرياً ورابطاً شخصياً جديدين، وتتوقف البيانات القديمة عن العمل.",delTitle:"حذف الموظف",delSub:"يحذف أيضاً سجل الحضور والرواتب وبيانات الدخول.",
+  discard:"تجاهل التغييرات غير المحفوظة؟",projSub:"تظهر المشاريع النشطة كأعمدة في سجل الحضور.",addProj:"إضافة مشروع",settingsSub:"تُطبّق على الشركة بالكامل.",importSub:"ارفع ملفات Excel القديمة.",days:"أيام",outMonth:"شهر آخر",absentDays:"أيام الغياب"});
+Object.assign(T.en,{tasks:"Tasks",review:"Task review",tasksSetup:"The task pages need one database update first: run supabase/10_tasks.sql in the Supabase SQL editor, then reload.",teamWeek:"Weekly team attendance",
+  stAssigned:"Assigned",stInProgress:"In progress",stForReview:"For review",stReturned:"Returned",stCompleted:"Completed",allTasks:"All tasks",prHigh:"High",prNormal:"Normal",prLow:"Low",
+  weekTasks:"Tasks this week",weekDone:"Approved hours this week",anyDate:"From every date",hrsShort:"hours planned or logged",tasksTitle:"Weekly task schedule",tasksSub:"Drag a task to move it, or select it to review, edit or log hours. Task hours don't change pay.",thisWeek:"Go to this week",assign:"Assign task",
+  myTasks:"My tasks",myTasksSub:"Start tasks, log the hours worked and submit them for review. Keep filling in your timesheet too, because pay is based on it.",noTasks:"No tasks scheduled this week.",lateTasks:"Returned from other weeks",start:"Start",view:"View",revise:"Revise and resubmit",logSubmit:"Log and submit",
+  loggedHrs:"Hours",planned:"Planned hours",taskLocked:"This period is locked. Ask HR to make the change.",instructions:"Instructions and deliverables",askedFor:"What needs revising",hoursWorked:"Hours worked",progress:"Progress and notes",empNotes:"Employee notes",remarks:"Review remarks",remarksHint:"Approval note, or what needs to be revised",remarksReopen:"Why this needs to be reopened",
+  saveProgress:"Save progress",submitReview:"Submit for review",returnTask:"Return for revision",approve:"Approve",reopen:"Reopen for revision",timeline:"Status timeline",badHours:"Hours worked must be more than 0 and at most 24.",needRemarks:"Write what needs to be revised first.",delTask:"Delete this task? This cannot be undone.",taskDetails:"Task details",
+  taskTitle:"Task title",project:"Project",priority:"Priority",startTime:"Start time",endTime:"End time",repeats:"Repeats",once:"One time",everyDay:"Every day except Friday",everyWeek:"Every week",repeatUntil:"Repeat until",badTimes:"The end time must be after the start time.",needUntil:"Choose the last date for the repeating task.",tooMany:"That makes more than 100 tasks. Choose an earlier end date.",
+  reviewTitle:"Review queue",reviewSub:"Waiting and returned tasks are from every date. Completed tasks are from",waiting:"waiting",nothing:"Nothing to review",nothingSub:"Tasks appear here when an employee submits them."});
+Object.assign(T.ar,{tasks:"المهام",review:"مراجعة المهام",tasksSetup:"تحتاج صفحات المهام إلى تحديث قاعدة البيانات أولاً: شغّل الملف supabase/10_tasks.sql في محرر SQL في Supabase ثم أعد تحميل الصفحة.",teamWeek:"حضور الفريق الأسبوعي",
+  stAssigned:"مُسندة",stInProgress:"قيد التنفيذ",stForReview:"للمراجعة",stReturned:"مُعادة",stCompleted:"مكتملة",allTasks:"كل المهام",prHigh:"عالية",prNormal:"عادية",prLow:"منخفضة",
+  weekTasks:"مهام هذا الأسبوع",weekDone:"الساعات المعتمدة هذا الأسبوع",anyDate:"من كل التواريخ",hrsShort:"ساعة مخططة أو مسجلة",tasksTitle:"جدول المهام الأسبوعي",tasksSub:"اسحب المهمة لنقلها، أو اخترها لمراجعتها أو تعديلها أو تسجيل ساعاتها. ساعات المهام لا تغيّر الراتب.",thisWeek:"الذهاب إلى هذا الأسبوع",assign:"إسناد مهمة",
+  myTasks:"مهامي",myTasksSub:"ابدأ المهام وسجّل ساعات العمل ثم أرسلها للمراجعة. استمر في تعبئة سجل الحضور لأن الراتب يُحسب منه.",noTasks:"لا توجد مهام هذا الأسبوع.",lateTasks:"مهام مُعادة من أسابيع أخرى",start:"بدء",view:"عرض",revise:"تعديل وإعادة إرسال",logSubmit:"تسجيل وإرسال",
+  loggedHrs:"الساعات",planned:"الساعات المخططة",taskLocked:"هذه الفترة مقفلة. اطلب التعديل من الموارد البشرية.",instructions:"التعليمات والمطلوب تسليمه",askedFor:"المطلوب تعديله",hoursWorked:"ساعات العمل",progress:"التقدم والملاحظات",empNotes:"ملاحظات الموظف",remarks:"ملاحظات المراجعة",remarksHint:"ملاحظة الاعتماد أو المطلوب تعديله",remarksReopen:"سبب إعادة فتح المهمة",
+  saveProgress:"حفظ التقدم",submitReview:"إرسال للمراجعة",returnTask:"إعادة للتعديل",approve:"اعتماد",reopen:"إعادة فتح للتعديل",timeline:"سجل الحالات",badHours:"يجب أن تكون الساعات أكبر من 0 ولا تزيد عن 24.",needRemarks:"اكتب المطلوب تعديله أولاً.",delTask:"حذف هذه المهمة؟ لا يمكن التراجع.",taskDetails:"تفاصيل المهمة",
+  taskTitle:"عنوان المهمة",project:"المشروع",priority:"الأولوية",startTime:"وقت البدء",endTime:"وقت الانتهاء",repeats:"التكرار",once:"مرة واحدة",everyDay:"كل يوم ما عدا الجمعة",everyWeek:"كل أسبوع",repeatUntil:"التكرار حتى",badTimes:"يجب أن يكون وقت الانتهاء بعد وقت البدء.",needUntil:"اختر آخر تاريخ للمهمة المتكررة.",tooMany:"عدد المهام أكثر من 100. اختر تاريخ انتهاء أقرب.",
+  reviewTitle:"قائمة المراجعة",reviewSub:"المهام المنتظرة والمُعادة من كل التواريخ. المهام المكتملة من",waiting:"بانتظار المراجعة",nothing:"لا يوجد ما يحتاج إلى مراجعة",nothingSub:"تظهر المهام هنا عندما يرسلها الموظف."});
 const DAYS_AR={Mon:"الإثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت",Sun:"الأحد"};
 let lang="en";
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ar")?"ar":"en")}catch(e){}
@@ -129,7 +225,7 @@ const isoDate=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`
 const parseDate=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-function toast(msg,bad){const e=document.createElement("div");e.className="toast"+(bad?" err":"");e.textContent=msg;document.body.appendChild(e);setTimeout(()=>e.remove(),bad?6000:2600)}
+function toast(msg,bad){const e=document.createElement("div");e.className="toast"+(bad?" err":"");e.textContent=msg;e.setAttribute("role",bad?"alert":"status");document.body.appendChild(e);if(e.showPopover){e.popover="manual";e.showPopover()}setTimeout(()=>e.remove(),bad?6000:2600)}
 function copyText(s){try{navigator.clipboard.writeText(s);toast(t("copied"))}catch(e){prompt(t("copy"),s)}}
 const readStore=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
 const writeStore=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
@@ -208,7 +304,7 @@ const Calc={
 
 /* ================================================================= server calls */
 let KEY=readStore("ts_key"),ME=null,flashError="";
-const S={tab:"overview",emp:null,month:null,pay:null,fill:""};
+const S={tab:"overview",emp:null,month:null,pay:null,week:null,day:null,person:null,tweek:null,tfilter:"All",rfilter:"All",task:null};
 async function rpc(fn,args){
   const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
   let j=null;try{j=await r.json()}catch(e){}
@@ -238,275 +334,494 @@ function defaultMonth(){const c=+ME.settings.cycle_start_day,n=new Date();let y=
 const periodNow=()=>Calc.period(S.month,ME.settings.cycle_start_day);
 
 /* ================================================================= shell */
+const ic=(n,c="")=>`<span class="ic ${c}" aria-hidden="true">${n}</span>`;
+const F=(label,html,cls="")=>`<label class="f ${cls}"><span>${label}</span>${html}</label>`;
+const kpi=(label,icon,value,sub="",cls="")=>`<div class="card kpi"><div><h3 class="sm">${label}</h3><span class="${cls}">${ic(icon)}</span></div><p class="big ${cls}">${value}</p>${sub?`<p class="sm mut">${sub}</p>`:""}</div>`;
+const title=(h,sub="",side="")=>`<div class="row between"><div class="stack"><h2>${h}</h2>${sub?`<p class="mut">${sub}</p>`:""}</div>${side?`<div class="row">${side}</div>`:""}</div>`;
+const initials=n=>String(n||"?").trim().split(/\s+/).map(w=>[...w][0]).slice(0,2).join(lang==="ar"?"\u200c":"").toUpperCase();
+const locale=()=>lang==="ar"?"ar-EG-u-nu-latn":"en-GB";
+const dNice=(d,o={day:"numeric",month:"short"})=>d.toLocaleDateString(locale(),o);
+const periodText=()=>{const[s,e]=periodNow(),o={day:"numeric",month:"short",year:"numeric"};return`${dNice(s,o)} – ${dNice(e,o)}`};
+const dowName=k=>lang==="ar"?DAYS_AR[k]:k;
+const stName=c=>{const x=ME.statuses.find(s=>s.code===c);return lang==="ar"||!x?c:x.label_en||c};
+
 function setLang(l){lang=l;writeStore("lang",l);render()}
+const langBtn=`<button class="btn pl" id="lg" type="button"></button>`;
+function bindLang(){$("#lg").textContent=t("lang");$("#lg").onclick=()=>setLang(lang==="en"?"ar":"en")}
+/* Every load gets a number. A slow reply for a month, person or page that is no longer on screen is dropped. */
+let SEQ=0;
+const track=()=>{const n=++SEQ;return()=>n===SEQ&&!!ME&&!!$("#view")};
+const VIEWS=()=>({overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,tasks:vTasks,review:vReview,report:vReport,overhead:vOverhead,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount});
+/* Load the current page again. The old content can't be edited meanwhile, so nothing is saved to the wrong month or person. */
+async function go(){
+  const v=$("#view"),x=$("#xl"),tab=S.tab;v.inert=true;if(x)x.disabled=true;
+  const p=VIEWS()[tab](),n=SEQ;
+  try{await p}catch(e){if(n===SEQ&&e.message!=="auth"&&$("#view"))$("#view").innerHTML=`<div class="card err">${esc(e.message)}</div>`}
+  if(n===SEQ&&$("#view")){$("#view").inert=false;const y=$("#xl");if(y&&y.onclick)y.disabled=false}
+}
+function openTab(k){S.tab=k;render();window.scrollTo(0,0)}
+function shiftMonth(n){const d=new Date(+S.month.slice(0,4),+S.month.slice(5,7)-1+n,1);setMonth(`${d.getFullYear()}-${pad(d.getMonth()+1)}`)}
+function setMonth(m){S.month=m||S.month;S.pay=null;S.week=null;$("#mon").value=S.month;go()}
 function render(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t("app");
+  document.querySelectorAll("dialog").forEach(d=>d.close());
   if(!ME)return renderLogin();
   if(ME.user.must_change)return renderNewPin();
-  const tabs=[["overview",t("overview")],["timesheet",t("timesheet")],["payroll",t("payroll")]];
+  const tabs=[["overview",t("overview")],["tasks",t("tasks")],...(staff()?[["review",t("review")]]:[]),["timesheet",t("timesheet")],["payroll",t("payroll")]];
   if(staff())tabs.push(["report",t("report")],["overhead",t("overhead")],["employees",t("employees")],["projects",t("projects")]);
   if(ME.user.role==="admin")tabs.push(["admin",t("admin")]);
-  tabs.push(["account",t("account")]);
-  $("#app").innerHTML=`<header><span class="plate"><img src="logo.png" alt=""></span><h1>${esc(ME.settings.company)} · ${t("app")}</h1><span class="sp"></span>
-    <span class="who">${esc(ME.user.username)} · ${esc(ME.user.role)}</span><button class="btn ghost" id="lg">${t("lang")}</button><button class="btn ghost" id="lo">${t("signout")}</button></header>
-   <nav><div class="brand">${esc(ME.settings.company)} / ${t("app").toUpperCase()}</div>${tabs.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</nav>
-   <main id="view"><p class="muted">${t("loading")}</p></main>`;
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
-  $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
+  const monthly=["overview","review","timesheet","payroll","report","overhead"].includes(S.tab),xl=monthly&&!["overview","review"].includes(S.tab)&&(S.tab!=="payroll"||staff());
+  $("#app").innerHTML=`<header><div class="wrap">
+    <div class="row between"><div class="brand"><span class="plate"><img src="logo.png" alt=""></span><div><h1>${t("app")}</h1><p class="sm mut">${esc(ME.settings.company)}</p></div></div>
+     <div class="row"><button class="btn ${S.tab==="account"?"sec":"pl"}" data-tab="account" title="${t("account")}">${ic("person")}${esc(ME.user.username)} · ${esc(ME.user.role)}</button>${langBtn}<button class="btn pl sq" id="lo" aria-label="${t("signout")}" title="${t("signout")}">${ic("logout","flip")}</button></div></div>
+    <div class="row between"><nav>${tabs.map(([k,l])=>`<button data-tab="${k}"${S.tab===k?' aria-current="page"':""}>${l}</button>`).join("")}</nav>
+     <div class="row">${monthly?`<div class="step" role="group" aria-label="${t("month")}"><button id="mp" aria-label="${t("prev")}" title="${t("prev")}">${ic("chevron_left","flip")}</button><input type="month" id="mon" value="${S.month}" aria-label="${t("month")}"><button id="mn" aria-label="${t("next")}" title="${t("next")}">${ic("chevron_right","flip")}</button></div>`:""}
+     ${xl?`<button class="btn" id="xl" disabled>${ic("table_view")}${t("export")}</button>`:""}</div></div></div></header>
+   <main id="view"><p class="loading">${t("loading")}</p></main>`;
+  const cur=$("nav [aria-current]"),nav=$("nav");if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-16-(lang==="ar"?nav.clientWidth-cur.offsetWidth-32:0);
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(S.tab==="employees"&&!leaveEmp())return;openTab(b.dataset.tab)});
+  bindLang();
   $("#lo").onclick=async()=>{try{await api("app_logout")}catch(e){}signOutLocal("")};
-  const views={overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,report:vReport,overhead:vOverhead,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount};
-  Promise.resolve(views[S.tab]()).catch(e=>{if(e.message!=="auth")$("#view").innerHTML=`<div class="card err">${esc(e.message)}</div>`});
+  if(monthly){$("#mon").onchange=e=>setMonth(e.target.value);$("#mp").onclick=()=>shiftMonth(-1);$("#mn").onclick=()=>shiftMonth(1)}
+  go();
 }
+const loginCard=(h,p,body)=>`<div class="login"><div class="card"><div><span class="plate" style="display:inline-block"><img src="logo.png" alt=""></span></div><div class="stack"><h2>${h}</h2>${p?`<p class="mut">${p}</p>`:""}</div>${body}</div></div>`;
 function renderLogin(){
-  $("#app").innerHTML=`<div class="login"><div class="card"><img src="logo.png" alt=""><h2 style="margin:0">${t("app")}</h2>
-   <form id="f" style="display:flex;flex-direction:column;gap:10px"><input id="u" placeholder="${t("name")}" autocomplete="username" required>
-   <input id="p" type="password" placeholder="${t("pin")}" autocomplete="current-password" required>
-   <div class="err" id="e">${esc(flashError)}</div><button class="btn" id="go">${t("signin")}</button></form>
-   <details><summary>${t("forgot")}</summary><p class="muted">${t("forgotText")}</p></details><button class="btn ghost" id="lg" type="button">${t("lang")}</button></div></div>`;
-  flashError="";
-  $("#lg").onclick=()=>setLang(lang==="en"?"ar":"en");
+  $("#app").innerHTML=loginCard(t("app"),"",`<form id="f">${F(t("name"),`<input id="u" autocomplete="username" required>`)}${F(t("pin"),`<input id="p" type="password" autocomplete="current-password" required>`)}
+   <div class="err" id="e" role="alert">${esc(flashError)}</div><button class="btn" id="go">${t("signin")}</button></form>
+   <details><summary>${t("forgot")}</summary><p class="mut">${t("forgotText")}</p></details>${langBtn}`);
+  flashError="";bindLang();
   $("#f").onsubmit=async e=>{
     e.preventDefault();$("#go").disabled=true;$("#e").textContent="";
     try{
       const r=await rpc("app_login",{p_name:$("#u").value,p_pin:$("#p").value});
       if(!r.ok){$("#e").textContent=r.error==="Wrong name or PIN"?t("wrong"):r.error;$("#go").disabled=false;return}
       KEY=r.key;writeStore("ts_key",KEY);await loadMe();render();
-    }catch(x){$("#e").textContent=x.message;$("#go").disabled=false}
+    }catch(x){if($("#e")){$("#e").textContent=x.message;$("#go").disabled=false}}
   };
 }
 function renderNewPin(){
-  $("#app").innerHTML=`<div class="login"><div class="card"><img src="logo.png" alt=""><h2 style="margin:0">${t("newPinTitle")}</h2><p class="muted">${t("newPinText")}</p>
-   <form id="f" style="display:flex;flex-direction:column;gap:10px"><input id="p1" type="password" placeholder="${t("newPin")}" minlength="6" autocomplete="new-password" required>
-   <input id="p2" type="password" placeholder="${t("repeatPin")}" minlength="6" autocomplete="new-password" required><div class="err" id="e"></div><button class="btn">${t("save")}</button></form></div></div>`;
+  $("#app").innerHTML=loginCard(t("newPinTitle"),t("newPinText"),`<form id="f">${F(t("newPin"),`<input id="p1" type="password" minlength="6" autocomplete="new-password" required>`)}
+   ${F(t("repeatPin"),`<input id="p2" type="password" minlength="6" autocomplete="new-password" required>`)}<div class="err" id="e" role="alert"></div><button class="btn">${t("save")}</button></form>`);
   $("#f").onsubmit=async e=>{e.preventDefault();
     if($("#p1").value!==$("#p2").value){$("#e").textContent=t("pinMismatch");return}
-    try{await api("app_set_pin",{p_pin:$("#p1").value});ME.user.must_change=0;render()}catch(x){$("#e").textContent=x.message}};
+    try{await api("app_set_pin",{p_pin:$("#p1").value});ME.user.must_change=0;render()}catch(x){if($("#e"))$("#e").textContent=x.message}};
 }
 
 /* ----- pieces shared by several views */
-const monthBox=()=>`<label>${t("month")} <input type="month" id="mon" value="${S.month}"></label>`;
-const empBox=()=>staff()?`<label>${t("employee")} <select id="emp">${ME.employees.filter(e=>e.active||e.id==S.emp).slice().sort(byCode).map(e=>`<option value="${e.id}" ${e.id==S.emp?"selected":""}>${esc(e.code?e.code+" – "+e.name:e.name)}</option>`).join("")}</select></label>`:"";
-function bindBar(fn){const m=$("#mon");if(m)m.onchange=()=>{S.month=m.value||S.month;S.pay=null;fn()};const e=$("#emp");if(e)e.onchange=()=>{S.emp=+e.value;fn()}}
-function modal(html){
-  const bg=document.createElement("div");bg.className="drawer-bg";const d=document.createElement("div");d.className="drawer";d.innerHTML=html;
-  const close=()=>{bg.remove();d.remove()};bg.onclick=close;document.body.append(bg,d);d.querySelectorAll("[data-close]").forEach(b=>b.onclick=close);return{d,close};
+const empBox=()=>staff()?F(t("employee"),`<select id="emp">${ME.employees.filter(e=>e.active||e.id==S.emp).slice().sort(byCode).map(e=>`<option value="${e.id}" ${e.id==S.emp?"selected":""}>${esc(e.code?e.code+" – "+e.name:e.name)}</option>`).join("")}</select>`):"";
+/* side panel */
+function modal(h,html,sub=""){
+  const d=document.createElement("dialog");d.setAttribute("aria-labelledby","dlg-title");
+  d.innerHTML=`<div class="dh"><div class="stack"><h2 id="dlg-title">${h}</h2>${sub?`<p class="sm mut">${sub}</p>`:""}</div><button class="btn pl sq" data-close aria-label="${t("close")}">${ic("close")}</button></div><div class="db">${html}</div>`;
+  const close=()=>d.close();d.addEventListener("close",()=>d.remove());
+  d.addEventListener("mousedown",e=>{if(e.target===d)close()});
+  document.body.append(d);d.querySelectorAll("[data-close]").forEach(b=>b.onclick=close);d.showModal();return{d,close};
 }
 function showCreds(r){
-  const link=`${location.origin}${location.pathname}#k=${r.link_key}`;
-  const {d}=modal(`<h2>${t("credsTitle")}</h2><p class="muted">${t("credsNote")}</p>
-    <div><div class="muted">${t("name")}</div><div class="secret">${esc(r.name||r.username)}</div></div>
-    <div><div class="muted">${t("username")}</div><div class="secret">${esc(r.username)}</div></div>
-    <div><div class="muted">${t("pin")}</div><div class="secret">${esc(r.pin)}</div></div>
-    <div><div class="muted">${t("link")}</div><div class="secret">${esc(link)}</div><p><button class="btn ghost" id="cl">${t("copy")} ${t("link")}</button></p></div>
-    <button class="btn" data-close>OK</button>`);
+  const link=`${location.origin}${location.pathname}#k=${r.link_key}`,line=(l,v)=>`<div class="stack"><p class="lab">${l}</p><div class="secret">${esc(v)}</div></div>`;
+  const {d}=modal(t("credsTitle"),`<p class="tint">${t("credsNote")}</p>${line(t("name"),r.name||r.username)}${line(t("username"),r.username)}${line(t("pin"),r.pin)}${line(t("link"),link)}
+    <div class="row end"><button class="btn sec" id="cl">${ic("content_copy")}${t("copy")} ${t("link")}</button><button class="btn" data-close>OK</button></div>`);
   d.querySelector("#cl").onclick=()=>copyText(link);
 }
 const kindLabel=k=>({work:t("kWork"),leave:t("kLeave"),off:t("kOff"),absent:t("kAbsent")}[k]);
+const none=()=>`<section class="card empty"><p class="mut">${t("none")}</p></section>`;
 
 /* ================================================================= overview */
-async function loadPay(){
-  const[s,e]=periodNow();
-  const data=await api("app_payroll_data",{p_start:isoDate(s),p_end:isoDate(e),p_month:S.month});
-  S.pay=Calc.payroll(data,ME.settings,ME.statuses,S.month);return S.pay;
+async function loadPay(ok){
+  const month=S.month,[s,e]=periodNow();
+  const data=await api("app_payroll_data",{p_start:isoDate(s),p_end:isoDate(e),p_month:month});
+  const p=Calc.payroll(data,ME.settings,ME.statuses,month);p.entries=data.entries;
+  if(!ok||ok())S.pay=p;return p;
+}
+/* weeks run Saturday to Friday; only days of the payroll month on screen are loaded */
+const weekOf=d=>addDays(d,-((d.getDay()+1)%7));
+function weekStart(p){
+  if(!S.week){const n=parseDate(isoDate(new Date()));S.week=isoDate(weekOf(n>=p.start&&n<=p.end?n:p.start))}
+  return parseDate(S.week);
 }
 async function vOverview(){
-  const p=await loadPay(),rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0);
-  const kp=staff()
-   ?[[t("activeEmp"),rows.filter(r=>r.active).length],[t("worked"),fmt(sum("hours"),1)],[t("ot"),fmt(sum("overtime"),1)],[t("netPay"),fmt(sum("net"),0)]]
-   :(()=>{const r=rows[0]||{hours:0,overtime:0,leave_credit:0,net:0};return[[t("worked"),fmt(r.hours,1)],[t("ot"),fmt(r.overtime,1)],[t("leaveDays"),fmt(r.leave_credit/(+ME.settings.day_hours||9),0)],[t("myNet"),fmt(r.net,0)]]})();
-  $("#view").innerHTML=`<div class="hero"><h2>${t("hello")}, ${esc(ME.user.username)}</h2><p>${t("period")}: ${isoDate(p.start)} → ${isoDate(p.end)}</p></div>
-   <div class="bar" style="margin:0">${monthBox()}</div>
-   <div class="kpis">${kp.map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-   ${staff()?`<div class="card"><h3>${t("payroll")}</h3><div class="tw"><table><thead><tr><th>${t("code")}</th><th>${t("employee")}</th><th class="n">${t("worked")}</th><th class="n">${t("ot")}</th><th class="n">${t("net")}</th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.overtime)}</td><td class="n"><b>${fmt(r.net)}</b></td></tr>`).join("")||`<tr><td colspan="5" class="muted">${t("none")}</td></tr>`}</tbody></table></div></div>`:""}`;
-  bindBar(vOverview);
+  const ok=track(),p=await loadPay(ok);if(!ok())return;
+  drawOverview(p);
+}
+function drawOverview(p){
+  const rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0),me=rows[0]||{hours:0,overtime:0,leave_credit:0,net:0},st=staff();
+  const ws=weekStart(p),days=Array.from({length:7},(_,i)=>addDays(ws,i)),today=isoDate(new Date()),inside=d=>d>=p.start&&d<=p.end;
+  const kmap={},by={};ME.statuses.forEach(s=>kmap[s.code]=s.kind);p.entries.forEach(e=>{by[e.emp_id+"|"+e.date]=e});
+  const calc=e=>Calc.dayCalc(kmap[e.status],e.time_in,e.time_out,+ME.settings.day_hours);
+  const at=(id,d)=>{const e=by[id+"|"+isoDate(d)];return e&&e.status?e:null};
+  const what=e=>{const c=calc(e);return`<span class="pill k-${kmap[e.status]}">${esc(stName(e.status))}</span>${e.time_in&&e.time_out?`<span class="mono sm" dir="ltr">${esc(e.time_in.slice(0,5))} – ${esc(e.time_out.slice(0,5))}</span>`:""}${c.hours?`<span class="mono sm mut">${fmt(c.hours)}${c.overtime?` · <span class="purple">+${fmt(c.overtime)}</span>`:""}</span>`:""}`};
+  const wk=`<div class="step" role="group"><button id="wp" ${ws<=p.start?"disabled":""} aria-label="${t("prevW")}" title="${t("prevW")}">${ic("chevron_left","flip")}</button><span class="mono">${dNice(days[0])} – ${dNice(days[6])}</span><button id="wn" ${addDays(ws,7)>p.end?"disabled":""} aria-label="${t("nextW")}" title="${t("nextW")}">${ic("chevron_right","flip")}</button></div>`;
+  $("#view").innerHTML=`${title(`${t("hello")}, ${esc(ME.user.username)}`,`${t("period")}: ${periodText()}`,`<button class="btn sec" data-go="${st?"payroll":"timesheet"}">${ic(st?"payments":"edit_calendar")}${st?t("openPay"):t("openTs")}</button>`)}
+   <section class="kpis">${st?kpi(t("activeEmp"),"group",rows.filter(r=>r.active).length,"","teal")+kpi(t("worked"),"schedule",fmt(sum("hours"),1),"","teal")+kpi(t("ot"),"more_time",fmt(sum("overtime"),1),"","purple")+kpi(t("netPay"),"account_balance_wallet",fmt(sum("net"),0),"","teal")
+     :kpi(t("worked"),"schedule",fmt(me.hours,1),"","teal")+kpi(t("ot"),"more_time",fmt(me.overtime,1),"","purple")+kpi(t("leaveDays"),"event_available",fmt(me.leave_credit/(+ME.settings.day_hours||9),0))+kpi(t("myNet"),"account_balance_wallet",fmt(me.net,0),"","teal")}</section>
+   <section class="sect">${title(st?t("teamWeek"):t("myWeek"),st?t("teamWeekSub"):"",wk)}
+   ${st?`<div class="scroll"><table class="grid"><thead><tr><th scope="col" class="pin">${t("employee")}</th>${days.map(d=>`<th scope="col" class="${isoDate(d)===today?"today":""}">${dowName(DOW[d.getDay()])} <span class="mono">${dNice(d)}</span></th>`).join("")}</tr></thead><tbody>
+     ${rows.map(r=>`<tr><td class="pin"><b>${esc(r.name)}</b><p class="sm mut">${esc(r.code)}</p><p class="mono sm teal">${fmt(days.reduce((a,d)=>{const e=at(r.emp_id,d);return a+(e?calc(e).hours:0)},0))}</p></td>${days.map(d=>{const e=at(r.emp_id,d),lbl=`${esc(r.name)}, ${isoDate(d)}`;
+       return inside(d)?`<td><button class="${e?"task":"add"}" data-open="${r.emp_id}|${isoDate(d)}" aria-label="${lbl}${e?", "+esc(stName(e.status)):""}">${e?what(e):ic("add")}</button></td>`:`<td class="out sm mut">${t("outMonth")}</td>`}).join("")}</tr>`).join("")||`<tr><td colspan="8" class="mut">${t("none")}</td></tr>`}</tbody></table></div>`
+     :`<div class="card" style="padding:0;gap:0">${days.filter(inside).map(d=>{const e=ME.user.emp_id&&at(ME.user.emp_id,d);return`<div class="day"><b>${dowName(DOW[d.getDay()])} <span class="mono mut">${dNice(d)}</span></b><span class="row">${e?what(e):`<span class="mut">–</span>`}</span></div>`}).join("")}</div>`}</section>
+   ${st?`<section class="sect"><h2>${t("paySum")}</h2><div class="scroll"><table><thead><tr><th>${t("code")}</th><th>${t("employee")}</th><th class="n">${t("worked")}</th><th class="n">${t("ot")}</th><th class="n">${t("net")}</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td class="mono mut">${esc(r.code)}</td><td><b>${esc(r.name)}</b></td><td class="n mono">${fmt(r.hours)}</td><td class="n mono mut">${fmt(r.overtime)}</td><td class="n mono teal">${fmt(r.net)}</td></tr>`).join("")||`<tr><td colspan="5" class="mut">${t("none")}</td></tr>`}</tbody></table></div></section>`:""}`;
+  $("#wp").onclick=()=>{S.week=isoDate(addDays(ws,-7));drawOverview(p)};
+  $("#wn").onclick=()=>{S.week=isoDate(addDays(ws,7));drawOverview(p)};
+  $("[data-go]").onclick=e=>openTab(e.currentTarget.dataset.go);
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const[id,d]=b.dataset.open.split("|");S.emp=+id;S.day=d;openTab("timesheet")});
+}
+
+/* ================================================================= tasks: weekly schedule and review (needs supabase/10_tasks.sql) */
+const TASK_ST=["Assigned","In Progress","For Review","Returned","Completed"];
+const TASK_CLS={"Assigned":"","In Progress":"k-work","For Review":"k-review","Returned":"k-absent","Completed":"k-ok"};
+const tStat=s=>t("st"+s.replace(/ /g,""));
+const tPill=s=>`<span class="pill ${TASK_CLS[s]||""}">${esc(tStat(s))}</span>`;
+const tNo=x=>`TSK-${x.id}`;
+const empName=id=>(ME.employees.find(e=>e.id===id)||{}).name||"";
+const projName=id=>(ME.projects.find(p=>p.id===id)||{}).name||"";
+const tDay=d=>{const x=parseDate(d);return`${dowName(DOW[x.getDay()])} ${dNice(x)}`};
+const tTime=x=>`<span dir="ltr">${esc(x.time_start)} – ${esc(x.time_end)}</span>`;
+const stampText=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleString(locale(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};
+const taskHours=(a,b)=>{const m=x=>{const p=String(x).split(":");return+p[0]*60+ +p[1]};return a&&b&&b>a?(m(b)-m(a))/60:0};
+const taskDrafts={}; /* text typed on a task but not sent yet */
+let tasksOpen=[];
+async function loadTasks(s,e){
+  try{return await api("app_tasks",{p_start:s,p_end:e})}
+  catch(x){if(/app_tasks|schema cache/i.test(x.message))throw new Error(t("tasksSetup"));throw x}
+}
+const chips=(name,list,cur)=>`<div class="chips" role="group">${["All",...list].map(s=>`<button class="chip ${s==="All"?"all":TASK_CLS[s]}" data-${name}="${s}" aria-pressed="${cur===s}">${s==="All"?t("allTasks"):tStat(s)}</button>`).join("")}</div>`;
+const taskLocked=x=>ME.user.role==="employee"&&!!ME.settings.lock_through&&x.date<=ME.settings.lock_through;
+const canLog=x=>["Assigned","In Progress","Returned"].includes(x.status)&&!taskLocked(x);
+
+async function vTasks(){
+  const ok=track(),today=isoDate(new Date());if(!S.tweek)S.tweek=isoDate(weekOf(parseDate(today)));
+  const ws=parseDate(S.tweek),days=Array.from({length:7},(_,i)=>isoDate(addDays(ws,i))),st=staff();
+  const all=await loadTasks(days[0],days[6]);if(!ok())return;tasksOpen=all;
+  const week=all.filter(x=>x.date>=days[0]&&x.date<=days[6]),n=s=>all.filter(x=>x.status===s).length,h=l=>l.reduce((a,x)=>a+x.hours,0);
+  const step=`<div class="step" role="group"><button id="wp" aria-label="${t("prevW")}" title="${t("prevW")}">${ic("chevron_left","flip")}</button><button class="mono" id="w0" title="${t("thisWeek")}">${dNice(ws)} – ${dNice(addDays(ws,6))}</button><button id="wn" aria-label="${t("nextW")}" title="${t("nextW")}">${ic("chevron_right","flip")}</button></div>`;
+  const cards=`<section class="kpis">${kpi(t("weekTasks"),"task_alt",week.length,fmt(h(week),1)+" "+t("hrsShort"),"teal")}${kpi(t("weekDone"),"check_circle",fmt(h(week.filter(x=>x.status==="Completed")),1),"","teal")}${kpi(t("stForReview"),"rate_review",n("For Review"),t("anyDate"),"purple")}${kpi(t("stReturned"),"replay",n("Returned"),t("anyDate"),"red")}</section>`;
+  if(st){
+    const people=ME.employees.filter(e=>e.active||week.some(x=>x.emp_id===e.id)).slice().sort(byCode),f=S.tfilter||"All";
+    $("#view").innerHTML=`${cards}<section class="sect">${title(t("tasksTitle"),t("tasksSub"),step+`<button class="btn" id="nt">${ic("add_task")}${t("assign")}</button>`)}${chips("tf",TASK_ST,f)}
+     <div class="scroll"><table class="grid"><thead><tr><th scope="col" class="pin">${t("employee")}</th>${days.map(d=>`<th scope="col" class="${d===today?"today":""}">${tDay(d)}</th>`).join("")}</tr></thead><tbody>
+     ${people.map(e=>`<tr><td class="pin"><b>${esc(e.name)}</b><p class="sm mut">${esc(e.code||"")}</p></td>${days.map(d=>{const l=week.filter(x=>x.emp_id===e.id&&x.date===d&&(f==="All"||x.status===f));
+       return`<td data-drop="${e.id}|${d}"><div class="cell">${l.map(x=>`<button class="task ${x.status==="Returned"?"ret":""}" data-task="${x.id}" ${x.status==="Completed"?"":'draggable="true"'}><span class="row between" style="flex-wrap:nowrap;gap:6px;align-items:flex-start"><b>${esc(x.title)}</b><span class="mono sm mut">${fmt(x.hours,1)}</span></span><span class="row" style="gap:6px">${tPill(x.status)}${x.priority==="High"?`<span class="pill k-warn">${t("prHigh")}</span>`:""}</span></button>`).join("")}${e.active?`<button class="add" data-new="${e.id}|${d}" aria-label="${t("assign")}: ${esc(e.name)}, ${d}">${ic("add")}</button>`:""}</div></td>`}).join("")}</tr>`).join("")||`<tr><td colspan="8" class="mut">${t("none")}</td></tr>`}</tbody></table></div></section>`;
+    $("#nt").onclick=()=>taskForm({emp_id:(people.find(e=>e.active)||{}).id,date:days.includes(today)?today:days[0]});
+    document.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{S.tfilter=b.dataset.tf;go()});
+    document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>{const[id,d]=b.dataset.new.split("|");taskForm({emp_id:+id,date:d})});
+    dragTasks();
+  }else{
+    const late=all.filter(x=>x.status==="Returned"&&!week.includes(x));
+    const item=x=>`<div class="day"><div class="mono mut sm">${tDay(x.date)}<br>${tTime(x)}</div><div style="flex:1 1 240px"><h3>${esc(x.title)}</h3><p class="sm mut">${esc([projName(x.project_id),x.status==="Returned"?x.remarks:x.notes||x.instructions].filter(Boolean).join(" · "))}</p></div>
+      <div class="row"><span class="mono">${fmt(x.hours)}</span>${tPill(x.status)}${canLog(x)&&x.status==="Assigned"?`<button class="btn sec" data-start="${x.id}">${t("start")}</button>`:""}<button class="btn ${canLog(x)?"":"pl"}" data-task="${x.id}">${!canLog(x)?t("view"):x.status==="Returned"?t("revise"):t("logSubmit")}</button></div></div>`;
+    $("#view").innerHTML=`${cards}<section class="sect">${title(t("myTasks"),t("myTasksSub"),step)}<div class="card" style="padding:0;gap:0">${week.map(item).join("")||`<p class="empty mut">${t("noTasks")}</p>`}</div></section>
+     ${late.length?`<section class="sect"><h2>${t("lateTasks")}</h2><div class="card" style="padding:0;gap:0">${late.map(item).join("")}</div></section>`:""}`;
+    document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>act(b,async()=>{await api("app_task_step",{p_id:+b.dataset.start,p_step:"start"});go()}));
+  }
+  const w=n=>{S.tweek=n===0?null:isoDate(addDays(ws,n));go()};
+  $("#wp").onclick=()=>w(-7);$("#wn").onclick=()=>w(7);$("#w0").onclick=()=>w(0);
+  document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>taskDrawer(all.find(x=>x.id===+b.dataset.task)));
+}
+/* run one save, with its button off meanwhile; errors go to the box beside it or to a message */
+async function act(b,fn,box){
+  if(b)b.disabled=true;if(box)box.textContent="";
+  try{await fn();return true}catch(x){if(x.message!=="auth"){if(box&&box.isConnected)box.textContent=x.message;else toast(x.message,true)}return false}finally{if(b)b.disabled=false}
+}
+function dragTasks(){
+  let id=0;const cells=[...document.querySelectorAll("[data-drop]")],clear=()=>cells.forEach(c=>c.classList.remove("over"));
+  document.querySelectorAll('[draggable="true"]').forEach(b=>{b.ondragstart=e=>{id=+b.dataset.task;e.dataTransfer.setData("text/plain",String(id));e.dataTransfer.effectAllowed="move"};b.ondragend=()=>{id=0;clear()}});
+  cells.forEach(c=>{c.ondragover=e=>{if(id){e.preventDefault();clear();c.classList.add("over")}};
+    c.ondrop=e=>{if(!id)return;e.preventDefault();clear();const x=tasksOpen.find(y=>y.id===id),[emp,date]=c.dataset.drop.split("|");id=0;
+      if(!x||(x.emp_id===+emp&&x.date===date))return;
+      act(null,async()=>{await api("app_task_save",{p_data:{id:x.id,emp_id:+emp,date}});toast(`✓ ${empName(+emp)}, ${tDay(date)}`);if(S.tab==="tasks")go()})}});
+}
+
+/* one task: the side panel and the review page show the same thing */
+function taskPanel(x,h2){
+  const st=staff(),log=canLog(x),rev=st&&x.status==="For Review",reopen=st&&x.status==="Completed",d=taskDrafts[x.id]||{};
+  return`<div class="row between" style="align-items:flex-start"><div class="stack"><div class="row" style="gap:8px"><span class="mono sm mut">${tNo(x)}</span>${tPill(x.status)}${x.priority==="High"?`<span class="pill k-warn">${t("prHigh")}</span>`:""}</div>
+    <h2${h2?` id="${h2}"`:""}>${esc(x.title)}</h2><p class="mut">${esc([empName(x.emp_id),projName(x.project_id)].filter(Boolean).join(" · "))}<br>${tDay(x.date)} · ${tTime(x)}</p></div>
+    <div class="tint" style="text-align:end"><p class="sm mut">${t("loggedHrs")}</p><p class="big teal">${fmt(x.hours)}</p><p class="mono sm mut">${t("planned")}: ${fmt(x.planned)}</p></div></div>
+   ${taskLocked(x)?`<p class="tint">${t("taskLocked")}</p>`:""}
+   ${x.instructions?`<div class="stack"><p class="lab">${t("instructions")}</p><p style="white-space:pre-wrap">${esc(x.instructions)}</p></div>`:""}
+   ${x.status==="Returned"&&x.remarks?`<div class="stack"><p class="lab red">${t("askedFor")}</p><p style="white-space:pre-wrap">${esc(x.remarks)}</p></div>`:""}
+   ${log||rev?`<hr><div class="fields">${F(t("hoursWorked"),`<input data-t="hours" class="mono" type="number" min="0.25" max="24" step="0.25" value="${esc(d.hours??x.hours)}">`,"f4")}${log?F(t("progress"),`<textarea data-t="notes">${esc(d.notes??x.notes)}</textarea>`,"f8"):""}</div>`:""}
+   ${!log&&x.notes?`<div class="stack"><p class="lab">${t("empNotes")}</p><p style="white-space:pre-wrap">${esc(x.notes)}</p></div>`:""}
+   ${rev||reopen?F(t("remarks"),`<textarea data-t="remarks" placeholder="${reopen?t("remarksReopen"):t("remarksHint")}">${esc(d.remarks??"")}</textarea>`):""}
+   <p class="err" data-err role="alert"></p>
+   <div class="row between"><div class="row" style="gap:8px">${st&&x.status!=="Completed"?`<button class="btn pl" data-a="edit">${ic("edit")}${t("edit")}</button><button class="btn pl" data-a="del">${ic("delete")}${t("del")}</button>`:""}</div>
+    <div class="row" style="gap:8px">${log?`<button class="btn sec" data-a="save">${t("saveProgress")}</button><button class="btn" data-a="submit">${t("submitReview")}</button>`:""}${rev?`<button class="btn bad" data-a="return">${t("returnTask")}</button><button class="btn" data-a="approve">${t("approve")}</button>`:""}${reopen?`<button class="btn bad" data-a="return">${t("reopen")}</button>`:""}</div></div>
+   <hr><h3>${t("timeline")}</h3><ul class="tl">${(x.history||[]).slice().reverse().map(e=>`<li class="stack"><div class="row between" style="gap:4px 12px"><span class="row" style="gap:8px">${tPill(e.stage)}<b>${esc(e.actor)}</b></span><span class="mono sm mut">${esc(stampText(e.at))}</span></div>${e.note?`<p class="mut" style="white-space:pre-wrap">${esc(e.note)}</p>`:""}</li>`).join("")}</ul>`;
+}
+function bindTask(root,x,done){
+  const q=k=>root.querySelector(`[data-t=${k}]`),err=root.querySelector("[data-err]"),v=k=>q(k)?q(k).value.trim():null;
+  root.querySelectorAll("[data-t]").forEach(i=>i.oninput=()=>{(taskDrafts[x.id]=taskDrafts[x.id]||{})[i.dataset.t]=i.value});
+  const send=(b,fn,args,msg)=>{const h=v("hours");if(h!==null&&!(+h>0&&+h<=24)){err.textContent=t("badHours");return}
+    act(b,async()=>{await api(fn,Object.assign({p_id:x.id,p_hours:h===null?null:+h},args));delete taskDrafts[x.id];toast("✓ "+msg);done()},err)};
+  const on={save:b=>send(b,"app_task_step",{p_step:"save",p_notes:v("notes")},t("saved")),submit:b=>send(b,"app_task_step",{p_step:"submit",p_notes:v("notes")},tStat("For Review")),
+    approve:b=>send(b,"app_task_review",{p_decision:"approve",p_remarks:v("remarks")||""},tStat("Completed")),
+    return:b=>{if(!v("remarks")){err.textContent=t("needRemarks");q("remarks").focus();return}send(b,"app_task_review",{p_decision:"return",p_remarks:v("remarks")},tStat("Returned"))},
+    edit:()=>{done(true);taskForm(x)},del:b=>{if(confirm(t("delTask")+"\n\n"+x.title))act(b,async()=>{await api("app_task_delete",{p_id:x.id});delete taskDrafts[x.id];toast("✓");done()},err)}};
+  root.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>on[b.dataset.a](b));
+}
+function taskDrawer(x){
+  if(!x)return;const{d,close}=modal(t("taskDetails"),taskPanel(x));
+  bindTask(d,x,quiet=>{close();if(!quiet)go()});
+}
+function taskForm(x){
+  const isNew=!x.id,people=ME.employees.filter(e=>e.active||e.id===x.emp_id).slice().sort(byCode),projs=ME.projects.filter(p=>p.active||p.id===x.project_id);
+  const opt=(v,l,c)=>`<option value="${esc(v)}" ${String(v)===String(c??"")?"selected":""}>${esc(l)}</option>`;
+  const{d,close}=modal(isNew?t("assign"):t("edit"),`<form class="fields" id="tk">${F(t("taskTitle"),`<input id="k1" value="${esc(x.title||"")}" autocomplete="off" required maxlength="300">`,"f12")}
+    ${F(t("employee"),`<select id="k2" required>${people.map(e=>opt(e.id,e.name,x.emp_id)).join("")}</select>`)}${F(t("project"),`<select id="k3">${opt("","–",x.project_id)}${projs.map(p=>opt(p.id,p.name,x.project_id)).join("")}</select>`)}
+    ${F(t("date"),`<input id="k4" type="date" value="${esc(x.date||"")}" required>`)}${F(t("priority"),`<select id="k5">${["High","Normal","Low"].map(p=>opt(p,t("pr"+p),x.priority||"Normal")).join("")}</select>`)}
+    ${F(t("startTime"),`<input id="k6" type="time" value="${esc(x.time_start||"09:00")}" required>`,"f3x")}${F(t("endTime"),`<input id="k7" type="time" value="${esc(x.time_end||"18:00")}" required>`,"f3x")}
+    ${isNew?F(t("repeats"),`<select id="k8">${opt("",t("once"),"")}${opt("day",t("everyDay"),"")}${opt("week",t("everyWeek"),"")}</select>`)+F(t("repeatUntil"),`<input id="k9" type="date" disabled>`):""}
+    ${F(t("instructions"),`<textarea id="k0" maxlength="4000">${esc(x.instructions||"")}</textarea>`,"f12")}</form>
+    <div class="tint row between"><span class="mut">${t("planned")}</span><span class="big teal" id="ph"></span></div><p class="err" data-err role="alert"></p>
+    <div class="row end"><button class="btn sec" data-close>${t("cancel")}</button><button class="btn" form="tk">${t("save")}</button></div>`,isNew?"":tNo(x));
+  const g=k=>d.querySelector("#"+k),val=k=>g(k)?g(k).value:"",err=d.querySelector("[data-err]");
+  /* "every working day" skips Friday, the day off this app already marks in the timesheet */
+  const dates=()=>{const a=val("k4"),r=val("k8"),u=val("k9");if(!r||!a)return a?[a]:[];const out=[];
+    for(let c=parseDate(a);isoDate(c)<=u&&out.length<101;c=addDays(c,r==="week"?7:1))if(r==="week"||isoDate(c)===a||c.getDay()!==5)out.push(isoDate(c));return out};
+  const upd=()=>{if(g("k9"))g("k9").disabled=!val("k8");const h=taskHours(val("k6"),val("k7")),n=val("k8")?dates().length:1;g("ph").textContent=fmt(h*n)+(n>1?` (${n} × ${fmt(h)})`:"")};upd();
+  g("tk").oninput=upd;g("k1").focus();
+  g("tk").onsubmit=e=>{e.preventDefault();err.textContent="";
+    if(!taskHours(val("k6"),val("k7"))){err.textContent=t("badTimes");return}
+    const l=dates();if(val("k8")&&!(val("k9")>=val("k4"))){err.textContent=t("needUntil");return}if(l.length>100){err.textContent=t("tooMany");return}
+    const p={title:val("k1"),emp_id:val("k2"),project_id:val("k3"),priority:val("k5"),time_start:val("k6"),time_end:val("k7"),instructions:val("k0")};
+    if(isNew)p.dates=l;else Object.assign(p,{id:x.id,date:val("k4")});
+    act(d.querySelector(".btn[form=tk]"),async()=>{const r=await api("app_task_save",{p_data:p});close();toast(`✓ ${t("saved")}${r.saved>1?` (${r.saved})`:""}`);if(S.tab==="tasks")S.tweek=isoDate(weekOf(parseDate(val("k4"))));go()},err)};
+}
+
+async function vReview(){
+  const ok=track(),[s,e]=periodNow(),f=S.rfilter||"All",order=["For Review","Returned","Completed"];
+  const all=(await loadTasks(isoDate(s),isoDate(e))).filter(x=>order.includes(x.status));if(!ok())return;
+  const list=all.filter(x=>f==="All"||x.status===f).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||(a.date<b.date?-1:a.date>b.date?1:a.id-b.id));
+  const draw=()=>{
+    const x=list.find(y=>y.id===S.task)||list[0];S.task=x?x.id:null;
+    $("#view").innerHTML=`${title(t("reviewTitle"),`${t("reviewSub")} ${periodText()}.`,`<span class="pill k-review">${all.filter(y=>y.status==="For Review").length} ${t("waiting")}</span>`)}${chips("rf",order,f)}
+     ${!x?`<section class="card empty"><h2>${t("nothing")}</h2><p class="mut">${t("nothingSub")}</p></section>`:`<div class="two rev"><div class="list">${list.map(y=>`<button class="item" data-pick="${y.id}" aria-current="${y.id===x.id}"><span class="row between"><span class="mono sm mut">${tNo(y)} · ${esc(empName(y.emp_id))}</span>${tPill(y.status)}</span><h3>${esc(y.title)}</h3><hr><span class="row between sm"><span class="mut">${esc([projName(y.project_id),tDay(y.date)].filter(Boolean).join(" · "))}</span><span class="mono teal">${fmt(y.hours)}</span></span></button>`).join("")}</div>
+      <section class="card" id="panel">${taskPanel(x)}</section></div>`}`;
+    document.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{S.rfilter=b.dataset.rf;go()});
+    document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{S.task=+b.dataset.pick;const y=scrollY;draw();window.scrollTo(0,y);if(innerWidth<=1000)$("#panel").scrollIntoView();else $(`[data-pick="${S.task}"]`).focus({preventScroll:true})});
+    if(x)bindTask($("#panel"),x,quiet=>{if(!quiet)go()});
+  };draw();
 }
 
 /* ================================================================= timesheet */
 let TS=null;
 async function vTimesheet(){
-  if(!S.emp){$("#view").innerHTML=`<div class="card">${t("none")}</div>`;return}
-  const[s,e]=periodNow(),projs=ME.projects.filter(p=>p.active),kmap={};ME.statuses.forEach(x=>kmap[x.code]=x.kind);
-  const data=await api("app_timesheet",{p_emp:S.emp,p_start:isoDate(s),p_end:isoDate(e)});
+  const ok=track();
+  if(!S.emp){$("#view").innerHTML=none();return}
+  const emp=S.emp,[s,e]=periodNow(),projs=ME.projects.filter(p=>p.active),kmap={};ME.statuses.forEach(x=>kmap[x.code]=x.kind);
+  const data=await api("app_timesheet",{p_emp:emp,p_start:isoDate(s),p_end:isoDate(e)});if(!ok())return;
   const em={},pm={};data.entries.forEach(x=>em[x.date]=x);data.projects.forEach(x=>{(pm[x.date]=pm[x.date]||{})[x.project_id]=x.hours});
   const days=[];for(let d=s;d<=e;d=addDays(d,1)){const k=isoDate(d),x=em[k]||{};days.push({date:k,dow:DOW[d.getDay()],status:x.status||"",time_in:x.time_in||"",time_out:x.time_out||"",projects:pm[k]||{}})}
-  TS={days,kmap,projs};
+  const ctx=TS={emp,days,kmap,projs};
   const opts=cur=>`<option value=""></option>`+ME.statuses.map(x=>`<option value="${esc(x.code)}" ${x.code===cur?"selected":""}>${esc(lang==="ar"?x.code:x.label_en)}</option>`).join("");
   const calc=d=>d.status?Calc.dayCalc(kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours):{hours:0,overtime:0};
-  const lock=ME.settings.lock_through;
+  const lock=ME.settings.lock_through,who=ME.employees.find(x=>x.id==emp);
   const rows=days.map((d,i)=>{const c=calc(d),kind=kmap[d.status],sum=Object.values(d.projects).reduce((a,b)=>a+b,0);
-    const locked=ME.user.role==="employee"&&lock&&d.date<=lock;
-    return`<tr data-i="${i}" class="${d.dow==="Fri"||kind==="off"?"off":""} ${sum>0&&Math.abs(sum-c.hours)>0.01?"bad":""}"><td>${d.date}</td><td>${lang==="ar"?DAYS_AR[d.dow]:d.dow}</td>
-     <td><select data-f="status" ${locked?"disabled":""}>${opts(d.status)}</select></td>
-     <td><input type="time" data-f="time_in" value="${d.time_in}" ${locked?"disabled":""}></td><td><input type="time" data-f="time_out" value="${d.time_out}" ${locked?"disabled":""}></td>
-     <td class="n" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n" data-c="ot">${c.overtime?fmt(c.overtime):""}</td>
-     ${projs.map(p=>`<td><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" value="${d.projects[p.id]??""}" ${locked?"disabled":""}></td>`).join("")}<td><span class="saved" data-c="saved">${locked?"🔒":""}</span></td></tr>`}).join("");
-  $("#view").innerHTML=`<div class="card"><div class="bar">${empBox()}${monthBox()}<span class="muted">${t("period")}: ${isoDate(s)} → ${isoDate(e)}</span><span class="sp"></span>
-   ${projs.length?`<label>${t("fillProj")} <select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label><button class="btn ghost" id="fpb">${t("apply")}</button>`:""}
-   <button class="btn" id="xl">${t("export")}</button></div>
-   <div class="tw"><table><thead><tr><th>${t("date")}</th><th>${t("day")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th>${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
-   <tbody>${rows}<tr class="tot"><td colspan="5">${t("total")}</td><td class="n" id="th"></td><td class="n" id="to"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></div>`;
-  totals();bindBar(vTimesheet);
-  document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr)));
-  const fb=$("#fpb");if(fb)fb.onclick=fillProjects;
+    const locked=ME.user.role==="employee"&&lock&&d.date<=lock,dis=locked?"disabled":"",lb=x=>`aria-label="${esc(x)}, ${d.date}"`;
+    return`<tr data-i="${i}" class="${d.dow==="Fri"||kind==="off"?"off":""} ${sum>0&&Math.abs(sum-c.hours)>0.01?"bad":""}"><td class="pin"><b>${dowName(d.dow)}</b> <span class="mono sm mut">${d.date}</span></td>
+     <td><select data-f="status" ${lb(t("status"))} ${dis}>${opts(d.status)}</select></td>
+     <td><input type="time" data-f="time_in" ${lb(t("in"))} value="${d.time_in}" ${dis}></td><td><input type="time" data-f="time_out" ${lb(t("out"))} value="${d.time_out}" ${dis}></td>
+     <td class="n mono" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n mono purple" data-c="ot">${c.overtime?fmt(c.overtime):""}</td>
+     ${projs.map(p=>`<td class="n"><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" ${lb(p.name)} value="${d.projects[p.id]??""}" ${dis}></td>`).join("")}<td><span class="saved" data-c="saved" role="status">${locked?ic("lock"):""}</span></td></tr>`}).join("");
+  $("#view").innerHTML=`${title(who?esc(who.name):t("timesheet"),`${t("period")}: ${periodText()}`)}
+   <section class="kpis">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
+   ${staff()||projs.length?`<section class="card" style="padding:16px"><div class="fields">${empBox()}
+     ${projs.length?`<div class="row" style="align-items:flex-end;flex-wrap:nowrap">${F(t("fillProj"),`<select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`,"grow")}<button class="btn sec" id="fpb">${t("apply")}</button></div>`:""}</div></section>`:""}
+   <section class="sect"><p class="mut">${t("tsSub")}</p>
+   <div class="scroll"><table class="ts"><thead><tr><th class="pin">${t("date")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th>${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
+   <tbody>${rows}<tr class="tot"><td class="pin" colspan="4">${t("total")}</td><td class="n mono" id="th2"></td><td class="n mono" id="to2"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></section>`;
+  totals();
+  const eb=$("#emp");if(eb)eb.onchange=()=>{S.emp=+eb.value;go()};
+  document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr,ctx)));
+  const fb=$("#fpb");if(fb)fb.onclick=()=>fillProjects(ctx);
   $("#xl").onclick=()=>exportTimesheet(days,projs,calc);
+  if(S.day){const i=days.findIndex(d=>d.date===S.day),tr=$(`#view tr[data-i="${i}"]`);S.day=null;if(tr)setTimeout(()=>{if(!tr.isConnected)return;tr.scrollIntoView({block:"center"});tr.querySelector("select").focus({preventScroll:true})})}
 }
-function totals(){const dh=+ME.settings.day_hours;let h=0,o=0;TS.days.forEach(d=>{if(d.status){const c=Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,dh);h+=c.hours;o+=c.overtime}});$("#th").textContent=fmt(h);$("#to").textContent=fmt(o)}
-async function saveRow(tr,override){
-  const d=TS.days[+tr.dataset.i],g=f=>tr.querySelector(`[data-f=${f}]`).value,mark=tr.querySelector("[data-c=saved]");
+function totals(){
+  const dh=+ME.settings.day_hours,s={hours:0,overtime:0,credit:0,absent:0};
+  TS.days.forEach(d=>{if(d.status){const c=Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,dh);for(const k in s)s[k]+=c[k]}});
+  const put=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  put("#th",fmt(s.hours));put("#to",fmt(s.overtime));put("#th2",fmt(s.hours));put("#to2",fmt(s.overtime));put("#tl",fmt(s.credit/(dh||9),0));put("#ta",s.absent);
+}
+async function saveRow(tr,ctx,override){
+  const d=ctx.days[+tr.dataset.i],g=f=>tr.querySelector(`[data-f=${f}]`).value,mark=tr.querySelector("[data-c=saved]");
+  const now={status:g("status"),time_in:g("time_in"),time_out:g("time_out")};
   const projects=override||{};if(!override)tr.querySelectorAll("[data-p]").forEach(i=>{if(i.value)projects[i.dataset.p]=+i.value});
   try{
-    await api("app_save_entry",{p_emp:S.emp,p_date:d.date,p_status:g("status"),p_in:g("time_in"),p_out:g("time_out"),p_note:"",p_projects:projects});
-    Object.assign(d,{status:g("status"),time_in:g("time_in"),time_out:g("time_out"),projects});
-    const c=d.status?Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours):{hours:0,overtime:0};
+    await api("app_save_entry",{p_emp:ctx.emp,p_date:d.date,p_status:now.status,p_in:now.time_in,p_out:now.time_out,p_note:"",p_projects:projects});
+    Object.assign(d,now,{projects});
+    const c=d.status?Calc.dayCalc(ctx.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours):{hours:0,overtime:0};
     tr.querySelector("[data-c=hours]").textContent=c.hours?fmt(c.hours):"";tr.querySelector("[data-c=ot]").textContent=c.overtime?fmt(c.overtime):"";
-    tr.classList.remove("bad");mark.textContent="✓ "+t("saved");setTimeout(()=>{mark.textContent=""},1800);totals();return true;
+    tr.classList.remove("bad");tr.classList.toggle("off",d.dow==="Fri"||ctx.kmap[d.status]==="off");mark.textContent="✓ "+t("saved");setTimeout(()=>{mark.textContent=""},1800);if(ctx===TS)totals();return true;
   }catch(e){if(e.message!=="auth"){tr.classList.add("bad");toast(`${d.date}: ${e.message}`,true)}return false}
 }
-async function fillProjects(){
-  const pid=$("#fp").value;if(!pid)return;let n=0;
+async function fillProjects(ctx){
+  const pid=$("#fp").value;if(!pid)return;let n=0;$("#fpb").disabled=true;
   for(const tr of document.querySelectorAll("#view tbody tr[data-i]")){
-    const d=TS.days[+tr.dataset.i];if(!d.status)continue;
-    const c=Calc.dayCalc(TS.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours);
-    if(c.hours>0&&!Object.keys(d.projects).length){if(await saveRow(tr,{[pid]:Math.round(c.hours*100)/100}))n++}
+    const d=ctx.days[+tr.dataset.i];if(!d.status||tr.querySelector("select").disabled)continue;
+    const c=Calc.dayCalc(ctx.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours);
+    if(c.hours>0&&!Object.keys(d.projects).length){if(await saveRow(tr,ctx,{[pid]:Math.round(c.hours*100)/100}))n++}
   }
-  toast(`${n} ✓`);vTimesheet();
+  toast(`${n} ✓`);if(S.tab==="timesheet"&&ctx===TS&&S.emp===ctx.emp&&ME)go();
 }
 
 /* ================================================================= payroll */
 async function vPayroll(){
-  const p=await loadPay(),rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0),st=staff();
-  $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(p.start)} → ${isoDate(p.end)}</span><span class="sp"></span>${st?`<button class="btn" id="xl">${t("export")}</button>`:""}</div>
-   <div class="tw"><table><thead><tr><th>${t("code")}</th><th>${t("employee")}</th><th class="n">${t("salary")}</th><th class="n">${t("health")}</th><th class="n">${t("worked")}</th><th class="n">${t("regular")}</th><th class="n">${t("basic")}</th><th class="n">${t("leave")}</th><th class="n">${t("ot")}</th><th class="n">${t("rate")}</th><th class="n">${t("otPay")}</th><th class="n">${t("absent")}</th><th class="n">${t("absDed")}</th><th class="n">${t("credits")}</th><th class="n">${t("debits")}</th><th class="n">${t("net")}</th><th class="n">${t("carry")}</th><th class="n">${t("payable")}</th><th class="n">${t("paid")}</th><th class="n">${t("remaining")}</th>${st?"<th></th>":""}</tr></thead><tbody>
-   ${rows.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.name)}${r.active?"":` <span class="tag">off</span>`}</td><td class="n">${fmt(r.salary,0)}</td><td class="n">${fmt(r.health,0)}</td><td class="n">${fmt(r.hours)}</td><td class="n">${fmt(r.regular)}</td><td class="n">${fmt(r.basic)}</td><td class="n">${fmt(r.leave_credit)}</td><td class="n">${fmt(r.overtime)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(r.overtime_pay)}</td><td class="n">${r.absent_days}</td><td class="n neg">${r.absence_deduction?"−"+fmt(r.absence_deduction):""}</td><td class="n pos">${r.credits?fmt(r.credits):""}</td><td class="n neg">${r.debits?"−"+fmt(r.debits):""}</td><td class="n"><b>${fmt(r.net)}</b></td><td class="n ${r.carry>0?"pos":r.carry<0?"neg":""}">${r.carry?fmt(r.carry):""}</td><td class="n"><b>${fmt(r.payable)}</b></td><td class="n">${r.paid==null?"":fmt(r.paid)}${r.stale?` <span class="tag warn" title="${esc(t("stale"))}">!</span>`:""}</td><td class="n ${r.remaining>0?"neg":""}">${r.remaining==null?"":fmt(r.remaining)}</td>
-    ${st?`<td style="white-space:nowrap"><button class="btn ghost" data-pay="${r.emp_id}">${t("pay")}</button> <button class="btn ghost" data-adj="${r.emp_id}">${t("adj")}${r.adjustments.length?` (${r.adjustments.length})`:""}</button></td>`:""}</tr>`).join("")||`<tr><td colspan="21" class="muted">${t("none")}</td></tr>`}
-   ${st&&rows.length?`<tr class="tot"><td></td><td>${t("total")}</td><td class="n">${fmt(sum("salary"),0)}</td><td class="n">${fmt(sum("health"),0)}</td><td class="n">${fmt(sum("hours"))}</td><td class="n">${fmt(sum("regular"))}</td><td class="n">${fmt(sum("basic"))}</td><td class="n">${fmt(sum("leave_credit"))}</td><td class="n">${fmt(sum("overtime"))}</td><td></td><td class="n">${fmt(sum("overtime_pay"))}</td><td class="n">${sum("absent_days")}</td><td class="n">${fmt(sum("absence_deduction"))}</td><td class="n">${fmt(sum("credits"))}</td><td class="n">${fmt(sum("debits"))}</td><td class="n">${fmt(sum("net"))}</td><td class="n">${fmt(sum("carry"))}</td><td class="n">${fmt(sum("payable"))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+(r.paid||0),0))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+(r.remaining||0),0))}</td><td></td></tr>`:""}
-   </tbody></table></div><p class="muted">${t("formula")}</p></div>`;
-  bindBar(vPayroll);
+  const ok=track(),p=await loadPay(ok);if(!ok())return;
+  const rows=p.rows,sum=k=>rows.reduce((a,r)=>a+(r[k]||0),0),st=staff();
+  const cols=[["salary",0],["health",0],["worked"],["regular"],["basic"],["leave"],["ot"],["rate"],["otPay"],["absent"],["absDed"],["credits"],["debits"],["net"],["carry"],["payable"],["paid"],["remaining"]];
+  const tot=["salary","health","hours","regular","basic","leave_credit","overtime",null,"overtime_pay","absent_days","absence_deduction","credits","debits","net","carry","payable","paid","remaining"];
+  $("#view").innerHTML=`<section class="kpis">${kpi(st?t("netPay"):t("myNet"),"payments",fmt(sum("net")),"","teal")}${kpi(t("payable"),"account_balance_wallet",fmt(sum("payable")),`${t("carry")}: ${fmt(sum("carry"))}`,"teal")}${kpi(t("paid"),"check_circle",fmt(sum("paid")))}${kpi(t("remaining"),"hourglass_top",fmt(sum("remaining")),"","purple")}</section>
+   <section class="sect">${title(t("payTitle"),`${t("period")}: ${periodText()}${st?`<br>${t("paySub")}`:""}`)}
+   <div class="scroll"><table><thead><tr><th class="pin">${t("employee")}</th>${cols.map(([k])=>`<th class="n">${t(k)}</th>`).join("")}${st?`<th class="act"></th>`:""}</tr></thead><tbody>
+   ${rows.map(r=>`<tr><td class="pin"><b>${esc(r.name)}</b>${r.active?"":` <span class="pill">${t("inactive")}</span>`}<p class="mono sm mut">${esc(r.code)}</p></td><td class="n mono">${fmt(r.salary,0)}</td><td class="n mono">${fmt(r.health,0)}</td><td class="n mono">${fmt(r.hours)}</td><td class="n mono">${fmt(r.regular)}</td><td class="n mono">${fmt(r.basic)}</td><td class="n mono">${fmt(r.leave_credit)}</td><td class="n mono purple">${fmt(r.overtime)}</td><td class="n mono mut">${fmt(r.rate)}</td><td class="n mono">${fmt(r.overtime_pay)}</td><td class="n mono">${r.absent_days}</td><td class="n mono neg">${r.absence_deduction?"−"+fmt(r.absence_deduction):""}</td><td class="n mono pos">${r.credits?fmt(r.credits):""}</td><td class="n mono neg">${r.debits?"−"+fmt(r.debits):""}</td><td class="n mono teal">${fmt(r.net)}</td><td class="n mono ${r.carry>0?"pos":r.carry<0?"neg":""}">${r.carry?fmt(r.carry):""}</td><td class="n mono teal">${fmt(r.payable)}</td><td class="n mono">${r.paid==null?"":fmt(r.paid)}${r.stale?` <span class="pill k-warn" title="${esc(t("stale"))}">!</span>`:""}</td><td class="n mono ${r.remaining>0?"neg":""}">${r.remaining==null?"":fmt(r.remaining)}</td>
+    ${st?`<td class="act"><span class="row" style="flex-wrap:nowrap;gap:8px"><button class="btn sec" data-pay="${r.emp_id}">${t("pay")}</button><button class="btn pl" data-adj="${r.emp_id}">${t("adj")}${r.adjustments.length?` (${r.adjustments.length})`:""}</button></span></td>`:""}</tr>`).join("")||`<tr><td colspan="20" class="mut">${t("none")}</td></tr>`}
+   ${st&&rows.length?`<tr class="tot"><td class="pin">${t("total")}</td>${tot.map((k,i)=>`<td class="n mono">${!k?"":k==="absent_days"?sum(k):fmt(sum(k),cols[i][1]??2)}</td>`).join("")}<td class="act"></td></tr>`:""}
+   </tbody></table></div><details><summary>${t("howCalc")}</summary><p class="mut">${t("formula")}</p></details></section>`;
   document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>payDrawer(+b.dataset.pay));
   document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>adjDrawer(+b.dataset.adj));
   if(st&&$("#xl"))$("#xl").onclick=()=>exportPayroll(p);
 }
 function payDrawer(eid){
-  const r=S.pay.rows.find(x=>x.emp_id===eid);
-  const {d,close}=modal(`<h2>${t("pay")} — ${esc(r.name)}</h2>
-   <table><tbody><tr><td>${t("net")}</td><td class="n">${fmt(r.net)}</td></tr><tr><td>${t("carry")}</td><td class="n">${fmt(r.carry)}</td></tr><tr class="tot"><td>${t("payable")}</td><td class="n">${fmt(r.payable)}</td></tr></tbody></table>
-   ${r.carry?`<p class="muted">${t("unpaidPrev")}</p>`:""}${r.stale?`<p class="err">${t("stale")}</p>`:""}
-   <form class="form" id="pf"><label>${t("paid")}<input id="pa" type="number" step="0.01" min="0" value="${r.paid==null?r.payable:r.paid}" required></label><label>${t("note")}<input id="pn" value="${esc(r.pay_note)}"></label>
-   <button class="btn">${t("save")}</button><button class="btn ghost" type="button" id="pfull">${t("payFull")}</button></form>
-   <p class="muted">${t("payNote")}</p><div id="rem" class="muted"></div>${r.paid==null?"":`<button class="btn bad" id="pclr">${t("clearPay")}</button>`}<button class="btn ghost" data-close>×</button>`);
-  const upd=()=>{d.querySelector("#rem").textContent=`${t("remaining")}: ${fmt(r.payable-(+d.querySelector("#pa").value||0))}`};upd();
+  const r=S.pay.rows.find(x=>x.emp_id===eid),month=S.month;
+  const {d,close}=modal(t("pay"),`<div class="tint lines"><div><span class="mut">${t("net")}</span><span class="mono">${fmt(r.net)}</span></div><div><span class="mut">${t("carry")}</span><span class="mono">${fmt(r.carry)}</span></div><hr><div><b>${t("payable")}</b><span class="big teal">${fmt(r.payable)}</span></div><div><span class="mut">${t("remaining")}</span><span class="mono" id="rem"></span></div></div>
+   ${r.carry?`<p class="mut">${t("unpaidPrev")}</p>`:""}${r.stale?`<p class="err">${t("stale")}</p>`:""}
+   <form class="fields" id="pf">${F(t("paid"),`<input id="pa" class="mono" type="number" step="0.01" min="0" value="${r.paid==null?r.payable:r.paid}" required>`)}<button class="btn sec" type="button" id="pfull">${t("payFull")}</button>${F(t("note"),`<input id="pn" value="${esc(r.pay_note)}">`,"f12")}</form>
+   <p class="sm mut">${t("payNote")}</p><div class="row between">${r.paid==null?"<span></span>":`<button class="btn bad" id="pclr">${t("clearPay")}</button>`}<span class="row"><button class="btn sec" data-close>${t("cancel")}</button><button class="btn" form="pf">${t("save")}</button></span></div>`,esc(r.name));
+  const upd=()=>{d.querySelector("#rem").textContent=fmt(r.payable-(+d.querySelector("#pa").value||0))};upd();
   d.querySelector("#pa").oninput=upd;d.querySelector("#pfull").onclick=()=>{d.querySelector("#pa").value=r.payable;upd()};
-  d.querySelector("#pf").onsubmit=async e=>{e.preventDefault();try{await api("app_payment_save",{p_emp:eid,p_month:S.month,p_payable:r.payable,p_paid:+d.querySelector("#pa").value,p_note:d.querySelector("#pn").value});close();vPayroll()}catch(x){toast(x.message,true)}};
-  const c=d.querySelector("#pclr");if(c)c.onclick=async()=>{try{await api("app_payment_save",{p_emp:eid,p_month:S.month,p_payable:0,p_paid:null});close();vPayroll()}catch(x){toast(x.message,true)}};
+  d.querySelector("#pf").onsubmit=async e=>{e.preventDefault();try{await api("app_payment_save",{p_emp:eid,p_month:month,p_payable:r.payable,p_paid:+d.querySelector("#pa").value,p_note:d.querySelector("#pn").value});close();go()}catch(x){toast(x.message,true)}};
+  const c=d.querySelector("#pclr");if(c)c.onclick=async()=>{try{await api("app_payment_save",{p_emp:eid,p_month:month,p_payable:0,p_paid:null});close();go()}catch(x){toast(x.message,true)}};
 }
 function adjDrawer(eid){
-  const r=S.pay.rows.find(x=>x.emp_id===eid);
-  const {d,close}=modal(`<h2>${t("adj")} — ${esc(r.name)}</h2>
-   <table><tbody>${r.adjustments.map(a=>`<tr><td>${t(a.kind)}</td><td class="n">${fmt(a.amount)}</td><td>${esc(a.note)}</td><td><button class="btn ghost" data-del="${a.id}">${t("del")}</button></td></tr>`).join("")}</tbody></table>
-   <form class="form" id="af"><label>${t("kind")}<select id="ak"><option value="credit">${t("credit")}</option><option value="debit">${t("debit")}</option><option value="advance">${t("advance")}</option></select></label>
-   <label>${t("amount")}<input id="aa" type="number" step="0.01" min="0" required></label><label>${t("note")}<input id="an"></label><button class="btn">${t("add")}</button></form><button class="btn ghost" data-close>×</button>`);
-  d.querySelector("#af").onsubmit=async e=>{e.preventDefault();try{await api("app_adjust_add",{p_emp:eid,p_month:S.month,p_kind:d.querySelector("#ak").value,p_amount:+d.querySelector("#aa").value,p_note:d.querySelector("#an").value});close();vPayroll()}catch(x){toast(x.message,true)}};
-  d.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await api("app_adjust_delete",{p_id:+b.dataset.del});close();vPayroll()});
+  const r=S.pay.rows.find(x=>x.emp_id===eid),month=S.month;
+  const {d,close}=modal(t("adj"),`${r.adjustments.length?`<div class="scroll"><table><tbody>${r.adjustments.map(a=>`<tr><td>${t(a.kind)}<p class="sm mut">${esc(a.note)}</p></td><td class="n mono ${a.kind==="credit"?"pos":"neg"}">${fmt(a.amount)}</td><td class="n"><button class="btn pl" data-del="${a.id}">${t("del")}</button></td></tr>`).join("")}</tbody></table></div>`:""}
+   <form class="fields" id="af">${F(t("kind"),`<select id="ak"><option value="credit">${t("credit")}</option><option value="debit">${t("debit")}</option><option value="advance">${t("advance")}</option></select>`)}
+   ${F(t("amount"),`<input id="aa" class="mono" type="number" step="0.01" min="0" required>`)}${F(t("note"),`<input id="an">`,"f12")}</form><div class="row end"><button class="btn sec" data-close>${t("cancel")}</button><button class="btn" form="af">${t("add")}</button></div>`,esc(r.name));
+  d.querySelector("#af").onsubmit=async e=>{e.preventDefault();try{await api("app_adjust_add",{p_emp:eid,p_month:month,p_kind:d.querySelector("#ak").value,p_amount:+d.querySelector("#aa").value,p_note:d.querySelector("#an").value});close();go()}catch(x){toast(x.message,true)}};
+  d.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{try{await api("app_adjust_delete",{p_id:+b.dataset.del});close();go()}catch(x){toast(x.message,true)}});
 }
 
 /* ================================================================= project report */
 async function vReport(){
-  const[s,e]=periodNow(),rows=await api("app_report_projects",{p_start:isoDate(s),p_end:isoDate(e)});
-  const by={};rows.forEach(x=>(by[x.project]=by[x.project]||[]).push(x));const grand=rows.reduce((a,x)=>a+x.hours,0);
-  $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(s)} → ${isoDate(e)}</span><span class="sp"></span><button class="btn" id="xl">${t("export")}</button></div>
-   ${Object.keys(by).map(pn=>`<h3>${esc(pn)} <span class="tag">${fmt(by[pn].reduce((a,x)=>a+x.hours,0))} h</span></h3><div class="tw"><table><tbody>${by[pn].map(x=>`<tr><td>${esc(x.emp)}</td><td class="n">${fmt(x.hours)}</td></tr>`).join("")}</tbody></table></div>`).join("")||`<p class="muted">${t("none")}</p>`}
-   ${grand?`<p><b>${t("total")}: ${fmt(grand)} h</b></p>`:""}</div>`;
-  bindBar(vReport);$("#xl").onclick=()=>exportAoa("project-hours-"+S.month,[["Project","Employee","Hours"],...rows.map(x=>[x.project,x.emp,x.hours])]);
+  const ok=track(),month=S.month,[s,e]=periodNow(),rows=await api("app_report_projects",{p_start:isoDate(s),p_end:isoDate(e)});if(!ok())return;
+  const by={};rows.forEach(x=>(by[x.project]=by[x.project]||[]).push(x));const total=l=>l.reduce((a,x)=>a+x.hours,0),grand=total(rows),names=Object.keys(by),top=Math.max(1,...names.map(n=>total(by[n])));
+  $("#view").innerHTML=`${title(t("repTitle"),`${t("period")}: ${periodText()}`,grand?`<div class="tint"><p class="sm mut">${t("total")}</p><p class="big teal">${fmt(grand)}</p></div>`:"")}
+   ${names.length?`<section class="three" style="align-items:start">${names.map(n=>`<div class="card kpi" style="gap:12px"><div><h3>${esc(n)}</h3><span class="mono teal">${fmt(total(by[n]))}</span></div><div class="bar"><i style="width:${total(by[n])/top*100}%"></i></div><div class="lines">${by[n].map(x=>`<div><span class="mut">${esc(x.emp)}</span><span class="mono">${fmt(x.hours)}</span></div>`).join("")}</div></div>`).join("")}</section>`:none()}`;
+  $("#xl").onclick=()=>exportAoa("project-hours-"+month,[["Project","Employee","Hours"],...rows.map(x=>[x.project,x.emp,x.hours])]);
 }
 
 /* ================================================================= overhead */
 async function vOverhead(){
-  const[s,e]=periodNow();
-  const[items,rep,pay]=await Promise.all([api("app_overhead_list",{p_month:S.month}),api("app_report_projects",{p_start:isoDate(s),p_end:isoDate(e)}),loadPay()]);
+  const ok=track(),month=S.month,[s,e]=periodNow();
+  const[items,rep,pay]=await Promise.all([api("app_overhead_list",{p_month:month}),api("app_report_projects",{p_start:isoDate(s),p_end:isoDate(e)}),loadPay(ok)]);if(!ok())return;
   const rate={};pay.rows.forEach(r=>rate[r.name]=r.rate);
   const total=items.reduce((a,x)=>a+x.amount,0),paid=items.filter(x=>x.paid).reduce((a,x)=>a+x.amount,0);
   const pj={};rep.forEach(x=>{const o=pj[x.project]=pj[x.project]||{hours:0,labour:0};o.hours+=x.hours;o.labour+=x.hours*(rate[x.emp]||0)});
   const names=Object.keys(pj).sort((a,b)=>a.localeCompare(b)),hrs=names.reduce((a,n)=>a+pj[n].hours,0);
   const row=n=>{const sh=hrs?total*pj[n].hours/hrs:0;return{n,h:pj[n].hours,pct:hrs?pj[n].hours/hrs*100:0,lab:pj[n].labour,sh,all:pj[n].labour+sh}};
-  const rows=names.map(row);
-  $("#view").innerHTML=`<div class="card"><div class="bar">${monthBox()}<span class="muted">${t("period")}: ${isoDate(s)} → ${isoDate(e)}</span><span class="sp"></span><button class="btn" id="xl">${t("export")}</button></div>
-   <form class="form" id="of"><label>${t("ohItem")}<input id="on" required></label><label>${t("amount")}<input id="oa" type="number" step="0.01" min="0" required style="width:130px"></label><label>${t("note")}<input id="oo"></label><button class="btn">${t("add")}</button></form></div>
-   <div class="card"><div class="tw"><table><thead><tr><th>${t("ohItem")}</th><th class="n">${t("amount")}</th><th>${t("note")}</th><th>${t("ohPaid")}</th><th></th></tr></thead><tbody>
-   ${items.map(x=>`<tr data-o="${x.id}"><td><input data-k="name" value="${esc(x.name)}"></td><td><input data-k="amount" type="number" step="0.01" min="0" style="width:120px" value="${x.amount}"></td><td><input data-k="note" value="${esc(x.note)}"></td><td><input data-k="paid" type="checkbox" ${x.paid?"checked":""}></td><td style="white-space:nowrap"><button class="btn" data-save>${t("save")}</button> <button class="btn ghost" data-del>${t("del")}</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">${t("none")}</td></tr>`}
-   ${items.length?`<tr class="tot"><td>${t("ohTotal")}</td><td class="n">${fmt(total)}</td><td></td><td class="n">${fmt(paid)}</td><td></td></tr>`:""}</tbody></table></div></div>
-   <div class="card"><h3>${t("report")}</h3>${hrs||!total?"":`<p class="err">${t("ohNoHours")}</p>`}
-   <div class="tw"><table><thead><tr><th>${t("projects")}</th><th class="n">${t("hours")}</th><th class="n">${t("pctHours")}</th><th class="n">${t("labour")}</th><th class="n">${t("ohShare")}</th><th class="n">${t("projCost")}</th></tr></thead><tbody>
-   ${rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${fmt(r.h)}</td><td class="n">${fmt(r.pct,1)}%</td><td class="n">${fmt(r.lab)}</td><td class="n">${fmt(r.sh)}</td><td class="n"><b>${fmt(r.all)}</b></td></tr>`).join("")||`<tr><td colspan="6" class="muted">${t("none")}</td></tr>`}
-   ${rows.length?`<tr class="tot"><td>${t("total")}</td><td class="n">${fmt(hrs)}</td><td></td><td class="n">${fmt(rows.reduce((a,r)=>a+r.lab,0))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+r.sh,0))}</td><td class="n">${fmt(rows.reduce((a,r)=>a+r.all,0))}</td></tr>`:""}</tbody></table></div><p class="muted">${t("ohNote")}</p></div>`;
-  bindBar(vOverhead);
-  $("#of").onsubmit=async ev=>{ev.preventDefault();try{await api("app_overhead_save",{p_data:{month:S.month,name:$("#on").value,amount:$("#oa").value,note:$("#oo").value,paid:false}});vOverhead()}catch(x){toast(x.message,true)}};
+  const rows=names.map(row),lab=rows.reduce((a,r)=>a+r.lab,0),lb=(k,x)=>`aria-label="${esc(t(k))}, ${esc(x.name)}"`;
+  $("#view").innerHTML=`<section class="kpis">${kpi(t("ohTotal"),"receipt_long",fmt(total),"","teal")}${kpi(t("ohPaid"),"check_circle",fmt(paid))}${kpi(t("labour"),"engineering",fmt(lab),"","teal")}${kpi(t("projHours"),"schedule",fmt(hrs),"","purple")}</section>
+   <section class="card"><h3>${t("addExpense")}</h3><form class="fields" id="of">${F(t("ohItem"),`<input id="on" required>`,"f4")}${F(t("amount"),`<input id="oa" class="mono" type="number" step="0.01" min="0" required>`,"f3")}${F(t("note"),`<input id="oo">`,"f3")}<button class="btn span2">${t("add")}</button></form></section>
+   <section class="sect">${title(t("ohTitle"),`${t("period")}: ${periodText()}`)}<div class="scroll"><table class="ts"><thead><tr><th>${t("ohItem")}</th><th>${t("amount")}</th><th>${t("note")}</th><th>${t("ohPaid")}</th><th></th></tr></thead><tbody>
+   ${items.map(x=>`<tr data-o="${x.id}"><td><input data-k="name" ${lb("ohItem",x)} style="min-width:160px" value="${esc(x.name)}"></td><td><input data-k="amount" ${lb("amount",x)} class="mono" type="number" step="0.01" min="0" style="width:140px" value="${x.amount}"></td><td><input data-k="note" ${lb("note",x)} style="min-width:160px" value="${esc(x.note)}"></td><td><input data-k="paid" ${lb("ohPaid",x)} type="checkbox" style="min-height:0!important" ${x.paid?"checked":""}></td><td><span class="row end" style="flex-wrap:nowrap;gap:8px"><button class="btn sec" data-save>${t("save")}</button><button class="btn pl" data-del>${t("del")}</button></span></td></tr>`).join("")||`<tr><td colspan="5" class="mut">${t("none")}</td></tr>`}
+   ${items.length?`<tr class="tot"><td>${t("ohTotal")}</td><td class="mono">${fmt(total)}</td><td></td><td class="mono">${fmt(paid)}</td><td></td></tr>`:""}</tbody></table></div></section>
+   <section class="sect">${title(t("ohSplit"),t("ohNote"))}${hrs||!total?"":`<p class="err">${t("ohNoHours")}</p>`}
+   <div class="scroll"><table><thead><tr><th>${t("projects")}</th><th class="n">${t("hours")}</th><th class="n">${t("pctHours")}</th><th class="n">${t("labour")}</th><th class="n">${t("ohShare")}</th><th class="n">${t("projCost")}</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td class="n mono">${fmt(r.h)}</td><td class="n mono mut">${fmt(r.pct,1)}%</td><td class="n mono">${fmt(r.lab)}</td><td class="n mono">${fmt(r.sh)}</td><td class="n mono teal">${fmt(r.all)}</td></tr>`).join("")||`<tr><td colspan="6" class="mut">${t("none")}</td></tr>`}
+   ${rows.length?`<tr class="tot"><td>${t("total")}</td><td class="n mono">${fmt(hrs)}</td><td></td><td class="n mono">${fmt(lab)}</td><td class="n mono">${fmt(rows.reduce((a,r)=>a+r.sh,0))}</td><td class="n mono">${fmt(rows.reduce((a,r)=>a+r.all,0))}</td></tr>`:""}</tbody></table></div></section>`;
+  $("#of").onsubmit=async ev=>{ev.preventDefault();try{await api("app_overhead_save",{p_data:{month,name:$("#on").value,amount:$("#oa").value,note:$("#oo").value,paid:false}});go()}catch(x){toast(x.message,true)}};
   document.querySelectorAll("[data-o] [data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr"),g=k=>tr.querySelector(`[data-k=${k}]`);
-    try{await api("app_overhead_save",{p_data:{id:+tr.dataset.o,month:S.month,name:g("name").value,amount:g("amount").value,note:g("note").value,paid:g("paid").checked}});toast("✓ "+t("saved"));vOverhead()}catch(x){toast(x.message,true)}});
-  document.querySelectorAll("[data-o] [data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm")))return;try{await api("app_overhead_delete",{p_id:+b.closest("tr").dataset.o});vOverhead()}catch(x){toast(x.message,true)}});
-  $("#xl").onclick=()=>exportAoa("overhead-"+S.month,[["Expense","Amount","Note","Paid"],...items.map(x=>[x.name,x.amount,x.note,x.paid?"yes":"no"]),["Total",total],[],["Project","Hours","% of hours","Labour cost","Overhead share","Total project cost"],...rows.map(r=>[r.n,+r.h.toFixed(2),+r.pct.toFixed(2),+r.lab.toFixed(2),+r.sh.toFixed(2),+r.all.toFixed(2)])]);
+    try{await api("app_overhead_save",{p_data:{id:+tr.dataset.o,month,name:g("name").value,amount:g("amount").value,note:g("note").value,paid:g("paid").checked}});toast("✓ "+t("saved"));go()}catch(x){toast(x.message,true)}});
+  document.querySelectorAll("[data-o] [data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm")))return;try{await api("app_overhead_delete",{p_id:+b.closest("tr").dataset.o});go()}catch(x){toast(x.message,true)}});
+  $("#xl").onclick=()=>exportAoa("overhead-"+month,[["Expense","Amount","Note","Paid"],...items.map(x=>[x.name,x.amount,x.note,x.paid?"yes":"no"]),["Total",total],[],["Project","Hours","% of hours","Labour cost","Overhead share","Total project cost"],...rows.map(r=>[r.n,+r.h.toFixed(2),+r.pct.toFixed(2),+r.lab.toFixed(2),+r.sh.toFixed(2),+r.all.toFixed(2)])]);
 }
 
 /* ================================================================= employees, projects */
+let empDirty=false;
+function leaveEmp(){if(empDirty&&!confirm(t("discard")))return false;empDirty=false;return true}
 async function vEmployees(){
-  $("#view").innerHTML=`<div class="card"><h3>${t("addEmp")}</h3><form class="form" id="nf"><label>${t("code")}<input id="nc" style="width:100px"></label><label>${t("name")}<input id="nn" required></label><label>${t("salary")}<input id="ns" type="number" step="0.01" value="0" min="0"></label><label>${t("health")}<input id="nh" type="number" step="0.01" value="0" min="0"></label><button class="btn">${t("add")}</button></form></div>
-   <div class="card"><div class="tw"><table><thead><tr><th>${t("code")}</th><th>${t("name")}</th><th>${t("salary")}</th><th>${t("health")}</th><th>${t("startMonth")}</th><th>${t("active")}</th><th></th><th>${t("signinCol")}</th>${ME.user.role==="admin"?"<th></th>":""}</tr></thead><tbody>
-   ${ME.employees.slice().sort(byCode).map(e=>`<tr data-e="${e.id}"><td><input data-k="code" style="width:90px" value="${esc(e.code||"")}"></td><td><input data-k="name" value="${esc(e.name)}"></td><td><input data-k="salary" type="number" step="0.01" min="0" style="width:105px" value="${e.salary}"></td><td><input data-k="health" type="number" step="0.01" min="0" style="width:85px" value="${e.health}"></td>
-    <td><input data-k="month" type="month" style="width:150px"></td><td><input data-k="active" type="checkbox" ${e.active?"checked":""}></td><td><button class="btn" data-save>${t("save")}</button></td><td><button class="btn ghost" data-login>${t("makeLogin")}</button></td>${ME.user.role==="admin"?`<td><button class="btn bad" data-delemp>${t("del")}</button></td>`:""}</tr>`).join("")}</tbody></table></div></div>`;
-  $("#nf").onsubmit=async e=>{e.preventDefault();try{const r=await api("app_employee_save",{p_data:{code:$("#nc").value,name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value}});await loadMe();toast("✓ "+t("saved"));vEmployees();
-    if(confirm(t("makeLogin")+"?")){showCreds(await api("app_employee_login",{p_emp:r.id}))}}catch(x){toast(x.message,true)}};
-  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr"),g=k=>tr.querySelector(`[data-k=${k}]`);
-    try{await api("app_employee_save",{p_data:{id:+tr.dataset.e,code:g("code").value,name:g("name").value,salary:g("salary").value,health:g("health").value,month:g("month").value||null,active:g("active").checked}});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}});
-  document.querySelectorAll("[data-delemp]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr"),id=+tr.dataset.e;if(!confirm(t("delEmp")+"\n\n"+tr.querySelector("[data-k=name]").value))return;
-    try{await api("app_employee_delete",{p_id:id});if(S.emp===id)S.emp=null;await loadMe();toast("✓");vEmployees()}catch(x){toast(x.message,true)}});
-  document.querySelectorAll("[data-login]").forEach(b=>b.onclick=async()=>{try{showCreds(await api("app_employee_login",{p_emp:+b.closest("tr").dataset.e}))}catch(x){toast(x.message,true)}});
+  track();empDirty=false;
+  const list=ME.employees.slice().sort((a,b)=>(b.active?1:0)-(a.active?1:0)||byCode(a,b));
+  if(S.person!=="new"&&!list.some(e=>e.id===S.person))S.person=list.length?list[0].id:"new";
+  const isNew=S.person==="new",e=isNew?{code:"",name:"",salary:0,health:0,active:1}:list.find(x=>x.id===S.person),old=$(".people"),top=old?old.scrollTop:0,left=old?old.scrollLeft:0;
+  $("#view").innerHTML=`<div class="two"><section class="card" style="padding:16px"><div class="row between" style="flex-wrap:nowrap"><div class="stack"><h2>${t("dir")}</h2><p class="sm mut">${t("dirSub")}</p></div><span class="pill k-work">${list.filter(x=>x.active).length}</span></div>
+     <div class="people">${list.map(p=>`<button class="person" data-person="${p.id}" aria-current="${p.id===S.person}"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><span><h3>${esc(p.name)}</h3><span class="sm mut">${esc([p.code,p.active?"":t("inactive")].filter(Boolean).join(" · "))}</span></span><span class="mono sm teal">${fmt(p.salary,0)}</span></button>`).join("")}</div>
+     <button class="btn ${isNew?"pl":"sec"}" data-person="new">${ic("person_add")}${t("addEmp")}</button></section>
+   <div class="sect" style="gap:24px"><form id="ef" class="sect" style="gap:24px"><section class="card"><div class="row between"><div class="row"><span class="av lg" aria-hidden="true">${isNew?ic("person_add"):esc(initials(e.name))}</span><div class="stack"><div class="row" style="gap:8px"><h2>${isNew?t("newEmp"):esc(e.name)}</h2>${isNew?"":`<span class="pill ${e.active?"k-ok":""}">${e.active?t("active"):t("inactive")}</span>`}</div><p class="mut">${isNew?t("newEmpSub"):esc(e.code||"")}</p></div></div>
+      ${isNew?"":`<div style="text-align:end"><p class="sm mut">${t("salary")}</p><p class="big teal">${fmt(e.salary,0)}</p></div>`}</div><hr>
+      <div class="fields">${F(t("name"),`<input id="nn" value="${esc(e.name)}" autocomplete="off" required>`)}${F(t("code"),`<input id="nc" value="${esc(e.code||"")}" autocomplete="off">`)}</div></section>
+     <section class="card"><div class="stack"><h2>${t("salTitle")}</h2>${isNew?"":`<p class="mut">${t("salSub")}</p>`}</div>
+      <div class="fields">${F(t("salary"),`<input id="ns" class="mono" type="number" step="0.01" min="0" value="${e.salary}">`,"f4")}${F(t("health"),`<input id="nh" class="mono" type="number" step="0.01" min="0" value="${e.health}">`,"f4")}${isNew?"":F(t("startMonth"),`<input id="nm" type="month">`,"f4")}</div>
+      ${isNew?"":`<label class="check"><span><h3>${t("active")}</h3><span class="sm mut">${t("activeSub")}</span></span><input id="na" type="checkbox" ${e.active?"checked":""}></label>`}
+      <div class="row end"><button class="btn">${ic("save")}${isNew?t("addEmp"):t("save")}</button></div></section></form>
+     ${isNew?"":`<section class="card"><div class="row between"><div class="stack"><h3>${t("signinCol")}</h3><p class="sm mut">${t("signinSub")}</p></div><button class="btn sec" id="nl">${ic("key")}${t("makeLogin")}</button></div></section>
+     ${ME.user.role==="admin"?`<section class="card" style="background:var(--low)"><div class="row between"><div class="stack"><h3>${t("delTitle")}</h3><p class="sm mut">${t("delSub")}</p></div><button class="btn bad" id="nd">${t("del")}</button></div></section>`:""}`}</div></div>`;
+  $(".people").scrollTop=top;$(".people").scrollLeft=left;
+  $("#ef").oninput=()=>{empDirty=true};
+  document.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>{if(!leaveEmp())return;S.person=b.dataset.person==="new"?"new":+b.dataset.person;go()});
+  const login=async id=>{try{showCreds(await api("app_employee_login",{p_emp:id}))}catch(x){toast(x.message,true)}};
+  $("#ef").onsubmit=async ev=>{ev.preventDefault();const b=$("#ef .btn");b.disabled=true;
+    const d={code:$("#nc").value,name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value};
+    if(!isNew)Object.assign(d,{id:e.id,month:$("#nm").value||null,active:$("#na").checked});
+    try{const r=await api("app_employee_save",{p_data:d});empDirty=false;await loadMe();toast("✓ "+t("saved"));if(isNew)S.person=r.id;if(S.tab==="employees")go();
+      if(isNew&&confirm(t("makeLogin")+"?"))login(r.id)}catch(x){b.disabled=false;toast(x.message,true)}};
+  if(isNew)return;
+  $("#nl").onclick=()=>login(e.id);
+  if($("#nd"))$("#nd").onclick=async()=>{if(!confirm(t("delEmp")+"\n\n"+e.name))return;
+    try{await api("app_employee_delete",{p_id:e.id});if(S.emp===e.id)S.emp=null;S.person=null;await loadMe();toast("✓");go()}catch(x){toast(x.message,true)}};
 }
 async function vProjects(){
-  $("#view").innerHTML=`<div class="card"><form class="form" id="pf"><label>${t("name")}<input id="pn" required></label><button class="btn">${t("add")}</button></form></div>
-   <div class="card"><div class="tw"><table><tbody>${ME.projects.map(p=>`<tr data-p="${p.id}"><td><input data-k="name" value="${esc(p.name)}"></td><td><label><input type="checkbox" data-k="active" ${p.active?"checked":""}> ${t("active")}</label></td><td><button class="btn" data-save>${t("save")}</button></td></tr>`).join("")}</tbody></table></div></div>`;
-  $("#pf").onsubmit=async e=>{e.preventDefault();try{await api("app_project_save",{p_data:{name:$("#pn").value}});await loadMe();vProjects()}catch(x){toast(x.message,true)}};
-  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");try{await api("app_project_save",{p_data:{id:+tr.dataset.p,name:tr.querySelector("[data-k=name]").value,active:tr.querySelector("[data-k=active]").checked}});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}});
+  track();
+  $("#view").innerHTML=`${title(t("projects"),t("projSub"))}
+   <section class="card"><h3>${t("addProj")}</h3><form class="fields" id="pf">${F(t("name"),`<input id="pn" required>`)}<button class="btn span2">${t("add")}</button></form></section>
+   <section class="three">${ME.projects.map(p=>`<div class="card kpi" style="gap:12px" data-p="${p.id}">${F(t("name"),`<input data-k="name" value="${esc(p.name)}">`)}<div><label class="row" style="gap:8px"><input type="checkbox" data-k="active" ${p.active?"checked":""}>${t("active")}</label><button class="btn sec" data-save>${t("save")}</button></div></div>`).join("")}</section>`;
+  $("#pf").onsubmit=async e=>{e.preventDefault();try{await api("app_project_save",{p_data:{name:$("#pn").value}});await loadMe();go()}catch(x){toast(x.message,true)}};
+  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const tr=b.closest("[data-p]");try{await api("app_project_save",{p_data:{id:+tr.dataset.p,name:tr.querySelector("[data-k=name]").value,active:tr.querySelector("[data-k=active]").checked}});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}});
 }
 
 /* ================================================================= account */
 async function vAccount(){
-  $("#view").innerHTML=`<div class="card"><h3>${t("changePin")}</h3><form class="form" id="pf"><label>${t("newPin")}<input id="p1" type="password" minlength="6" required autocomplete="new-password"></label>
-   <label>${t("repeatPin")}<input id="p2" type="password" minlength="6" required autocomplete="new-password"></label><button class="btn">${t("save")}</button></form></div>
-   <div class="card"><h3>${t("link")}</h3><p class="muted">${t("newLinkNote")}</p><button class="btn ghost" id="nl">${t("newLink")}</button><div id="lk"></div></div>`;
+  track();
+  $("#view").innerHTML=`${title(t("account"),`${esc(ME.user.username)} · ${esc(ME.user.role)}`)}<div class="half"><section class="card"><h3>${t("changePin")}</h3><p class="mut">${t("newPinText")}</p><form class="fields" id="pf">${F(t("newPin"),`<input id="p1" type="password" minlength="6" required autocomplete="new-password">`)}
+   ${F(t("repeatPin"),`<input id="p2" type="password" minlength="6" required autocomplete="new-password">`)}<div class="f12 row end"><button class="btn">${t("save")}</button></div></form></section>
+   <section class="card"><h3>${t("link")}</h3><p class="mut">${t("newLinkNote")}</p><div><button class="btn sec" id="nl">${ic("link")}${t("newLink")}</button></div><div id="lk"></div></section></div>`;
   $("#pf").onsubmit=async e=>{e.preventDefault();if($("#p1").value!==$("#p2").value)return toast(t("pinMismatch"),true);try{await api("app_set_pin",{p_pin:$("#p1").value});toast("✓ "+t("saved"));e.target.reset()}catch(x){toast(x.message,true)}};
-  $("#nl").onclick=async()=>{try{const r=await api("app_new_link"),link=`${location.origin}${location.pathname}#k=${r.link_key}`;$("#lk").innerHTML=`<div class="secret" style="margin-top:10px">${esc(link)}</div><p><button class="btn ghost" id="cp">${t("copy")}</button></p>`;$("#cp").onclick=()=>copyText(link)}catch(x){toast(x.message,true)}};
+  $("#nl").onclick=async()=>{try{const r=await api("app_new_link"),link=`${location.origin}${location.pathname}#k=${r.link_key}`;$("#lk").innerHTML=`<div class="sect"><div class="secret">${esc(link)}</div><div><button class="btn pl" id="cp">${ic("content_copy")}${t("copy")}</button></div></div>`;$("#cp").onclick=()=>copyText(link)}catch(x){toast(x.message,true)}};
 }
 
 /* ================================================================= admin */
 async function vAdmin(){
-  const users=await api("app_users_list"),s=ME.settings;
-  $("#view").innerHTML=`<div class="card"><h3>${t("settings")}</h3><form class="form" id="sf">
-    <label>${t("company")}<input data-s="company" value="${esc(s.company)}"></label><label>${t("dayHours")}<input data-s="day_hours" type="number" step="0.25" value="${esc(s.day_hours)}"></label>
-    <label>${t("stdHours")}<input data-s="std_hours" type="number" value="${esc(s.std_hours)}"></label><label>${t("otMult")}<input data-s="ot_mult" type="number" step="0.05" value="${esc(s.ot_mult)}"></label>
-    <label>${t("cycle")}<input data-s="cycle_start_day" type="number" min="1" max="28" value="${esc(s.cycle_start_day)}"></label>
-    <label>${t("hoursPay")}<select data-s="hours_pay"><option value="1" ${String(s.hours_pay??"1")!=="0"?"selected":""}>${t("on")}</option><option value="0" ${String(s.hours_pay??"1")==="0"?"selected":""}>${t("off")}</option></select></label>
-    <label>${t("lockThrough")}<input data-s="lock_through" type="date" value="${esc(s.lock_through||"")}"></label></form>
-    <details><summary>${t("statusRules")}</summary><table><tbody>${ME.statuses.map(x=>`<tr data-c="${esc(x.code)}"><td>${esc(x.code)}</td><td><input data-k="label_en" value="${esc(x.label_en)}"></td>
-     <td><select data-k="kind">${["work","leave","off","absent"].map(k=>`<option value="${k}" ${k===x.kind?"selected":""}>${kindLabel(k)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></details>
-    <p><button class="btn" id="ss">${t("save")}</button></p></div>
-   <div class="card"><h3>${t("users")}</h3><div class="tw"><table><tbody>${users.map(u=>`<tr><td>${esc(u.username)}</td><td>${u.role}</td><td>${esc(u.emp||"")}</td><td>${u.locked?`<span class="tag warn">${t("lockedUser")}</span>`:""}</td>
-     <td>${u.locked?`<button class="btn" data-ul="${u.id}">${t("unlock")}</button> `:""}<button class="btn ghost" data-eu="${u.id}">${t("edit")}</button> <button class="btn ghost" data-reset="${u.id}">${t("reset")}</button> ${u.id===ME.user.id?"":`<button class="btn ghost" data-du="${u.id}">${t("del")}</button>`}</td></tr>`).join("")}</tbody></table></div>
-    <h3 style="margin-top:14px">${t("newUser")}</h3><form class="form" id="uf"><label>${t("username")}<input id="uu" required></label><label>${t("role")}<select id="ur"><option>admin</option><option>hr</option><option>employee</option></select></label>
-    <label>${t("employee")}<select id="ue"><option value=""></option>${ME.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select></label><button class="btn">${t("add")}</button></form></div>
-   <div class="card"><h3>${t("import")}</h3><div class="form"><label>${t("tsFile")}<input type="file" id="f1" accept=".xlsx,.xlsm"></label><button class="btn" data-imp="ts">${t("upload")}</button></div><br>
-    <div class="form"><label>${t("salFile")}<input type="file" id="f2" accept=".xlsx,.xlsm"></label><button class="btn" data-imp="sal">${t("upload")}</button></div><pre id="impout" class="muted" style="white-space:pre-wrap"></pre></div>`;
+  const ok=track(),users=await api("app_users_list"),s=ME.settings;if(!ok())return;
+  const num=(k,a)=>`<input data-s="${k}" class="mono" type="number" ${a} value="${esc(s[k])}">`,hp=String(s.hours_pay??"1")!=="0";
+  $("#view").innerHTML=`<section class="card">${title(t("settings"),t("settingsSub"))}<form class="fields" id="sf">
+    ${F(t("company"),`<input data-s="company" value="${esc(s.company)}">`)}${F(t("lockThrough"),`<input data-s="lock_through" type="date" value="${esc(s.lock_through||"")}">`)}
+    ${F(t("dayHours"),num("day_hours",'step="0.25"'))}${F(t("stdHours"),num("std_hours",""))}${F(t("otMult"),num("ot_mult",'step="0.05"'))}${F(t("cycle"),num("cycle_start_day",'min="1" max="28"'))}
+    ${F(t("hoursPay"),`<select data-s="hours_pay"><option value="1" ${hp?"selected":""}>${t("on")}</option><option value="0" ${hp?"":"selected"}>${t("off")}</option></select>`,"f12")}</form>
+    <details><summary>${t("statusRules")}</summary><div class="scroll"><table class="ts"><tbody>${ME.statuses.map(x=>`<tr data-c="${esc(x.code)}"><td><b>${esc(x.code)}</b></td><td><input data-k="label_en" aria-label="${t("name")}, ${esc(x.code)}" style="min-width:150px" value="${esc(x.label_en)}"></td>
+     <td><select data-k="kind" aria-label="${t("kind")}, ${esc(x.code)}" style="width:100%;min-width:260px">${["work","leave","off","absent"].map(k=>`<option value="${k}" ${k===x.kind?"selected":""}>${kindLabel(k)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div></details>
+    <div class="row end"><button class="btn" id="ss">${ic("save")}${t("save")}</button></div></section>
+   <section class="sect"><h2>${t("users")}</h2><div class="scroll"><table><thead><tr><th>${t("username")}</th><th>${t("role")}</th><th>${t("employee")}</th><th></th></tr></thead><tbody>${users.map(u=>`<tr><td><b>${esc(u.username)}</b> ${u.locked?`<span class="pill k-warn">${t("lockedUser")}</span>`:""}</td><td><span class="pill k-work">${esc(u.role)}</span></td><td class="mut">${esc(u.emp||"")}</td>
+     <td><span class="row end" style="flex-wrap:nowrap;gap:8px">${u.locked?`<button class="btn" data-ul="${u.id}">${t("unlock")}</button>`:""}<button class="btn sec" data-eu="${u.id}">${t("edit")}</button><button class="btn pl" data-reset="${u.id}">${t("reset")}</button>${u.id===ME.user.id?"":`<button class="btn pl" data-du="${u.id}">${t("del")}</button>`}</span></td></tr>`).join("")}</tbody></table></div></section>
+   <section class="card"><h3>${t("newUser")}</h3><form class="fields" id="uf">${F(t("username"),`<input id="uu" required>`,"f4")}${F(t("role"),`<select id="ur"><option>admin</option><option>hr</option><option>employee</option></select>`,"f3")}
+    ${F(t("employee"),`<select id="ue"><option value=""></option>${ME.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select>`,"f3")}<button class="btn span2">${t("add")}</button></form></section>
+   <section class="card">${title(t("import"),t("importSub"))}<div class="half"><div class="sect">${F(t("tsFile"),`<input type="file" id="f1" accept=".xlsx,.xlsm">`)}<div><button class="btn sec" data-imp="ts">${ic("upload")}${t("upload")}</button></div></div>
+    <div class="sect">${F(t("salFile"),`<input type="file" id="f2" accept=".xlsx,.xlsm">`)}<div><button class="btn sec" data-imp="sal">${ic("upload")}${t("upload")}</button></div></div></div><pre id="impout" class="mut" style="white-space:pre-wrap;margin:0"></pre></section>`;
+  $("#sf").onsubmit=e=>{e.preventDefault();$("#ss").click()};
   $("#ss").onclick=async()=>{const b={};document.querySelectorAll("[data-s]").forEach(i=>b[i.dataset.s]=i.value);
     const st=[...document.querySelectorAll("tr[data-c]")].map(tr=>({code:tr.dataset.c,label_en:tr.querySelector("[data-k=label_en]").value,kind:tr.querySelector("[data-k=kind]").value}));
-    try{await api("app_settings_save",{p_settings:b,p_statuses:st});await loadMe();toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}};
-  $("#uf").onsubmit=async e=>{e.preventDefault();try{showCreds(await api("app_user_save",{p_data:{username:$("#uu").value,role:$("#ur").value,emp_id:$("#ue").value||null}}));vAdmin()}catch(x){toast(x.message,true)}};
-  document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{try{showCreds(await api("app_user_reset",{p_id:+b.dataset.reset}));vAdmin()}catch(x){toast(x.message,true)}});
-  document.querySelectorAll("[data-ul]").forEach(b=>b.onclick=async()=>{try{await api("app_user_unlock",{p_id:+b.dataset.ul});toast("✓ "+t("unlocked"));vAdmin()}catch(x){toast(x.message,true)}});
+    try{await api("app_settings_save",{p_settings:b,p_statuses:st});await loadMe();S.week=null;toast("✓ "+t("saved"))}catch(x){toast(x.message,true)}};
+  $("#uf").onsubmit=async e=>{e.preventDefault();try{showCreds(await api("app_user_save",{p_data:{username:$("#uu").value,role:$("#ur").value,emp_id:$("#ue").value||null}}));go()}catch(x){toast(x.message,true)}};
+  document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{try{showCreds(await api("app_user_reset",{p_id:+b.dataset.reset}));go()}catch(x){toast(x.message,true)}});
+  document.querySelectorAll("[data-ul]").forEach(b=>b.onclick=async()=>{try{await api("app_user_unlock",{p_id:+b.dataset.ul});toast("✓ "+t("unlocked"));go()}catch(x){toast(x.message,true)}});
   document.querySelectorAll("[data-eu]").forEach(b=>b.onclick=()=>{
-    const u=users.find(x=>x.id===+b.dataset.eu),{d,close}=modal(`<h2>${t("edit")} — ${esc(u.username)}</h2><form class="form" id="ef"><label>${t("username")}<input id="eun" value="${esc(u.username)}" required></label>
-     <label>${t("role")}<select id="er">${["admin","hr","employee"].map(r=>`<option ${r===u.role?"selected":""}>${r}</option>`).join("")}</select></label>
-     <label>${t("employee")}<select id="ee"><option value=""></option>${ME.employees.map(e=>`<option value="${e.id}" ${e.id===u.emp_id?"selected":""}>${esc(e.name)}</option>`).join("")}</select></label><button class="btn">${t("save")}</button></form><button class="btn ghost" data-close>×</button>`);
-    d.querySelector("#ef").onsubmit=async e=>{e.preventDefault();try{await api("app_user_update",{p_id:u.id,p_data:{username:d.querySelector("#eun").value,role:d.querySelector("#er").value,emp_id:d.querySelector("#ee").value||null}});close();toast("✓ "+t("saved"));vAdmin()}catch(x){toast(x.message,true)}}});
-  document.querySelectorAll("[data-du]").forEach(b=>b.onclick=async()=>{if(confirm(t("delUser"))){try{await api("app_user_delete",{p_id:+b.dataset.du});vAdmin()}catch(x){toast(x.message,true)}}});
+    const u=users.find(x=>x.id===+b.dataset.eu),{d,close}=modal(t("edit"),`<form class="fields" id="ef">${F(t("username"),`<input id="eun" value="${esc(u.username)}" required>`,"f12")}
+     ${F(t("role"),`<select id="er">${["admin","hr","employee"].map(r=>`<option ${r===u.role?"selected":""}>${r}</option>`).join("")}</select>`)}
+     ${F(t("employee"),`<select id="ee"><option value=""></option>${ME.employees.map(e=>`<option value="${e.id}" ${e.id===u.emp_id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>`)}</form><div class="row end"><button class="btn sec" data-close>${t("cancel")}</button><button class="btn" form="ef">${t("save")}</button></div>`,esc(u.username));
+    d.querySelector("#ef").onsubmit=async e=>{e.preventDefault();try{await api("app_user_update",{p_id:u.id,p_data:{username:d.querySelector("#eun").value,role:d.querySelector("#er").value,emp_id:d.querySelector("#ee").value||null}});close();toast("✓ "+t("saved"));go()}catch(x){toast(x.message,true)}}});
+  document.querySelectorAll("[data-du]").forEach(b=>b.onclick=async()=>{if(confirm(t("delUser"))){try{await api("app_user_delete",{p_id:+b.dataset.du});go()}catch(x){toast(x.message,true)}}});
   document.querySelectorAll("[data-imp]").forEach(b=>b.onclick=()=>runImport(b));
 }
 
