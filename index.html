@@ -57,6 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:16px;align-content:start}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .kpi{padding:16px;gap:4px}.kpi>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tint{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px}
 .scroll{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -108,7 +109,7 @@ dialog::backdrop{background:#0b151680}@keyframes in{from{transform:translateX(va
 .db{padding:20px 24px 24px;display:grid;gap:18px}
 .toast{inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;border-radius:8px;background:light-dark(#2E3131,#E1E3E3);color:light-dark(#EFF1F1,#2E3131);padding:12px 16px;width:max-content;max-width:calc(100vw - 32px);position:fixed;z-index:60}
 .toast.err{background:var(--err-bg);color:var(--err-ink)}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.half,.three{grid-template-columns:minmax(0,1fr)}.people{display:flex;overflow-x:auto;padding-bottom:6px}.person{flex:0 0 250px}}
+@media(max-width:1000px){.kpis,.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.half,.three{grid-template-columns:minmax(0,1fr)}.people{display:flex;overflow-x:auto;padding-bottom:6px}.person{flex:0 0 250px}}
 @media(max-width:600px){.wrap,main{padding-inline:16px}header{position:static}.fields>*,.fields>.f3,.fields>.f4{grid-column:span 12}.fields>.f3{grid-column:span 6}.kpis{gap:10px}.kpi{padding:12px}.big,h2{font-size:25px}.kpi .ic{display:none}.card{padding:16px}.dh,.db{padding-inline:16px}h1{font-size:22px}.plate img{height:17px}.act{position:static}td.pin,th.pin{max-width:140px;white-space:normal}.grid th:first-child{width:130px}.grid{min-width:940px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav,.btn,.step button,.act{display:none!important}header{position:static}.scroll{max-height:none;overflow:visible}}
@@ -211,6 +212,11 @@ Object.assign(T.ar,{tasks:"المهام",review:"مراجعة المهام",task
   saveProgress:"حفظ التقدم",submitReview:"إرسال للمراجعة",returnTask:"إعادة للتعديل",approve:"اعتماد",reopen:"إعادة فتح للتعديل",timeline:"سجل الحالات",badHours:"يجب أن تكون الساعات أكبر من 0 ولا تزيد عن 24.",needRemarks:"اكتب المطلوب تعديله أولاً.",delTask:"حذف هذه المهمة؟ لا يمكن التراجع.",taskDetails:"تفاصيل المهمة",
   taskTitle:"عنوان المهمة",project:"المشروع",priority:"الأولوية",startTime:"وقت البدء",endTime:"وقت الانتهاء",repeats:"التكرار",once:"مرة واحدة",everyDay:"كل يوم ما عدا الجمعة",everyWeek:"كل أسبوع",repeatUntil:"التكرار حتى",badTimes:"يجب أن يكون وقت الانتهاء بعد وقت البدء.",needUntil:"اختر آخر تاريخ للمهمة المتكررة.",tooMany:"عدد المهام أكثر من 100. اختر تاريخ انتهاء أقرب.",
   reviewTitle:"قائمة المراجعة",reviewSub:"المهام المنتظرة والمُعادة من كل التواريخ. المهام المكتملة من",waiting:"بانتظار المراجعة",nothing:"لا يوجد ما يحتاج إلى مراجعة",nothingSub:"تظهر المهام هنا عندما يرسلها الموظف."});
+/* annual leave balance */
+Object.assign(T.en,{alTitle:"Annual leave",alSub:"Each day recorded as annual leave in the timesheet is taken off automatically. Other leave types don't count.",alDays:"Days per year",alDefault:"Company default",alUsed:"Used",alLeft:"Remaining",alCard:"Annual leave left",alOf:"used of",
+  alSetup:"The annual leave balance needs one database update first: run supabase/11_annual_leave.sql in the Supabase SQL editor, then reload.",alNotSaved:"The employee was saved, but the annual leave days were not"});
+Object.assign(T.ar,{alTitle:"الإجازة السنوية",alSub:"كل يوم يُسجَّل «أجازة سنوية» في سجل الحضور يُخصم تلقائياً. أنواع الإجازات الأخرى لا تُخصم.",alDays:"عدد الأيام في السنة",alDefault:"الافتراضي للشركة",alUsed:"المستخدم",alLeft:"المتبقي",alCard:"رصيد الإجازة السنوية",alOf:"مستخدم من",
+  alSetup:"يحتاج رصيد الإجازات إلى تحديث قاعدة البيانات أولاً: شغّل الملف supabase/11_annual_leave.sql في محرر SQL في Supabase ثم أعد تحميل الصفحة.",alNotSaved:"تم حفظ الموظف، لكن لم تُحفظ أيام الإجازة السنوية"});
 const DAYS_AR={Mon:"الإثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت",Sun:"الأحد"};
 let lang="en";
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ar")?"ar":"en")}catch(e){}
@@ -427,6 +433,19 @@ function showCreds(r){
 const kindLabel=k=>({work:t("kWork"),leave:t("kLeave"),off:t("kOff"),absent:t("kAbsent")}[k]);
 const none=()=>`<section class="card empty"><p class="mut">${t("none")}</p></section>`;
 
+/* ================================================================= annual leave balance (needs supabase/11_annual_leave.sql) */
+const AL_CODE="أجازة سنوية";
+const leaveYear=()=>S.month.slice(0,4);
+/* {emp_id: {own, days, used, remaining}} for the payroll year on screen, or null when the database update has not been run */
+async function loadLeave(y=leaveYear()){
+  const c=ME.settings.cycle_start_day;
+  try{const by={};(await api("app_leave",{p_start:isoDate(Calc.period(y+"-01",c)[0]),p_end:isoDate(Calc.period(y+"-12",c)[1])})).forEach(x=>{by[x.emp_id]=x});return by}
+  catch(x){if(/app_leave|schema cache/i.test(x.message))return null;throw x}
+}
+const alNum=n=>fmt(n,n%1?1:0);
+const alKpi=b=>b?`<div id="al" style="display:contents">${alCard(b)}</div>`:"";
+const alCard=b=>kpi(`${t("alCard")} ${leaveYear()}`,"beach_access",`<span dir="ltr">${alNum(b.remaining)}</span>`,`${alNum(b.used)} ${t("alOf")} ${alNum(b.days)}`,b.remaining<0?"red":"teal");
+
 /* ================================================================= overview */
 async function loadPay(ok){
   const month=S.month,[s,e]=periodNow();
@@ -441,8 +460,8 @@ function weekStart(p){
   return parseDate(S.week);
 }
 async function vOverview(){
-  const ok=track(),p=await loadPay(ok);if(!ok())return;
-  drawOverview(p);
+  const ok=track(),[p,al]=await Promise.all([loadPay(ok),staff()?null:loadLeave()]);if(!ok())return;
+  p.leave=al&&al[ME.user.emp_id];drawOverview(p);
 }
 function drawOverview(p){
   const rows=p.rows,sum=k=>rows.reduce((a,r)=>a+r[k],0),me=rows[0]||{hours:0,overtime:0,leave_credit:0,net:0},st=staff();
@@ -453,8 +472,8 @@ function drawOverview(p){
   const what=e=>{const c=calc(e);return`<span class="pill k-${kmap[e.status]}">${esc(stName(e.status))}</span>${e.time_in&&e.time_out?`<span class="mono sm" dir="ltr">${esc(e.time_in.slice(0,5))} – ${esc(e.time_out.slice(0,5))}</span>`:""}${c.hours?`<span class="mono sm mut">${fmt(c.hours)}${c.overtime?` · <span class="purple">+${fmt(c.overtime)}</span>`:""}</span>`:""}`};
   const wk=`<div class="step" role="group"><button id="wp" ${ws<=p.start?"disabled":""} aria-label="${t("prevW")}" title="${t("prevW")}">${ic("chevron_left","flip")}</button><span class="mono">${dNice(days[0])} – ${dNice(days[6])}</span><button id="wn" ${addDays(ws,7)>p.end?"disabled":""} aria-label="${t("nextW")}" title="${t("nextW")}">${ic("chevron_right","flip")}</button></div>`;
   $("#view").innerHTML=`${title(`${t("hello")}, ${esc(ME.user.username)}`,`${t("period")}: ${periodText()}`,`<button class="btn sec" data-go="${st?"payroll":"timesheet"}">${ic(st?"payments":"edit_calendar")}${st?t("openPay"):t("openTs")}</button>`)}
-   <section class="kpis">${st?kpi(t("activeEmp"),"group",rows.filter(r=>r.active).length,"","teal")+kpi(t("worked"),"schedule",fmt(sum("hours"),1),"","teal")+kpi(t("ot"),"more_time",fmt(sum("overtime"),1),"","purple")+kpi(t("netPay"),"account_balance_wallet",fmt(sum("net"),0),"","teal")
-     :kpi(t("worked"),"schedule",fmt(me.hours,1),"","teal")+kpi(t("ot"),"more_time",fmt(me.overtime,1),"","purple")+kpi(t("leaveDays"),"event_available",fmt(me.leave_credit/(+ME.settings.day_hours||9),0))+kpi(t("myNet"),"account_balance_wallet",fmt(me.net,0),"","teal")}</section>
+   <section class="kpis ${p.leave?"k5":""}">${st?kpi(t("activeEmp"),"group",rows.filter(r=>r.active).length,"","teal")+kpi(t("worked"),"schedule",fmt(sum("hours"),1),"","teal")+kpi(t("ot"),"more_time",fmt(sum("overtime"),1),"","purple")+kpi(t("netPay"),"account_balance_wallet",fmt(sum("net"),0),"","teal")
+     :kpi(t("worked"),"schedule",fmt(me.hours,1),"","teal")+kpi(t("ot"),"more_time",fmt(me.overtime,1),"","purple")+kpi(t("leaveDays"),"event_available",fmt(me.leave_credit/(+ME.settings.day_hours||9),0))+alKpi(p.leave)+kpi(t("myNet"),"account_balance_wallet",fmt(me.net,0),"","teal")}</section>
    <section class="sect">${title(st?t("teamWeek"):t("myWeek"),st?t("teamWeekSub"):"",wk)}
    ${st?`<div class="scroll"><table class="grid"><thead><tr><th scope="col" class="pin">${t("employee")}</th>${days.map(d=>`<th scope="col" class="${isoDate(d)===today?"today":""}">${dowName(DOW[d.getDay()])} <span class="mono">${dNice(d)}</span></th>`).join("")}</tr></thead><tbody>
      ${rows.map(r=>`<tr><td class="pin"><b>${esc(r.name)}</b><p class="sm mut">${esc(r.code)}</p><p class="mono sm teal">${fmt(days.reduce((a,d)=>{const e=at(r.emp_id,d);return a+(e?calc(e).hours:0)},0))}</p></td>${days.map(d=>{const e=at(r.emp_id,d),lbl=`${esc(r.name)}, ${isoDate(d)}`;
@@ -611,7 +630,8 @@ async function vTimesheet(){
   const ok=track();
   if(!S.emp){$("#view").innerHTML=none();return}
   const emp=S.emp,[s,e]=periodNow(),projs=ME.projects.filter(p=>p.active),kmap={};ME.statuses.forEach(x=>kmap[x.code]=x.kind);
-  const data=await api("app_timesheet",{p_emp:emp,p_start:isoDate(s),p_end:isoDate(e)});if(!ok())return;
+  const [data,al]=await Promise.all([api("app_timesheet",{p_emp:emp,p_start:isoDate(s),p_end:isoDate(e)}),loadLeave()]);if(!ok())return;
+  const bal=al&&al[emp];
   const em={},pm={};data.entries.forEach(x=>em[x.date]=x);data.projects.forEach(x=>{(pm[x.date]=pm[x.date]||{})[x.project_id]=x.hours});
   const days=[];for(let d=s;d<=e;d=addDays(d,1)){const k=isoDate(d),x=em[k]||{};days.push({date:k,dow:DOW[d.getDay()],status:x.status||"",time_in:x.time_in||"",time_out:x.time_out||"",projects:pm[k]||{}})}
   const ctx=TS={emp,days,kmap,projs};
@@ -626,7 +646,7 @@ async function vTimesheet(){
      <td class="n mono" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n mono purple" data-c="ot">${c.overtime?fmt(c.overtime):""}</td>
      ${projs.map(p=>`<td class="n"><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" ${lb(p.name)} value="${d.projects[p.id]??""}" ${dis}></td>`).join("")}<td><span class="saved" data-c="saved" role="status">${locked?ic("lock"):""}</span></td></tr>`}).join("");
   $("#view").innerHTML=`${title(who?esc(who.name):t("timesheet"),`${t("period")}: ${periodText()}`)}
-   <section class="kpis">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
+   <section class="kpis ${bal?"k5":""}">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${alKpi(bal)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
    ${staff()||projs.length?`<section class="card" style="padding:16px"><div class="fields">${empBox()}
      ${projs.length?`<div class="row" style="align-items:flex-end;flex-wrap:nowrap">${F(t("fillProj"),`<select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`,"grow")}<button class="btn sec" id="fpb">${t("apply")}</button></div>`:""}</div></section>`:""}
    <section class="sect"><p class="mut">${t("tsSub")}</p>
@@ -645,13 +665,18 @@ function totals(){
   const put=(id,v)=>{const e=$(id);if(e)e.textContent=v};
   put("#th",fmt(s.hours));put("#to",fmt(s.overtime));put("#th2",fmt(s.hours));put("#to2",fmt(s.overtime));put("#tl",fmt(s.credit/(dh||9),0));put("#ta",s.absent);
 }
+/* reads the balance again after a day was changed to or from annual leave; only the newest answer is shown */
+let alSeq=0;
+async function refreshLeave(ctx){
+  const n=++alSeq;try{const al=await loadLeave(),box=$("#al");if(n===alSeq&&ctx===TS&&box&&al&&al[ctx.emp])box.innerHTML=alCard(al[ctx.emp])}catch(e){if(e.message!=="auth")toast(e.message,true)}
+}
 async function saveRow(tr,ctx,override){
   const d=ctx.days[+tr.dataset.i],g=f=>tr.querySelector(`[data-f=${f}]`).value,mark=tr.querySelector("[data-c=saved]");
   const now={status:g("status"),time_in:g("time_in"),time_out:g("time_out")};
   const projects=override||{};if(!override)tr.querySelectorAll("[data-p]").forEach(i=>{if(i.value)projects[i.dataset.p]=+i.value});
   try{
     await api("app_save_entry",{p_emp:ctx.emp,p_date:d.date,p_status:now.status,p_in:now.time_in,p_out:now.time_out,p_note:"",p_projects:projects});
-    Object.assign(d,now,{projects});
+    const wasLeave=d.status===AL_CODE;Object.assign(d,now,{projects});if(wasLeave!==(d.status===AL_CODE))refreshLeave(ctx);
     const c=d.status?Calc.dayCalc(ctx.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours):{hours:0,overtime:0};
     tr.querySelector("[data-c=hours]").textContent=c.hours?fmt(c.hours):"";tr.querySelector("[data-c=ot]").textContent=c.overtime?fmt(c.overtime):"";
     tr.classList.remove("bad");tr.classList.toggle("off",d.dow==="Fri"||ctx.kmap[d.status]==="off");mark.textContent="✓ "+t("saved");setTimeout(()=>{mark.textContent=""},1800);if(ctx===TS)totals();return true;
@@ -743,16 +768,19 @@ async function vOverhead(){
 let empDirty=false;
 function leaveEmp(){if(empDirty&&!confirm(t("discard")))return false;empDirty=false;return true}
 async function vEmployees(){
-  track();empDirty=false;
+  const ok=track(),alY=defaultMonth().slice(0,4),al=await loadLeave(alY);if(!ok())return;empDirty=false;
   const list=ME.employees.slice().sort((a,b)=>(b.active?1:0)-(a.active?1:0)||byCode(a,b));
   if(S.person!=="new"&&!list.some(e=>e.id===S.person))S.person=list.length?list[0].id:"new";
-  const isNew=S.person==="new",e=isNew?{code:"",name:"",salary:0,health:0,active:1}:list.find(x=>x.id===S.person),old=$(".people"),top=old?old.scrollTop:0,left=old?old.scrollLeft:0;
+  const isNew=S.person==="new",e=isNew?{code:"",name:"",salary:0,health:0,active:1}:list.find(x=>x.id===S.person),old=$(".people"),bal=(al&&al[S.person])||{own:null,used:0,remaining:null},top=old?old.scrollTop:0,left=old?old.scrollLeft:0;
   $("#view").innerHTML=`<div class="two"><section class="card" style="padding:16px"><div class="row between" style="flex-wrap:nowrap"><div class="stack"><h2>${t("dir")}</h2><p class="sm mut">${t("dirSub")}</p></div><span class="pill k-work">${list.filter(x=>x.active).length}</span></div>
      <div class="people">${list.map(p=>`<button class="person" data-person="${p.id}" aria-current="${p.id===S.person}"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><span><h3>${esc(p.name)}</h3><span class="sm mut">${esc([p.code,p.active?"":t("inactive")].filter(Boolean).join(" · "))}</span></span><span class="mono sm teal">${fmt(p.salary,0)}</span></button>`).join("")}</div>
      <button class="btn ${isNew?"pl":"sec"}" data-person="new">${ic("person_add")}${t("addEmp")}</button></section>
    <div class="sect" style="gap:24px"><form id="ef" class="sect" style="gap:24px"><section class="card"><div class="row between"><div class="row"><span class="av lg" aria-hidden="true">${isNew?ic("person_add"):esc(initials(e.name))}</span><div class="stack"><div class="row" style="gap:8px"><h2>${isNew?t("newEmp"):esc(e.name)}</h2>${isNew?"":`<span class="pill ${e.active?"k-ok":""}">${e.active?t("active"):t("inactive")}</span>`}</div><p class="mut">${isNew?t("newEmpSub"):esc(e.code||"")}</p></div></div>
       ${isNew?"":`<div style="text-align:end"><p class="sm mut">${t("salary")}</p><p class="big teal">${fmt(e.salary,0)}</p></div>`}</div><hr>
       <div class="fields">${F(t("name"),`<input id="nn" value="${esc(e.name)}" autocomplete="off" required>`)}${F(t("code"),`<input id="nc" value="${esc(e.code||"")}" autocomplete="off">`)}</div></section>
+     <section class="card"><div class="stack"><h2>${t("alTitle")}</h2><p class="mut">${al?t("alSub"):t("alSetup")}</p></div>
+      ${al?`<div class="fields">${F(t("alDays"),`<input id="nl2" class="mono" type="number" step="0.5" min="0" max="366" value="${bal.own??""}" placeholder="${esc(t("alDefault"))}: ${alNum(+(ME.settings.annual_leave_days||21))}">`,"f4")}
+       ${isNew?"":`<div class="f f4"><span>${t("alUsed")} ${alY}</span><p class="big">${alNum(bal.used)}</p></div><div class="f f4"><span>${t("alLeft")} ${alY}</span><p class="big ${bal.remaining<0?"red":"teal"}"><span dir="ltr">${alNum(bal.remaining)}</span></p></div>`}</div>`:""}</section>
      <section class="card"><div class="stack"><h2>${t("salTitle")}</h2>${isNew?"":`<p class="mut">${t("salSub")}</p>`}</div>
       <div class="fields">${F(t("salary"),`<input id="ns" class="mono" type="number" step="0.01" min="0" value="${e.salary}">`,"f4")}${F(t("health"),`<input id="nh" class="mono" type="number" step="0.01" min="0" value="${e.health}">`,"f4")}${isNew?"":F(t("startMonth"),`<input id="nm" type="month">`,"f4")}</div>
       ${isNew?"":`<label class="check"><span><h3>${t("active")}</h3><span class="sm mut">${t("activeSub")}</span></span><input id="na" type="checkbox" ${e.active?"checked":""}></label>`}
@@ -766,7 +794,10 @@ async function vEmployees(){
   $("#ef").onsubmit=async ev=>{ev.preventDefault();const b=$("#ef .btn");b.disabled=true;
     const d={code:$("#nc").value,name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value};
     if(!isNew)Object.assign(d,{id:e.id,month:$("#nm").value||null,active:$("#na").checked});
-    try{const r=await api("app_employee_save",{p_data:d});empDirty=false;await loadMe();toast("✓ "+t("saved"));if(isNew)S.person=r.id;if(S.tab==="employees")go();
+    const lv=al?$("#nl2").value:"",days=lv===""?null:+lv;
+    try{const r=await api("app_employee_save",{p_data:d});empDirty=false;
+      if(al&&days!==bal.own)try{await api("app_leave_set",{p_emp:isNew?r.id:e.id,p_days:days})}catch(x){toast(`${t("alNotSaved")}: ${x.message}`,true)}
+      await loadMe();toast("✓ "+t("saved"));if(isNew)S.person=r.id;if(S.tab==="employees")go();
       if(isNew&&confirm(t("makeLogin")+"?"))login(r.id)}catch(x){b.disabled=false;toast(x.message,true)}};
   if(isNew)return;
   $("#nl").onclick=()=>login(e.id);

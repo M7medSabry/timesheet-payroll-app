@@ -27,6 +27,12 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - Task hours never change pay. Payroll uses only the daily in/out times and statuses.
 - Needs `supabase/10_tasks.sql` in the database. Until it has been run, the task pages show a message and everything else works.
 
+## Annual leave balance
+- Each employee has a number of annual leave days per year (*Employees → Annual leave*). Empty means the company default (21).
+- Every day saved with the status `أجازة سنوية` (Annual leave) uses one day; changing or clearing it gives the day back. Unpaid leave, sick leave and official holidays do not use the balance.
+- The balance covers the 12 payroll months of a year and starts again the next year; unused days are not carried over. Going past the balance is not blocked: it shows as a negative number in red.
+- Needs `supabase/11_annual_leave.sql` in the database. Until it has been run, the balance is hidden and everything else works.
+
 ## Importing the old Excel files
 Admin → Import: upload a timesheet workbook (one sheet per employee) and the salaries workbook.
 
@@ -35,5 +41,5 @@ The page is public, the data is not. Tables have row-level security with no poli
 
 ## Files
 - `index.html`, `logo.png`: the app.
-- `supabase/01_auth.sql … 10_tasks.sql`: database schema and functions, applied in order.
+- `supabase/01_auth.sql … 11_annual_leave.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.
