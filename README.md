@@ -33,6 +33,12 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - The balance covers the 12 payroll months of a year and starts again the next year; unused days are not carried over. Going past the balance is not blocked: it shows as a negative number in red.
 - Needs `supabase/11_annual_leave.sql` in the database. Until it has been run, the balance is hidden and everything else works.
 
+## Overhead expenses
+- *Overhead* lists the month's expenses. One marked **Fixed every month** appears in every following month by itself; one that is not marked belongs to its own month only.
+- Changing a fixed expense's name or amount applies to that month and the ones after it. Earlier months, and later months that already have a saved record, keep theirs. Note and Paid belong to one month.
+- Deleting a fixed expense removes it from that month and later ones (later months already marked paid stay).
+- Needs `supabase/12_fixed_overheads.sql` in the database, which also makes the December 2026 expenses fixed. Until it has been run, the page works as before.
+
 ## Importing the old Excel files
 Admin → Import: upload a timesheet workbook (one sheet per employee) and the salaries workbook.
 
@@ -41,5 +47,5 @@ The page is public, the data is not. Tables have row-level security with no poli
 
 ## Files
 - `index.html`, `logo.png`: the app.
-- `supabase/01_auth.sql … 11_annual_leave.sql`: database schema and functions, applied in order.
+- `supabase/01_auth.sql … 12_fixed_overheads.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.
