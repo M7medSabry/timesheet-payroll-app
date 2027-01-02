@@ -53,17 +53,20 @@ test("other statuses keep their rules",()=>{
   close(r.hours,22);close(r.overtime,4);close(r.holiday,0);close(r.leave_credit,9);close(r.net,270+50);
 });
 
-// ---- arriving after 09:15: the late time is taken off twice
-test("arriving at 09:30 takes half an hour off the regular hours and leaves the worked hours as recorded",()=>{
+// ---- arriving after 09:15: the time since 09:00 is taken off twice
+test("arriving at 09:30 takes one hour off the regular hours and leaves the worked hours as recorded",()=>{
   const r=pay([[WORK,"09:30","18:30"]]);
-  close(r.hours,9);close(r.late,0.5);close(r.regular,8.5);close(r.net,85);
+  close(r.hours,9);close(r.late,1);close(r.regular,8);close(r.net,80);
+});
+test("arriving at 09:16 counts the whole 16 minutes, twice",()=>{
+  close(pay([[WORK,"09:16","18:16"]]).late,32/60);
 });
 test("arriving at 09:15 or earlier is not late",()=>{
   close(pay([[WORK,"09:15","18:15"],[WORK,"08:00","17:00"]]).late,0);
 });
 test("overtime of a late day is kept; the deduction is at the normal rate",()=>{
-  const r=pay([[WORK,"09:45","20:45"]]);                        // 11 h, 2 overtime, 30 min late
-  close(r.overtime,2);close(r.late,1);close(r.net,80+25);
+  const r=pay([[WORK,"09:45","20:45"]]);                        // 11 h, 2 overtime, 45 min late
+  close(r.overtime,2);close(r.late,1.5);close(r.net,75+25);
 });
 test("the deduction never exceeds the day's regular hours",()=>{
   const r=pay([[WORK,"14:00","17:00"],[WORK,"08:00","17:00"]]);
@@ -76,9 +79,9 @@ test("days before the January 2027 payroll month are not touched",()=>{
   close(pay([[WORK,"10:15","18:00"]],{month:"2026-11"}).late,0);
 });
 test("with fixed salary the late time is deducted from the salary",()=>{
-  close(pay([[WORK,"09:30","18:30"]],{hoursPay:"0"}).net,1920-5);
+  close(pay([[WORK,"09:30","18:30"]],{hoursPay:"0"}).net,1920-10);
 });
 test("a full standard month loses only the late time",()=>{
   const r=pay([...Array(20).fill([WORK,"08:00","17:00"]),[WORK,"09:30","18:30"],[WORK,"08:00","11:00"]]); // 192 worked
-  close(r.regular,191.5);close(r.net,1915);
+  close(r.regular,191);close(r.net,1910);
 });
