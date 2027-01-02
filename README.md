@@ -40,6 +40,9 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - Changing a fixed expense's name or amount applies to that month and the ones after it. Earlier months, and later months that already have a saved record, keep theirs. Note and Paid belong to one month.
 - Deleting a fixed expense removes it from that month and later ones (later months already marked paid stay).
 - Needs `supabase/12_fixed_overheads.sql` in the database, which also makes the December 2026 expenses fixed. Until it has been run, the page works as before.
+- Expenses of earlier months that were never marked paid show in a notice at the top of the page once their month has ended. Each can be marked as paid in its own month, or carried to the month on screen.
+- A carried amount is added to *Left to pay*, not to *Total overhead*: it was already counted in its own month, so project costs count it once. Nothing is carried automatically.
+- The notice needs `supabase/13_overhead_unpaid.sql`. Until it has been run, the page works as before.
 
 ## Importing the old Excel files
 Admin → Import: upload a timesheet workbook (one sheet per employee) and the salaries workbook.
@@ -50,5 +53,5 @@ The page is public, the data is not. Tables have row-level security with no poli
 ## Files
 - `index.html`, `logo.png`: the app.
 - `test/payroll.test.js`: checks of the payroll arithmetic (`node --test test/payroll.test.js`).
-- `supabase/01_auth.sql … 12_fixed_overheads.sql`: database schema and functions, applied in order.
+- `supabase/01_auth.sql … 13_overhead_unpaid.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.
