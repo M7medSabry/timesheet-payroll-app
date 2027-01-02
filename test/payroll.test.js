@@ -7,7 +7,7 @@ const Calc=new Function(pick("const pad=","const DOW=")+pick("const byCode=","/*
 const HOL="أجازة رسمية",WORK="عمل",ST=[{code:WORK,kind:"work"},{code:"إذن",kind:"work"},{code:"عمل من المنزل",kind:"work"},{code:"W",kind:"work"},{code:"L",kind:"leave"},{code:"A",kind:"absent"},{code:"O",kind:"off"}];
 const close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-6,`${m||"value"}: ${a} should be ${b}`);
 // salary 1920, 192 standard hours: 10 per hour; overtime 12.5 per hour
-function pay(days,{holKind="leave",hoursPay="1",month="2027-01"}={}){
+function pay(days,{holKind="leave",hoursPay="1",month="2027-02"}={}){
   const entries=days.map(([status,i="",o=""],n)=>({emp_id:1,date:`${month}-${String(n+1).padStart(2,"0")}`,status,time_in:i,time_out:o}));
   return Calc.payroll({entries,employees:[{id:1,name:"E",active:1,salary:1920,health:0}],pay_history:[],adjustments:[]},
     {day_hours:"9",std_hours:"192",ot_mult:"1.25",cycle_start_day:"1",hours_pay:hoursPay},[...ST,{code:HOL,kind:holKind}],month).rows[0];
@@ -74,6 +74,11 @@ test("the deduction never exceeds the day's regular hours",()=>{
 });
 test("permission, work from home, holidays and days off have no late deduction",()=>{
   close(pay([["إذن","11:00","18:00"],["عمل من المنزل","11:00","18:00"],[HOL,"11:00","18:00"],["O","11:00","18:00"]]).late,0);
+});
+test("late arrival is deducted from Sunday to Thursday, never on Friday or Saturday",()=>{
+  const late=date=>Calc.dayCalc("work","10:00","19:00",9,WORK,date).late;
+  // 3 January 2027 is a Sunday
+  assert.deepStrictEqual(["03","04","05","06","07","08","09"].map(d=>late("2027-01-"+d)),[2,2,2,2,2,0,0]);
 });
 test("days before the January 2027 payroll month are not touched",()=>{
   close(pay([[WORK,"10:15","18:00"]],{month:"2026-11"}).late,0);
