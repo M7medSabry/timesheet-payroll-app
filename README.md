@@ -15,6 +15,7 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 
 ## Payroll rules
 - Hourly rate = salary / 192. Overtime = hours beyond 9 per day × rate × 1.25; every hour on a weekly day off is overtime.
+- Hours worked on an official holiday (`أجازة رسمية`) count twice, in their own "Holiday hrs ×2" column. They are not in the worked hours or the overtime; they are added to the regular hours (worked − overtime + paid leave) and paid at the normal rate, also when the month passes 192 hours. A holiday without in/out times is a paid 9-hour day.
 - Permission is paid; absence and plain leave are unpaid (9 h × rate deducted per day).
 - Net = salary + health + overtime − absence deduction + credits − advances & deductions.
 - Project hours for a day must add up to that day's worked hours.
@@ -47,5 +48,6 @@ The page is public, the data is not. Tables have row-level security with no poli
 
 ## Files
 - `index.html`, `logo.png`: the app.
+- `test/payroll.test.js`: checks of the payroll arithmetic (`node --test test/payroll.test.js`).
 - `supabase/01_auth.sql … 12_fixed_overheads.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.
