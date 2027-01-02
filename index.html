@@ -238,14 +238,27 @@ Object.assign(T.ar,{odTitle:"مصروفات لم تُدفع من أشهر ساب
 Object.assign(T.en,{opAmount:"Paid amount",opRest:"Remaining",opTo:"carried to",opIn:"paid in",opNote:"Write what was actually paid in Paid amount. If it is less than the amount, the rest moves to the next month by itself.",opOver:"The paid amount cannot be more than the amount. If the bill was higher, change the amount first.",opSetup:"Part payments need one database update first: run supabase/14_overhead_part_payments.sql in the Supabase SQL editor, then reload."});
 Object.assign(T.ar,{opAmount:"القيمة المدفوعة",opRest:"المتبقي",opTo:"مُرحَّل إلى",opIn:"دُفع في",opNote:"اكتب ما دُفع فعلاً في خانة القيمة المدفوعة. إذا كان أقل من المبلغ، يُرحَّل الباقي تلقائياً إلى الشهر التالي.",opOver:"لا يمكن أن تزيد القيمة المدفوعة عن المبلغ. إذا كانت الفاتورة أعلى، عدّل المبلغ أولاً.",opSetup:"تحتاج خانة القيمة المدفوعة إلى تحديث قاعدة البيانات أولاً: شغّل الملف supabase/14_overhead_part_payments.sql في محرر SQL في Supabase ثم أعد تحميل الصفحة."});
 /* history: past months and the change log */
-Object.assign(T.en,{history:"History",hiMonths:"Past months",hiLog:"Change log",hiSub:"Choose a month to see its hours, payroll and expenses.",hiSubEmp:"Choose a month to see your hours and salary.",hiShow:"Show",hiSum:"Month by month",hiPeople:"Hours and payroll",hiDays:"View days",hiDaysOf:"Attendance",hiNotRec:"not recorded",hiGone:"Employees who were deleted are not included.",
+Object.assign(T.en,{history:"History",hiMonths:"Past months",hiLog:"Change log",hiSub:"Choose a month to see its hours, payroll and expenses.",hiSubEmp:"Choose a month to see your hours and salary.",hiSubTime:"Choose a month to see your hours.",hiShow:"Show",hiSum:"Month by month",hiPeople:"Hours and payroll",hiDays:"View days",hiDaysOf:"Attendance",hiNotRec:"not recorded",hiGone:"Employees who were deleted are not included.",
   hiLogSub:"Who added, changed or deleted something, and when. Newest first.",hiSince:"Changes are recorded since",hiNoLog:"No changes match.",hiEmpty:"Nothing has been recorded yet. Changes appear here from now on.",hiSetup:"The change log needs one database update first: run supabase/15_history.sql in the Supabase SQL editor, then reload. Past months work without it.",
   hiArea:"Section",hiAll:"All",hiBy:"Changed by",hiFrom:"From date",hiTo:"To date",hiMore:"Show older changes",hiClear:"Clear filters",hiAdded:"Added",hiChanged:"Changed",hiDeleted:"Deleted",hiDirect:"Directly in the database",hiOthers:"more records in this save",
   hiDay:"Attendance",hiProjH:"Project hours",hiAdj:"Adjustment",hiPay:"Salary payment",hiRate:"Dated salary",hiEmp:"Employee",hiOh:"Overhead expense",hiOhPay:"Overhead payment",hiProj:"Project",hiTask:"Task",hiUser:"Sign-in account",hiSet:"Setting",hiStat:"Status rule",hiYes:"Yes",hiNo:"No",hiNewV:"New one created",hiAdmin:"Settings and users",hiStd:"Standard month (hours)",hiNameEn:"English name",hiStarts:"Starts",hiEnds:"Ends"});
-Object.assign(T.ar,{history:"السجل",hiMonths:"الأشهر السابقة",hiLog:"سجل التغييرات",hiSub:"اختر شهراً لعرض ساعاته ورواتبه ومصروفاته.",hiSubEmp:"اختر شهراً لعرض ساعاتك وراتبك.",hiShow:"عرض",hiSum:"ملخص الأشهر",hiPeople:"الساعات والرواتب",hiDays:"عرض الأيام",hiDaysOf:"الحضور",hiNotRec:"لم يُسجَّل",hiGone:"لا يشمل الموظفين الذين تم حذفهم.",
+Object.assign(T.ar,{history:"السجل",hiMonths:"الأشهر السابقة",hiLog:"سجل التغييرات",hiSub:"اختر شهراً لعرض ساعاته ورواتبه ومصروفاته.",hiSubEmp:"اختر شهراً لعرض ساعاتك وراتبك.",hiSubTime:"اختر شهراً لعرض ساعاتك.",hiShow:"عرض",hiSum:"ملخص الأشهر",hiPeople:"الساعات والرواتب",hiDays:"عرض الأيام",hiDaysOf:"الحضور",hiNotRec:"لم يُسجَّل",hiGone:"لا يشمل الموظفين الذين تم حذفهم.",
   hiLogSub:"من أضاف أو عدّل أو حذف، ومتى. الأحدث أولاً.",hiSince:"تُسجَّل التغييرات منذ",hiNoLog:"لا توجد تغييرات مطابقة.",hiEmpty:"لم يُسجَّل شيء بعد. ستظهر التغييرات هنا من الآن.",hiSetup:"يحتاج سجل التغييرات إلى تحديث قاعدة البيانات أولاً: شغّل الملف supabase/15_history.sql في محرر SQL في Supabase ثم أعد تحميل الصفحة. الأشهر السابقة تعمل بدونه.",
   hiArea:"القسم",hiAll:"الكل",hiBy:"بواسطة",hiFrom:"من تاريخ",hiTo:"إلى تاريخ",hiMore:"عرض تغييرات أقدم",hiClear:"مسح التصفية",hiAdded:"إضافة",hiChanged:"تعديل",hiDeleted:"حذف",hiDirect:"مباشرة في قاعدة البيانات",hiOthers:"سجلات أخرى في نفس الحفظ",
   hiDay:"الحضور",hiProjH:"ساعات مشروع",hiAdj:"تسوية",hiPay:"دفع راتب",hiRate:"راتب مؤرخ",hiEmp:"موظف",hiOh:"مصروف عام",hiOhPay:"دفعة مصروف عام",hiProj:"مشروع",hiTask:"مهمة",hiUser:"حساب دخول",hiSet:"إعداد",hiStat:"قاعدة حالة",hiYes:"نعم",hiNo:"لا",hiNewV:"تم إنشاء جديد",hiAdmin:"الإعدادات والمستخدمون",hiStd:"ساعات الشهر القياسية",hiNameEn:"الاسم بالإنجليزية",hiStarts:"البداية",hiEnds:"النهاية"});
+/* positions, team leaders, permissions and leave requests */
+Object.assign(T.en,{position:"Job position",leader:"Team leader",noLeader:"No team leader",pmTitle:"Permissions",pmSub:"These apply when this person signs in as an employee. Admin and HR accounts can always see and change everything.",
+  pmTime:"Fill in own timesheet",pmTimeSub:"Turn off when HR records this person's attendance.",pmPay:"See own salary and payroll",pmPaySub:"Turn off to hide salary, net pay and payments from this person.",pmTeam:"See the team's timesheets",pmTeamSub:"For a team leader: read the attendance of the people they lead, without changing it.",
+  pmNotSaved:"The employee was saved, but the position, team leader and permissions were not",pmSetup:"Positions, permissions and leave requests need one database update first: run supabase/16_positions_leave_approval.sql in the Supabase SQL editor, then reload.",pmNoEdit:"Your timesheet is filled in by HR. You can read it here.",pmRead:"Read only.",
+  lvTab:"Leave requests",lvSub:"Annual leave counts only after the team leader, HR or an admin accepts it.",lvNew:"Request annual leave",lvFrom:"From",lvTo:"To",lvDays:"Days to take",lvDaysSub:"Friday and Saturday are left out. Select a day to add or remove it.",lvReason:"Reason (optional)",lvSend:"Send request",lvSent:"Request sent",lvDay:"day",lvOver:"This is more than the days you have left.",lvGoes:"Accepted or rejected by",lvOr:"HR or an admin",
+  lvWait:"Waiting for your answer",lvWaitNone:"No requests are waiting for you.",lvMine:"My requests",lvMineNone:"You have not requested any leave yet.",lvAll:"Answered requests",lvOthers:"Waiting for someone else",lvAccept:"Accept",lvReject:"Reject",lvCancel:"Cancel leave",lvWithdraw:"Withdraw",lvAnswer:"Note for the employee (optional)",lvCancelSub:"The days are removed from the timesheet and go back to the balance.",lvLeft:"left in",lvSkipped:"These days already had another status and were left out",
+  lsPending:"Waiting",lsApproved:"Accepted",lsRejected:"Rejected",lsCancelled:"Cancelled",lsWithdrawn:"Withdrawn",lvBy:"by",lvNeeds:"needs acceptance",lvReq:"Leave request"});
+Object.assign(T.ar,{position:"الوظيفة",leader:"قائد الفريق",noLeader:"بدون قائد فريق",pmTitle:"الصلاحيات",pmSub:"تُطبَّق عندما يدخل الشخص بحساب موظف. حسابات الإدارة والموارد البشرية ترى كل شيء وتعدّله دائماً.",
+  pmTime:"تسجيل حضوره بنفسه",pmTimeSub:"أوقفه إذا كانت الموارد البشرية تسجّل حضور هذا الموظف.",pmPay:"رؤية راتبه",pmPaySub:"أوقفه لإخفاء الراتب والصافي والمدفوعات عن هذا الموظف.",pmTeam:"رؤية سجل حضور الفريق",pmTeamSub:"لقائد الفريق: قراءة حضور أعضاء فريقه بدون تعديل.",
+  pmNotSaved:"تم حفظ الموظف، لكن لم تُحفظ الوظيفة وقائد الفريق والصلاحيات",pmSetup:"تحتاج الوظائف والصلاحيات وطلبات الإجازة إلى تحديث قاعدة البيانات أولاً: شغّل الملف supabase/16_positions_leave_approval.sql في محرر SQL في Supabase ثم أعد تحميل الصفحة.",pmNoEdit:"الموارد البشرية تسجّل حضورك. يمكنك قراءته هنا.",pmRead:"للقراءة فقط.",
+  lvTab:"طلبات الإجازة",lvSub:"لا تُحتسب الإجازة السنوية إلا بعد موافقة قائد الفريق أو الموارد البشرية أو الإدارة.",lvNew:"طلب إجازة سنوية",lvFrom:"من",lvTo:"إلى",lvDays:"أيام الإجازة",lvDaysSub:"الجمعة والسبت غير محسوبين. اضغط على أي يوم لإضافته أو حذفه.",lvReason:"السبب (اختياري)",lvSend:"إرسال الطلب",lvSent:"تم إرسال الطلب",lvDay:"يوم",lvOver:"عدد الأيام أكبر من رصيدك المتبقي.",lvGoes:"يوافق عليه أو يرفضه",lvOr:"الموارد البشرية أو الإدارة",
+  lvWait:"في انتظار ردك",lvWaitNone:"لا توجد طلبات في انتظارك.",lvMine:"طلباتي",lvMineNone:"لم تطلب أي إجازة بعد.",lvAll:"الطلبات التي تم الرد عليها",lvOthers:"في انتظار رد شخص آخر",lvAccept:"موافقة",lvReject:"رفض",lvCancel:"إلغاء الإجازة",lvWithdraw:"سحب الطلب",lvAnswer:"ملاحظة للموظف (اختياري)",lvCancelSub:"تُحذف الأيام من سجل الحضور وتعود إلى الرصيد.",lvLeft:"متبقٍ في",lvSkipped:"هذه الأيام لها حالة أخرى بالفعل ولم تُحتسب",
+  lsPending:"قيد الانتظار",lsApproved:"مقبول",lsRejected:"مرفوض",lsCancelled:"ملغى",lsWithdrawn:"تم سحبه",lvBy:"بواسطة",lvNeeds:"تحتاج موافقة",lvReq:"طلب إجازة"});
 const DAYS_AR={Mon:"الإثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت",Sun:"الأحد"};
 let lang="en";
 try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ar")?"ar":"en")}catch(e){}
@@ -369,6 +382,12 @@ async function rpc(fn,args){
 const api=(fn,args)=>rpc(fn,Object.assign({p_key:KEY},args||{}));
 function signOutLocal(msg){KEY="";ME=null;writeStore("ts_key","");flashError=msg||"";render()}
 const staff=()=>ME&&ME.user.role!=="employee";
+const seePay=()=>staff()||!ME.access||ME.access.see_pay;
+const editTime=()=>staff()||!ME.access||ME.access.edit_time;
+/* people whose timesheet can be opened: everyone for HR/admin; for a team leader with the permission, also their team (read only) */
+const people=()=>staff()||!ME.access||!ME.access.see_team?ME.employees:[...ME.employees,...ME.access.team.filter(x=>!ME.employees.some(e=>e.id===x.id)).map(x=>({...x,active:1}))];
+/* annual leave goes straight into the timesheet only when it is entered by someone who may accept it */
+const freeLeave=emp=>!ME.access||ME.user.role==="admin"||(ME.user.role==="hr"&&emp!==ME.user.emp_id);
 
 async function boot(){
   const m=/[#&]k=([^&]+)/.exec(location.hash);
@@ -377,7 +396,10 @@ async function boot(){
   render();
 }
 async function loadMe(){
-  ME=await api("app_me");
+  const me=await api("app_me");
+  /* null until supabase/16_positions_leave_approval.sql has been run: everything then works as it did before */
+  try{me.access=await api("app_access")}catch(x){if(!/app_access|schema cache/i.test(x.message))throw x;me.access=null}
+  ME=me;
   if(!S.month)S.month=defaultMonth();
   if(!S.emp)S.emp=ME.user.emp_id||(ME.employees.find(e=>e.active)||ME.employees[0]||{}).id||null;
 }
@@ -402,7 +424,7 @@ function bindLang(){$("#lg").textContent=t("lang");$("#lg").onclick=()=>setLang(
 /* Every load gets a number. A slow reply for a month, person or page that is no longer on screen is dropped. */
 let SEQ=0;
 const track=()=>{const n=++SEQ;return()=>n===SEQ&&!!ME&&!!$("#view")};
-const VIEWS=()=>({overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,tasks:vTasks,review:vReview,report:vReport,overhead:vOverhead,history:vHistory,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount});
+const VIEWS=()=>({overview:vOverview,timesheet:vTimesheet,payroll:vPayroll,tasks:vTasks,review:vReview,report:vReport,overhead:vOverhead,history:vHistory,leave:vLeave,employees:vEmployees,projects:vProjects,admin:vAdmin,account:vAccount});
 /* Load the current page again. The old content can't be edited meanwhile, so nothing is saved to the wrong month or person. */
 async function go(){
   const v=$("#view"),x=$("#xl"),tab=S.tab;v.inert=true;if(x)x.disabled=true;
@@ -418,9 +440,10 @@ function render(){
   document.querySelectorAll("dialog").forEach(d=>d.close());
   if(!ME)return renderLogin();
   if(ME.user.must_change)return renderNewPin();
-  const tabs=[["overview",t("overview")],["tasks",t("tasks")],...(staff()?[["review",t("review")]]:[]),["timesheet",t("timesheet")],["payroll",t("payroll")]];
+  if(S.tab==="payroll"&&!seePay())S.tab="overview";
+  const tabs=[["overview",t("overview")],["tasks",t("tasks")],...(staff()?[["review",t("review")]]:[]),["timesheet",t("timesheet")],...(staff()||ME.access?[["leave",`${t("lvTab")}<span id="lvn">${leaveCount()}</span>`]]:[]),...(seePay()?[["payroll",t("payroll")]]:[])];
   if(staff())tabs.push(["report",t("report")],["overhead",t("overhead")],["employees",t("employees")],["projects",t("projects")]);
-  tabs.splice(staff()?7:tabs.length,0,["history",t("history")]);
+  tabs.splice(staff()?8:tabs.length,0,["history",t("history")]);
   if(ME.user.role==="admin")tabs.push(["admin",t("admin")]);
   const monthly=["overview","review","timesheet","payroll","report","overhead"].includes(S.tab),xl=monthly&&!["overview","review"].includes(S.tab)&&(S.tab!=="payroll"||staff());
   $("#app").innerHTML=`<header><div class="wrap">
@@ -461,7 +484,7 @@ function renderNewPin(){
 }
 
 /* ----- pieces shared by several views */
-const empBox=()=>staff()?F(t("employee"),`<select id="emp">${ME.employees.filter(e=>e.active||e.id==S.emp).slice().sort(byCode).map(e=>`<option value="${e.id}" ${e.id==S.emp?"selected":""}>${esc(e.code?e.code+" – "+e.name:e.name)}</option>`).join("")}</select>`):"";
+const empBox=()=>people().length>1||staff()?F(t("employee"),`<select id="emp">${people().filter(e=>e.active||e.id==S.emp).slice().sort(byCode).map(e=>`<option value="${e.id}" ${e.id==S.emp?"selected":""}>${esc(e.code?e.code+" – "+e.name:e.name)}</option>`).join("")}</select>`):"";
 /* side panel */
 function modal(h,html,sub=""){
   const d=document.createElement("dialog");d.setAttribute("aria-labelledby","dlg-title");
@@ -492,6 +515,62 @@ const alNum=n=>fmt(n,n%1?1:0);
 const alKpi=b=>b?`<div id="al" style="display:contents">${alCard(b)}</div>`:"";
 const alCard=b=>kpi(`${t("alCard")} ${leaveYear()}`,"beach_access",`<span dir="ltr">${alNum(b.remaining)}</span>`,`${alNum(b.used)} ${t("alOf")} ${alNum(b.days)}`,b.remaining<0?"red":"teal");
 
+/* ================================================================= leave requests (needs supabase/16_positions_leave_approval.sql) */
+const leaveCount=()=>ME.access&&ME.access.pending?` <span class="pill k-warn">${ME.access.pending}</span>`:"";
+const LV_CLS={Pending:"k-warn",Approved:"k-ok",Rejected:"k-absent",Cancelled:"",Withdrawn:""};
+const weekend=d=>[5,6].includes(d.getDay());
+/* "1 Feb – 5 Feb, 9 Feb": days in a row are joined, also across a Friday and Saturday that are not taken */
+function leaveText(ds){
+  const out=[];ds.forEach(x=>{const d=parseDate(x),l=out[out.length-1];let n=l&&addDays(l[1],1);while(l&&n<d&&weekend(n))n=addDays(n,1);l&&isoDate(n)===x?l[1]=d:out.push([d,d])});
+  const y=new Date().getFullYear(),o=d=>dNice(d,{day:"numeric",month:"short",...(d.getFullYear()===y?{}:{year:"numeric"})});
+  return out.map(([a,b])=>+a===+b?o(a):`${o(a)} – ${o(b)}`).join(lang==="ar"?"، ":", ");
+}
+const nDays=n=>`${n} ${t(n===1||lang==="ar"&&n>10?"lvDay":"days")}`;
+function leaveItem(x,y){
+  const b=(k,l,c)=>`<button class="btn ${c}" data-lv="${k}" data-id="${x.id}">${l}</button>`;
+  const btns=(x.status==="Pending"&&x.can_decide?b("reject",t("lvReject"),"bad")+b("approve",t("lvAccept"),""):"")+(x.status==="Pending"&&x.mine?b("withdraw",t("lvWithdraw"),"pl"):"")+(x.status==="Approved"&&x.can_decide?b("cancel",t("lvCancel"),"pl"):"");
+  return`<article class="card" style="padding:16px;gap:10px"><div class="row between"><div class="stack">${x.mine?"":`<h3>${esc(x.name)}${x.position?` <span class="sm mut">${esc(x.position)}</span>`:""}</h3>`}<p><b>${leaveText(x.dates)}</b> · ${nDays(x.dates.length)}</p></div><span class="pill ${LV_CLS[x.status]}">${t("ls"+x.status)}</span></div>
+   ${x.reason?`<p style="overflow-wrap:anywhere"><bdi>${esc(x.reason)}</bdi></p>`:""}
+   ${x.decided_by?`<p class="sm mut">${t("ls"+x.status)} ${t("lvBy")} <bdi>${esc(x.decided_by)}</bdi>, ${stampText(x.decided_at)}${x.decision_note?`: <bdi>${esc(x.decision_note)}</bdi>`:""}</p>`:""}
+   <div class="row between"><p class="sm mut">${x.status==="Pending"?`${stampText(x.created_at)}${x.can_decide&&!x.mine?` · <span class="${x.remaining<x.dates.length?"red":""}"><span dir="ltr">${alNum(x.remaining)}</span> ${t("lvLeft")} ${y}</span>`:""}`:""}</p>${btns?`<span class="row" style="gap:8px">${btns}</span>`:""}</div></article>`;
+}
+async function vLeave(){
+  const ok=track();
+  if(!ME.access){$("#view").innerHTML=`${title(t("lvTab"))}<section class="card empty"><p class="mut">${t("pmSetup")}</p></section>`;return}
+  const y=defaultMonth().slice(0,4),c=ME.settings.cycle_start_day,ys=isoDate(Calc.period(y+"-01",c)[0]),ye=isoDate(Calc.period(y+"-12",c)[1]),own=ME.user.emp_id;
+  const[list,al]=await Promise.all([api("app_leave_requests",{p_start:ys,p_end:ye}),own?loadLeave(y):null]);if(!ok())return;
+  const wait=list.filter(x=>x.status==="Pending"&&x.can_decide),mine=list.filter(x=>x.mine&&!wait.includes(x)),rest=list.filter(x=>!x.mine&&!wait.includes(x)),other=rest.filter(x=>x.status==="Pending"),done=rest.filter(x=>x.status!=="Pending");
+  ME.access.pending=wait.length;if($("#lvn"))$("#lvn").innerHTML=leaveCount();
+  const decider=staff()||ME.access.team.length||wait.length,bal=al&&al[own],cards=l=>`<div class="list">${l.map(x=>leaveItem(x,y)).join("")}</div>`;
+  const sect=(h,l,none)=>l.length||none?`<section class="sect"><h2>${h}</h2>${l.length?cards(l):`<div class="card"><p class="mut">${none}</p></div>`}</section>`:"";
+  const lists=(decider?sect(t("lvWait"),wait,t("lvWaitNone")):"")+(own?sect(t("lvMine"),mine,t("lvMineNone")):"")+sect(t("lvOthers"),other)+sect(t("lvAll"),done);
+  const who=ME.access.leader?`${esc(ME.access.leader)}${lang==="ar"?"، ":", "}`:"";
+  $("#view").innerHTML=`${title(t("lvTab"),t("lvSub"))}${own?`<div class="two"><form class="card" id="lf"><div class="stack"><h2>${t("lvNew")}</h2>${bal?`<p class="mut">${t("alCard")} ${y}: <b class="${bal.remaining<0?"red":"teal"}"><span dir="ltr">${alNum(bal.remaining)}</span></b></p>`:""}</div>
+    <div class="fields">${F(t("lvFrom"),`<input type="date" id="l1" required>`)}${F(t("lvTo"),`<input type="date" id="l2" required>`)}</div><div id="ld"></div>
+    ${F(t("lvReason"),`<textarea id="lr" maxlength="1000"></textarea>`)}<p class="sm mut">${t("lvGoes")} ${who}${t("lvOr")}.</p><div class="err" id="le" role="alert"></div><button class="btn" id="ls" disabled>${ic("send","flip")}${t("lvSend")}</button></form><div class="sect" style="gap:24px">${lists}</div></div>`:`<div class="sect" style="gap:24px">${lists}</div>`}`;
+  document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const x=list.find(r=>r.id===+b.dataset.id);leaveStep(b,x)});
+  if(!own)return;
+  let days=[];const pick=new Set();
+  const count=()=>{const n=pick.size,box=$("#lsum"),inYear=days.length&&days[0]>=ys&&days[days.length-1]<=ye;$("#ls").disabled=!n;if(box)box.innerHTML=`<b>${nDays(n)}</b>${bal&&inYear&&n>bal.remaining?` <span class="red">${t("lvOver")}</span>`:""}`};
+  const draw=()=>{
+    const a=$("#l1").value,b=$("#l2").value;days=[];pick.clear();
+    if(a&&b&&b>=a)for(let d=parseDate(a),i=0;isoDate(d)<=b&&i<92;d=addDays(d,1),i++){const k=isoDate(d);days.push(k);if(!weekend(d)||a===b)pick.add(k)}
+    $("#ld").innerHTML=days.length?`<div class="sect" style="gap:10px"><div class="stack"><span class="lab">${t("lvDays")}</span><p class="sm mut">${t("lvDaysSub")}</p></div><div class="chips">${days.map(k=>`<button type="button" class="chip all" data-d="${k}" aria-pressed="${pick.has(k)}">${tDay(k)}</button>`).join("")}</div><p id="lsum" role="status"></p></div>`:"";
+    document.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{const k=x.dataset.d;pick.has(k)?pick.delete(k):pick.add(k);x.setAttribute("aria-pressed",pick.has(k));count()});count();
+  };
+  $("#l1").onchange=()=>{$("#l2").min=$("#l1").value;if(!$("#l2").value||$("#l2").value<$("#l1").value)$("#l2").value=$("#l1").value;draw()};$("#l2").onchange=draw;
+  $("#lf").onsubmit=async e=>{e.preventDefault();if(await act($("#ls"),()=>api("app_leave_request",{p_dates:[...pick].sort(),p_reason:$("#lr").value}),$("#le"))){toast("✓ "+t("lvSent"));if(S.tab==="leave")go()}};
+}
+/* accept and withdraw at once; reject and cancel ask for an optional note first */
+async function leaveStep(b,x){
+  const k=b.dataset.lv,done=()=>{S.pay=null;if(S.tab==="leave"&&ME)go()};
+  const send=(btn,note,box)=>act(btn,async()=>{const r=await api("app_leave_decide",{p_id:x.id,p_decision:k,p_note:note||""});r.skipped.length?toast(`${t("lvSkipped")}: ${leaveText(r.skipped)}`,true):toast("✓ "+t("ls"+r.status))},box);
+  if(k==="withdraw"){if(await act(b,()=>api("app_leave_withdraw",{p_id:x.id})))done();return}
+  if(k==="approve"){if(await send(b))done();return}
+  const {d,close}=modal(t(k==="reject"?"lvReject":"lvCancel"),`<p><b>${leaveText(x.dates)}</b> · ${nDays(x.dates.length)}</p>${k==="cancel"?`<p class="mut">${t("lvCancelSub")}</p>`:""}<form class="sect" id="lk">${F(t("lvAnswer"),`<textarea id="ln" maxlength="1000"></textarea>`)}<div class="err" role="alert" id="lx"></div><div class="row end"><button class="btn sec" type="button" data-close>${t("close")}</button><button class="btn bad" id="lb">${t(k==="reject"?"lvReject":"lvCancel")}</button></div></form>`,esc(x.name));
+  d.querySelector("#lk").onsubmit=async e=>{e.preventDefault();if(await send(d.querySelector("#lb"),d.querySelector("#ln").value,d.querySelector("#lx"))){close();done()}};
+}
+
 /* ================================================================= overview */
 async function loadPay(ok){
   const p=await payOf(S.month);if(!ok||ok())S.pay=p;return p;
@@ -519,11 +598,11 @@ function drawOverview(p){
   const what=e=>{const c=calc(e);return`<span class="pill k-${kmap[e.status]}">${esc(stName(e.status))}</span>${e.time_in&&e.time_out?`<span class="mono sm" dir="ltr">${esc(e.time_in.slice(0,5))} – ${esc(e.time_out.slice(0,5))}</span>`:""}${c.hours?`<span class="mono sm mut">${fmt(c.hours)}${c.overtime?` · <span class="purple">+${fmt(c.overtime)}</span>`:""}</span>`:""}${c.holiday?`<span class="mono sm teal" dir="ltr">${fmt(c.holiday/2)} × 2 = ${fmt(c.holiday)}</span>`:""}${c.late?`<span class="mono sm neg">${t("lateHrs")} <span dir="ltr">−${fmt(c.late)}</span></span>`:""}`};
   const wk=`<div class="step" role="group"><button id="wp" ${ws<=p.start?"disabled":""} aria-label="${t("prevW")}" title="${t("prevW")}">${ic("chevron_left","flip")}</button><span class="mono">${dNice(days[0])} – ${dNice(days[6])}</span><button id="wn" ${addDays(ws,7)>p.end?"disabled":""} aria-label="${t("nextW")}" title="${t("nextW")}">${ic("chevron_right","flip")}</button></div>`;
   $("#view").innerHTML=`${title(`${t("hello")}, ${esc(ME.user.username)}`,`${t("period")}: ${periodText()}`,`<button class="btn sec" data-go="${st?"payroll":"timesheet"}">${ic(st?"payments":"edit_calendar")}${st?t("openPay"):t("openTs")}</button>`)}
-   <section class="kpis ${p.leave?"k5":""}">${st?kpi(t("activeEmp"),"group",rows.filter(r=>r.active).length,"","teal")+kpi(t("worked"),"schedule",fmt(sum("hours"),1),"","teal")+kpi(t("ot"),"more_time",fmt(sum("overtime"),1),"","purple")+kpi(t("netPay"),"account_balance_wallet",fmt(sum("net"),0),"","teal")
-     :kpi(t("worked"),"schedule",fmt(me.hours,1),"","teal")+kpi(t("ot"),"more_time",fmt(me.overtime,1),"","purple")+kpi(t("leaveDays"),"event_available",fmt(me.leave_credit/(+ME.settings.day_hours||9),0))+alKpi(p.leave)+kpi(t("myNet"),"account_balance_wallet",fmt(me.net,0),"","teal")}</section>
+   <section class="kpis ${p.leave&&seePay()?"k5":""}">${st?kpi(t("activeEmp"),"group",rows.filter(r=>r.active).length,"","teal")+kpi(t("worked"),"schedule",fmt(sum("hours"),1),"","teal")+kpi(t("ot"),"more_time",fmt(sum("overtime"),1),"","purple")+kpi(t("netPay"),"account_balance_wallet",fmt(sum("net"),0),"","teal")
+     :kpi(t("worked"),"schedule",fmt(me.hours,1),"","teal")+kpi(t("ot"),"more_time",fmt(me.overtime,1),"","purple")+kpi(t("leaveDays"),"event_available",fmt(me.leave_credit/(+ME.settings.day_hours||9),0))+alKpi(p.leave)+(seePay()?kpi(t("myNet"),"account_balance_wallet",fmt(me.net,0),"","teal"):"")}</section>
    <section class="sect">${title(st?t("teamWeek"):t("myWeek"),st?t("teamWeekSub"):"",wk)}
    ${st?`<div class="scroll"><table class="grid"><thead><tr><th scope="col" class="pin">${t("employee")}</th>${days.map(d=>`<th scope="col" class="${isoDate(d)===today?"today":""}">${dowName(DOW[d.getDay()])} <span class="mono">${dNice(d)}</span></th>`).join("")}</tr></thead><tbody>
-     ${rows.map(r=>`<tr><td class="pin"><b>${esc(r.name)}</b><p class="sm mut">${esc(r.code)}</p><p class="mono sm teal">${fmt(days.reduce((a,d)=>{const e=at(r.emp_id,d);return a+(e?calc(e).hours:0)},0))}</p></td>${days.map(d=>{const e=at(r.emp_id,d),lbl=`${esc(r.name)}, ${isoDate(d)}`;
+     ${rows.map(r=>`<tr><td class="pin"><b>${esc(r.name)}</b><p class="sm mut">${esc([r.code,posOf(r.emp_id)].filter(Boolean).join(" · "))}</p><p class="mono sm teal">${fmt(days.reduce((a,d)=>{const e=at(r.emp_id,d);return a+(e?calc(e).hours:0)},0))}</p></td>${days.map(d=>{const e=at(r.emp_id,d),lbl=`${esc(r.name)}, ${isoDate(d)}`;
        return inside(d)?`<td><button class="${e?"task":"add"}" data-open="${r.emp_id}|${isoDate(d)}" aria-label="${lbl}${e?", "+esc(stName(e.status)):""}">${e?what(e):ic("add")}</button></td>`:`<td class="out sm mut">${t("outMonth")}</td>`}).join("")}</tr>`).join("")||`<tr><td colspan="8" class="mut">${t("none")}</td></tr>`}</tbody></table></div>`
      :`<div class="card" style="padding:0;gap:0">${days.filter(inside).map(d=>{const e=ME.user.emp_id&&at(ME.user.emp_id,d);return`<div class="day"><b>${dowName(DOW[d.getDay()])} <span class="mono mut">${dNice(d)}</span></b><span class="row">${e?what(e):`<span class="mut">–</span>`}</span></div>`}).join("")}</div>`}</section>
    ${st?`<section class="sect"><h2>${t("paySum")}</h2><div class="scroll"><table><thead><tr><th>${t("code")}</th><th>${t("employee")}</th><th class="n">${t("worked")}</th><th class="n">${t("ot")}</th><th class="n">${t("holHrs")}</th><th class="n">${t("net")}</th></tr></thead><tbody>
@@ -540,6 +619,7 @@ const TASK_CLS={"Assigned":"","In Progress":"k-work","For Review":"k-review","Re
 const tStat=s=>t("st"+s.replace(/ /g,""));
 const tPill=s=>`<span class="pill ${TASK_CLS[s]||""}">${esc(tStat(s))}</span>`;
 const tNo=x=>`TSK-${x.id}`;
+const posOf=id=>(ME.employees.find(e=>e.id===id)||{}).position||"";
 const empName=id=>(ME.employees.find(e=>e.id===id)||{}).name||"";
 const projName=id=>(ME.projects.find(p=>p.id===id)||{}).name||"";
 const tDay=d=>{const x=parseDate(d);return`${dowName(DOW[x.getDay()])} ${dNice(x)}`};
@@ -676,34 +756,37 @@ let TS=null;
 async function vTimesheet(){
   const ok=track();
   if(!S.emp){$("#view").innerHTML=none();return}
-  const emp=S.emp,[s,e]=periodNow(),projs=ME.projects.filter(p=>p.active),kmap={};ME.statuses.forEach(x=>kmap[x.code]=x.kind);
-  const [data,al]=await Promise.all([api("app_timesheet",{p_emp:emp,p_start:isoDate(s),p_end:isoDate(e)}),loadLeave()]);if(!ok())return;
+  if(!people().some(x=>x.id===S.emp))S.emp=ME.user.emp_id||(people()[0]||{}).id;
+  const emp=S.emp,team=!staff()&&emp!==ME.user.emp_id,readOnly=team||!editTime(),[s,e]=periodNow(),projs=ME.projects.filter(p=>p.active),kmap={};ME.statuses.forEach(x=>kmap[x.code]=x.kind);
+  const [data,al]=await Promise.all([api(team?"app_team_timesheet":"app_timesheet",{p_emp:emp,p_start:isoDate(s),p_end:isoDate(e)}),loadLeave()]);if(!ok())return;
   const bal=al&&al[emp];
   const em={},pm={};data.entries.forEach(x=>em[x.date]=x);data.projects.forEach(x=>{(pm[x.date]=pm[x.date]||{})[x.project_id]=x.hours});
   const days=[];for(let d=s;d<=e;d=addDays(d,1)){const k=isoDate(d),x=em[k]||{};days.push({date:k,dow:DOW[d.getDay()],status:x.status||"",time_in:x.time_in||"",time_out:x.time_out||"",projects:pm[k]||{}})}
   const ctx=TS={emp,days,kmap,projs};
-  const opts=cur=>`<option value=""></option>`+ME.statuses.map(x=>`<option value="${esc(x.code)}" ${x.code===cur?"selected":""}>${esc(lang==="ar"?x.code:x.label_en)}</option>`).join("");
+  const may=(c,d)=>c!==AL_CODE||freeLeave(emp)||d.status===AL_CODE||(ME.access.leave_dates.includes(d.date)&&emp===ME.user.emp_id);
+  const opts=d=>`<option value=""></option>`+ME.statuses.map(x=>{const on=may(x.code,d);return`<option value="${esc(x.code)}" ${x.code===d.status?"selected":""} ${on?"":"disabled"}>${esc(lang==="ar"?x.code:x.label_en)}${on?"":` (${t("lvNeeds")})`}</option>`}).join("");
   const calc=d=>d.status?Calc.dayCalc(kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours,d.status,d.date):{hours:0,overtime:0,holiday:0,late:0,proj:0};
-  const lock=ME.settings.lock_through,who=ME.employees.find(x=>x.id==emp);
+  const lock=ME.settings.lock_through,who=people().find(x=>x.id==emp);
   const rows=days.map((d,i)=>{const c=calc(d),kind=kmap[d.status],sum=Object.values(d.projects).reduce((a,b)=>a+b,0);
-    const locked=ME.user.role==="employee"&&lock&&d.date<=lock,dis=locked?"disabled":"",lb=x=>`aria-label="${esc(x)}, ${d.date}"`;
+    const locked=readOnly||ME.user.role==="employee"&&lock&&d.date<=lock,dis=locked?"disabled":"",lb=x=>`aria-label="${esc(x)}, ${d.date}"`;
     return`<tr data-i="${i}" class="${d.dow==="Fri"||kind==="off"?"off":""} ${sum>0&&Math.abs(sum-c.proj)>0.01?"bad":""}"><td class="pin"><b>${dowName(d.dow)}</b> <span class="mono sm mut">${d.date}</span></td>
-     <td><select data-f="status" ${lb(t("status"))} ${dis}>${opts(d.status)}</select></td>
+     <td><select data-f="status" ${lb(t("status"))} ${dis}>${opts(d)}</select></td>
      <td><input type="time" data-f="time_in" ${lb(t("in"))} value="${d.time_in}" ${dis}></td><td><input type="time" data-f="time_out" ${lb(t("out"))} value="${d.time_out}" ${dis}></td>
      <td class="n mono" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n mono purple" data-c="ot">${c.overtime?fmt(c.overtime):""}</td><td class="n mono teal" data-c="hol">${c.holiday?fmt(c.holiday):""}</td><td class="n mono neg" data-c="late">${c.late?"\u200E−"+fmt(c.late):""}</td>
      ${projs.map(p=>`<td class="n"><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" ${lb(p.name)} value="${d.projects[p.id]??""}" ${dis}></td>`).join("")}<td><span class="saved" data-c="saved" role="status">${locked?ic("lock"):""}</span></td></tr>`}).join("");
-  $("#view").innerHTML=`${title(who?esc(who.name):t("timesheet"),`${t("period")}: ${periodText()}`)}
+  $("#view").innerHTML=`${title(who?esc(who.name):t("timesheet"),`${t("period")}: ${periodText()}`,freeLeave(emp)||team||!ME.user.emp_id?"":`<button class="btn sec" id="lvgo">${ic("beach_access")}${t("lvNew")}</button>`)}
    <div class="withside"><section class="kpis ${bal?"k5":""}">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${alKpi(bal)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
    <div class="main">
-   ${staff()||projs.length?`<section class="card" style="padding:16px"><div class="fields">${empBox()}
-     ${projs.length?`<div class="row" style="align-items:flex-end;flex-wrap:nowrap">${F(t("fillProj"),`<select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`,"grow")}<button class="btn sec" id="fpb">${t("apply")}</button></div>`:""}</div></section>`:""}
-   <section class="sect"><p class="mut">${t("tsSub")}</p>
+   ${empBox()||projs.length&&!readOnly?`<section class="card" style="padding:16px"><div class="fields">${empBox()}
+     ${projs.length&&!readOnly?`<div class="row" style="align-items:flex-end;flex-wrap:nowrap">${F(t("fillProj"),`<select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`,"grow")}<button class="btn sec" id="fpb">${t("apply")}</button></div>`:""}</div></section>`:""}
+   <section class="sect"><p class="mut">${t(team?"pmRead":readOnly?"pmNoEdit":"tsSub")}</p>
    <div class="scroll"><table class="ts"><thead><tr><th class="pin">${t("date")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th><th class="n">${t("holHrs")}</th><th class="n">${t("lateHrs")}</th>${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
    <tbody>${rows}<tr class="tot"><td class="pin" colspan="4">${t("total")}</td><td class="n mono" id="th2"></td><td class="n mono" id="to2"></td><td class="n mono" id="thol"></td><td class="n mono neg" id="tlate"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></section></div></div>`;
   document.documentElement.style.setProperty("--head",$("header").offsetHeight+"px");
   totals();
   const eb=$("#emp");if(eb)eb.onchange=()=>{S.emp=+eb.value;go()};
   document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr,ctx)));
+  if($("#lvgo"))$("#lvgo").onclick=()=>openTab("leave");
   const fb=$("#fpb");if(fb)fb.onclick=()=>fillProjects(ctx);
   $("#xl").onclick=()=>exportTimesheet(days,projs,calc);
   if(S.day){const i=days.findIndex(d=>d.date===S.day),tr=$(`#view tr[data-i="${i}"]`);S.day=null;if(tr)setTimeout(()=>{if(!tr.isConnected)return;tr.scrollIntoView({block:"center"});tr.querySelector("select").focus({preventScroll:true})})}
@@ -861,10 +944,10 @@ async function vHistory(){
   const last=S.hm>monthAdd(now,-6)?now:S.hm,list=Array.from({length:6},(_,i)=>monthAdd(last,-i));
   const data=await Promise.all(list.map(async m=>{const[p,oh]=await Promise.all([payOf(m),st?loadOverhead(m):null]);return{m,p,oh:oh?oh.items.reduce((a,x)=>a+x.amount,0):0}}));if(!ok())return;
   const sum=(p,k)=>p.rows.reduce((a,r)=>a+(r[k]||0),0);
-  $("#view").innerHTML=`${title(t("history"),t(st?"hiSub":"hiSubEmp"),st?tabs:"")}
+  $("#view").innerHTML=`${title(t("history"),t(st?"hiSub":seePay()?"hiSubEmp":"hiSubTime"),st?tabs:"")}
    <section class="sect"><div class="row between"><h3>${t("hiSum")}</h3><label class="row"><span class="lab">${t("month")}</span><input type="month" id="hmon" max="${now}" value="${S.hm}" style="width:180px"></label></div>
-   <div class="scroll"><table id="hsum"><thead><tr><th class="pin">${t("month")}</th><th class="n">${t("worked")}</th><th class="n">${t("ot")}</th><th class="n">${t(st?"netPay":"myNet")}</th><th class="n">${t("paid")}</th>${st?`<th class="n">${t("ohTotal")}</th>`:""}<th></th></tr></thead><tbody>
-   ${data.map(({m,p,oh})=>`<tr data-m="${m}"><td class="pin"><b>${mNice(m)}</b><p class="sm mut">${periodOf(m)}</p></td><td class="n mono">${fmt(sum(p,"hours"))}</td><td class="n mono purple">${fmt(sum(p,"overtime"))}</td><td class="n mono teal">${fmt(sum(p,"net"))}</td><td class="n mono">${p.rows.some(r=>r.paid!=null)?fmt(sum(p,"paid")):`<span class="mut">${t("hiNotRec")}</span>`}</td>${st?`<td class="n mono">${fmt(oh)}</td>`:""}<td class="n"><button class="btn pl" data-hm="${m}" aria-label="${t("hiShow")}, ${mNice(m)}">${t("hiShow")}</button></td></tr>`).join("")}</tbody></table></div></section>
+   <div class="scroll"><table id="hsum"><thead><tr><th class="pin">${t("month")}</th><th class="n">${t("worked")}</th><th class="n">${t("ot")}</th>${seePay()?`<th class="n">${t(st?"netPay":"myNet")}</th><th class="n">${t("paid")}</th>`:""}${st?`<th class="n">${t("ohTotal")}</th>`:""}<th></th></tr></thead><tbody>
+   ${data.map(({m,p,oh})=>`<tr data-m="${m}"><td class="pin"><b>${mNice(m)}</b><p class="sm mut">${periodOf(m)}</p></td><td class="n mono">${fmt(sum(p,"hours"))}</td><td class="n mono purple">${fmt(sum(p,"overtime"))}</td>${seePay()?`<td class="n mono teal">${fmt(sum(p,"net"))}</td><td class="n mono">${p.rows.some(r=>r.paid!=null)?fmt(sum(p,"paid")):`<span class="mut">${t("hiNotRec")}</span>`}</td>`:""}${st?`<td class="n mono">${fmt(oh)}</td>`:""}<td class="n"><button class="btn pl" data-hm="${m}" aria-label="${t("hiShow")}, ${mNice(m)}">${t("hiShow")}</button></td></tr>`).join("")}</tbody></table></div></section>
    <section class="sect" id="hd"></section>`;
   bind();
   const show=async(m,scroll)=>{
@@ -887,9 +970,9 @@ async function histMonth(m,{p},ok){
   const ex=!st?[]:[...o.items.map(x=>({n:x.name,note:x.note,a:x.amount,pn:paidOf(x,true),to:out[x.id],paid:x.paid})),...(dues?dues.carried_in:[]).map(x=>({n:x.name,from:x.month,a:x.amount,pn:paidOf(x),to:x.carried_to>m?x.carried_to:null,paid:x.paid}))];
   const own=ex.filter(x=>!x.from),add=(l,k)=>l.reduce((a,x)=>a+x[k],0);
   const state=x=>x.to?`<span class="pill">${t(x.paid?"odPaidIn":"odTo")} ${mNice(x.to)}</span>`:r2(x.a-x.pn)>0?`<span class="pill ${monthEnded(m)?"k-absent":""}">${t("odNot")}</span>`:x.a?`<span class="pill k-ok">${t("ohPaid")}</span>`:"";
-  const cols=[["worked","hours"],["ot","overtime"],["net","net"],["carry","carry"],["payable","payable"],["paid","paid"],["remaining","remaining"],["holHrs","holiday"],["lateHrs","late"],["leave","leave_credit"],["absent","absent_days",0],["credits","credits"],["debits","debits"]];
+  const cols=[["worked","hours"],["ot","overtime"],["net","net"],["carry","carry"],["payable","payable"],["paid","paid"],["remaining","remaining"],["holHrs","holiday"],["lateHrs","late"],["leave","leave_credit"],["absent","absent_days",0],["credits","credits"],["debits","debits"]].filter(([k])=>seePay()||!["net","carry","payable","paid","remaining","credits","debits"].includes(k));
   $("#hd").innerHTML=`<div class="stack"><h2>${mNice(m)}</h2><p class="mut">${t("period")}: ${periodOf(m)}</p></div>
-   <section class="kpis ${st?"k5":""}">${kpi(t("worked"),"schedule",fmt(sum("hours")),"","teal")}${kpi(t("ot"),"more_time",fmt(sum("overtime")),"","purple")}${kpi(t(st?"netPay":"myNet"),"payments",fmt(sum("net")),"","teal")}${kpi(t("paid"),"check_circle",rows.some(r=>r.paid!=null)?fmt(sum("paid")):"–",sum("remaining")?`${t("remaining")}: ${fmt(sum("remaining"))}`:"")}${st?kpi(t("ohTotal"),"receipt_long",fmt(add(own,"a")),`${t("ohPaid")}: ${fmt(add(ex,"pn"))}`):""}</section>
+   <section class="kpis ${st?"k5":""}">${kpi(t("worked"),"schedule",fmt(sum("hours")),"","teal")}${kpi(t("ot"),"more_time",fmt(sum("overtime")),"","purple")}${!seePay()?"":kpi(t(st?"netPay":"myNet"),"payments",fmt(sum("net")),"","teal")+kpi(t("paid"),"check_circle",rows.some(r=>r.paid!=null)?fmt(sum("paid")):"–",sum("remaining")?`${t("remaining")}: ${fmt(sum("remaining"))}`:"")}${st?kpi(t("ohTotal"),"receipt_long",fmt(add(own,"a")),`${t("ohPaid")}: ${fmt(add(ex,"pn"))}`):""}</section>
    <h3>${t("hiPeople")}</h3><div class="scroll"><table id="hppl"><thead><tr><th class="pin">${t("employee")}</th>${cols.map(([k])=>`<th class="n">${t(k)}</th>`).join("")}<th class="act"></th></tr></thead><tbody>
    ${rows.map(r=>`<tr><td class="pin"><b>${esc(r.name)}</b><p class="mono sm mut">${esc(r.code)}</p></td>${cols.map(([,k,d])=>`<td class="n mono ${k==="net"?"teal":""}">${r[k]==null||(!r[k]&&!["hours","net","payable","paid","remaining"].includes(k))?"":fmt(r[k],d)}</td>`).join("")}<td class="act"><button class="btn sec" data-hp="${r.emp_id}" aria-label="${t("hiDays")}, ${esc(r.name)}">${t("hiDays")}</button></td></tr>`).join("")||`<tr><td colspan="${cols.length+2}" class="mut">${t("none")}</td></tr>`}
    ${st&&rows.length?`<tr class="tot"><td class="pin">${t("total")}</td>${cols.map(([,k,d])=>`<td class="n mono">${fmt(sum(k),d)}</td>`).join("")}<td class="act"></td></tr>`:""}</tbody></table></div>${st?`<p class="sm mut">${t("hiGone")}</p>
@@ -904,15 +987,15 @@ async function histDays(m,r){
   ME.statuses.forEach(x=>kmap[x.code]=x.kind);data.projects.forEach(x=>(pm[x.date]=pm[x.date]||[]).push(x));
   const c=x=>x.status?Calc.dayCalc(kmap[x.status],x.time_in,x.time_out,+ME.settings.day_hours,x.status,x.date):{hours:0,overtime:0,holiday:0,late:0};
   const line=(l,v,cls="")=>`<div><span class="mut">${l}</span><span class="mono ${cls}">${v}</span></div>`;
-  modal(esc(r.name),`<div class="tint lines">${line(t("net"),fmt(r.net),"teal")}${r.carry?line(t("carry"),fmt(r.carry)):""}${line(t("payable"),fmt(r.payable))}${line(t("paid"),r.paid==null?t("hiNotRec"):fmt(r.paid))}${r.pay_note?`<div><span class="mut">${t("note")}</span><span>${esc(r.pay_note)}</span></div>`:""}</div>
+  modal(esc(r.name),`${seePay()?`<div class="tint lines">${line(t("net"),fmt(r.net),"teal")}${r.carry?line(t("carry"),fmt(r.carry)):""}${line(t("payable"),fmt(r.payable))}${line(t("paid"),r.paid==null?t("hiNotRec"):fmt(r.paid))}${r.pay_note?`<div><span class="mut">${t("note")}</span><span>${esc(r.pay_note)}</span></div>`:""}</div>`:""}
    ${r.adjustments.length?`<div class="stack"><h3>${t("adj")}</h3><div class="lines">${r.adjustments.map(a=>`<div><span>${t(a.kind)}${a.note?` <span class="sm mut">${esc(a.note)}</span>`:""}</span><span class="mono ${a.kind==="credit"?"pos":"neg"}">${fmt(a.amount)}</span></div>`).join("")}</div></div>`:""}
    <h3>${t("hiDaysOf")}</h3><div class="card" id="hdays" style="padding:0;gap:0">${data.entries.map(x=>{const k=c(x);return`<div class="day"><div class="stack"><b>${tDay(x.date)}</b><span class="row" style="gap:8px"><span class="pill k-${kmap[x.status]||""}">${esc(stName(x.status))}</span>${x.time_in||x.time_out?`<span class="mono sm" dir="ltr">${esc(x.time_in||"–")} – ${esc(x.time_out||"–")}</span>`:""}</span>${(pm[x.date]||[]).map(q=>`<span class="sm mut">${esc(projName(q.project_id))} <span class="mono">${fmt(q.hours)}</span></span>`).join("")}${x.note?`<span class="sm mut">${esc(x.note)}</span>`:""}</div>
      <div class="stack" style="text-align:end">${k.hours?`<span class="mono">${fmt(k.hours)}</span>`:""}${k.overtime?`<span class="mono sm purple">${t("ot")} ${fmt(k.overtime)}</span>`:""}${k.holiday?`<span class="mono sm teal">${t("holHrs")} ${fmt(k.holiday)}</span>`:""}${k.late?`<span class="mono sm neg">${t("lateHrs")} ${fmt(k.late)}</span>`:""}</div></div>`}).join("")||`<p class="mut" style="padding:16px">${t("none")}</p>`}</div>`,`${mNice(m)} · ${periodOf(m)}`);
 }
 /* how each table and column of the log is shown; a column that is not listed is left out */
-const LOG_T={entries:"hiDay",project_hours:"hiProjH",adjustments:"hiAdj",payments:"hiPay",pay_history:"hiRate",employees:"hiEmp",overheads:"hiOh",overhead_payments:"hiOhPay",projects:"hiProj",tasks:"hiTask",users:"hiUser",settings:"hiSet",statuses:"hiStat"};
+const LOG_T={entries:"hiDay",project_hours:"hiProjH",adjustments:"hiAdj",payments:"hiPay",pay_history:"hiRate",employees:"hiEmp",overheads:"hiOh",overhead_payments:"hiOhPay",projects:"hiProj",tasks:"hiTask",users:"hiUser",settings:"hiSet",statuses:"hiStat",leave_requests:"lvReq"};
 const LOG_K={entries:{status:"status",time_in:"in",time_out:"out",note:"note"},project_hours:{hours:"hours"},adjustments:{kind:"kind",amount:"amount",note:"note"},payments:{payable:"payable",paid:"paid",note:"note"},pay_history:{salary:"salary",health:"health"},
-  employees:{code:"code",name:"name",salary:"salary",health:"health",std_hours:"hiStd",annual_leave_days:"alDays",active:"active",note:"note"},overheads:{name:"ohItem",amount:"amount",paid:"ohPaid",carried_to:"odTo",fixed_id:"ohFixed",note:"note"},overhead_payments:{amount:"opAmount"},projects:{name:"name",active:"active"},
+  employees:{code:"code",name:"name",salary:"salary",health:"health",std_hours:"hiStd",annual_leave_days:"alDays",active:"active",note:"note",position:"position",leader_id:"leader",can_edit_time:"pmTime",can_see_pay:"pmPay",can_see_team:"pmTeam"},leave_requests:{dates:"lvDays",status:"status",reason:"lvReason",decision_note:"note"},overheads:{name:"ohItem",amount:"amount",paid:"ohPaid",carried_to:"odTo",fixed_id:"ohFixed",note:"note"},overhead_payments:{amount:"opAmount"},projects:{name:"name",active:"active"},
   tasks:{title:"taskTitle",emp_id:"employee",project_id:"project",date:"date",time_start:"hiStarts",time_end:"hiEnds",priority:"priority",status:"status",hours:"hoursWorked",instructions:"instructions",notes:"empNotes",remarks:"remarks"},
   users:{username:"username",role:"role",emp_id:"employee",pin:"pin",link:"link"},settings:{value:"hiSet"},statuses:{label_en:"hiNameEn",kind:"kind"}};
 const LOG_SET={company:"company",day_hours:"dayHours",std_hours:"stdHours",ot_mult:"otMult",cycle_start_day:"cycle",annual_leave_days:"alDays",lock_through:"lockThrough",hours_pay:"hoursPay"};
@@ -920,13 +1003,14 @@ function logVal(tbl,k,v,key){
   if(tbl==="settings"&&key==="hours_pay")v=String(v)!=="0";
   if(k==="active"||k==="paid"&&tbl==="overheads")v=!!+v||v===true;
   if(k==="fixed_id")v=!!v;
+  if(k==="dates")return leaveText(v);
   if(typeof v==="boolean")return t(v?"hiYes":"hiNo");
   if(v==null||v==="")return"–";
   if(k==="pin"||k==="link")return t("hiNewV");
-  if(k==="emp_id")return empName(v)||"#"+v;if(k==="project_id")return projName(v)||"#"+v;
+  if(k==="emp_id"||k==="leader_id")return empName(v)||"#"+v;if(k==="project_id")return projName(v)||"#"+v;
   if(k==="carried_to")return mNice(v);if(k==="date")return tDay(v);
   if(k==="priority")return t("pr"+v);
-  if(k==="status")return tbl==="tasks"?tStat(v):stName(v);
+  if(k==="status")return tbl==="tasks"?tStat(v):tbl==="leave_requests"?t("ls"+v):stName(v);
   if(k==="kind")return tbl==="statuses"?kindLabel(v)||v:t(v);
   return typeof v==="number"?fmt(v):String(v);
 }
@@ -942,7 +1026,7 @@ function logItem(x){
   return`<div class="logi"><div class="row" style="gap:8px"><span class="pill ${{hiAdded:"k-ok",hiChanged:"k-work",hiDeleted:"k-absent"}[act]}">${t(act)}</span><span><b>${t(LOG_T[x.tbl]||x.tbl)}</b>${head?` · ${head}`:""}</span></div>${lines.length?`<div class="chgs">${lines.join("")}</div>`:""}</div>`;
 }
 async function histLog(ok,tabs,bind){
-  const f=S.hlog,areas=[["timesheet","timesheet"],["payroll","payroll"],["overhead","overhead"],["employees","employees"],["projects","projects"],["tasks","tasks"],...(ME.user.role==="admin"?[["admin","hiAdmin"]]:[])];
+  const f=S.hlog,areas=[["timesheet","timesheet"],["payroll","payroll"],["overhead","overhead"],["employees","employees"],["projects","projects"],["tasks","tasks"],...(ME.access?[["leave_requests","lvTab"]]:[]),...(ME.user.role==="admin"?[["admin","hiAdmin"]]:[])];
   const load=before=>api("app_history",{p_before:before||null,p_area:f.area||null,p_emp:+f.emp||null,p_user:+f.user||null,p_from:f.from?parseDate(f.from).toISOString():null,p_to:f.to?addDays(parseDate(f.to),1).toISOString():null});
   const head=title(t("history"),t("hiLogSub"),tabs);
   let r;try{r=await load()}catch(e){if(!/app_history|schema cache/i.test(e.message))throw e}if(!ok())return;
@@ -966,18 +1050,22 @@ async function histLog(ok,tabs,bind){
 
 /* ================================================================= employees, projects */
 let empDirty=false;
+const PERMS=[["can_edit_time","pmTime",true],["can_see_pay","pmPay",true],["can_see_team","pmTeam",false]];
 function leaveEmp(){if(empDirty&&!confirm(t("discard")))return false;empDirty=false;return true}
 async function vEmployees(){
   const ok=track(),alY=defaultMonth().slice(0,4),al=await loadLeave(alY);if(!ok())return;empDirty=false;
   const list=ME.employees.slice().sort((a,b)=>(b.active?1:0)-(a.active?1:0)||byCode(a,b));
   if(S.person!=="new"&&!list.some(e=>e.id===S.person))S.person=list.length?list[0].id:"new";
-  const isNew=S.person==="new",e=isNew?{code:"",name:"",salary:0,health:0,active:1}:list.find(x=>x.id===S.person),old=$(".people"),bal=(al&&al[S.person])||{own:null,used:0,remaining:null},top=old?old.scrollTop:0,left=old?old.scrollLeft:0;
+  const acc=!!ME.access,isNew=S.person==="new",e=isNew?{code:"",name:"",salary:0,health:0,active:1}:list.find(x=>x.id===S.person),old=$(".people"),bal=(al&&al[S.person])||{own:null,used:0,remaining:null},top=old?old.scrollTop:0,left=old?old.scrollLeft:0;
   $("#view").innerHTML=`<div class="two"><section class="card" style="padding:16px"><div class="row between" style="flex-wrap:nowrap"><div class="stack"><h2>${t("dir")}</h2><p class="sm mut">${t("dirSub")}</p></div><span class="pill k-work">${list.filter(x=>x.active).length}</span></div>
-     <div class="people">${list.map(p=>`<button class="person" data-person="${p.id}" aria-current="${p.id===S.person}"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><span><h3>${esc(p.name)}</h3><span class="sm mut">${esc([p.code,p.active?"":t("inactive")].filter(Boolean).join(" · "))}</span></span><span class="mono sm teal">${fmt(p.salary,0)}</span></button>`).join("")}</div>
+     <div class="people">${list.map(p=>`<button class="person" data-person="${p.id}" aria-current="${p.id===S.person}"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><span><h3>${esc(p.name)}</h3><span class="sm mut">${esc([p.code,p.position,p.active?"":t("inactive")].filter(Boolean).join(" · "))}</span></span><span class="mono sm teal">${fmt(p.salary,0)}</span></button>`).join("")}</div>
      <button class="btn ${isNew?"pl":"sec"}" data-person="new">${ic("person_add")}${t("addEmp")}</button></section>
-   <div class="sect" style="gap:24px"><form id="ef" class="sect" style="gap:24px"><section class="card"><div class="row between"><div class="row"><span class="av lg" aria-hidden="true">${isNew?ic("person_add"):esc(initials(e.name))}</span><div class="stack"><div class="row" style="gap:8px"><h2>${isNew?t("newEmp"):esc(e.name)}</h2>${isNew?"":`<span class="pill ${e.active?"k-ok":""}">${e.active?t("active"):t("inactive")}</span>`}</div><p class="mut">${isNew?t("newEmpSub"):esc(e.code||"")}</p></div></div>
+   <div class="sect" style="gap:24px"><form id="ef" class="sect" style="gap:24px"><section class="card"><div class="row between"><div class="row"><span class="av lg" aria-hidden="true">${isNew?ic("person_add"):esc(initials(e.name))}</span><div class="stack"><div class="row" style="gap:8px"><h2>${isNew?t("newEmp"):esc(e.name)}</h2>${isNew?"":`<span class="pill ${e.active?"k-ok":""}">${e.active?t("active"):t("inactive")}</span>`}</div><p class="mut">${isNew?t("newEmpSub"):esc([e.code,e.position].filter(Boolean).join(" · "))}</p></div></div>
       ${isNew?"":`<div style="text-align:end"><p class="sm mut">${t("salary")}</p><p class="big teal">${fmt(e.salary,0)}</p></div>`}</div><hr>
-      <div class="fields">${F(t("name"),`<input id="nn" value="${esc(e.name)}" autocomplete="off" required>`)}${F(t("code"),`<input id="nc" value="${esc(e.code||"")}" autocomplete="off">`)}</div></section>
+      <div class="fields">${F(t("name"),`<input id="nn" value="${esc(e.name)}" autocomplete="off" required>`)}${F(t("code"),`<input id="nc" value="${esc(e.code||"")}" autocomplete="off">`)}
+       ${acc?`${F(t("position"),`<input id="npos" list="poss" maxlength="100" value="${esc(e.position||"")}" autocomplete="off"><datalist id="poss">${[...new Set(ME.employees.map(x=>x.position).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>`)}
+       ${F(t("leader"),`<select id="nlead"><option value="">${t("noLeader")}</option>${ME.employees.filter(x=>x.id!==e.id&&(x.active||x.id===e.leader_id)).sort(byCode).map(x=>`<option value="${x.id}" ${x.id===e.leader_id?"selected":""}>${esc(x.position?`${x.name} – ${x.position}`:x.name)}</option>`).join("")}</select>`)}`:""}</div>${acc?"":`<p class="mut">${t("pmSetup")}</p>`}</section>
+     ${acc?`<section class="card"><div class="stack"><h2>${t("pmTitle")}</h2><p class="mut">${t("pmSub")}</p></div>${PERMS.map(([k,l,def])=>`<label class="check"><span><h3>${t(l)}</h3><span class="sm mut">${t(l+"Sub")}</span></span><input type="checkbox" data-perm="${k}" ${e[k]??def?"checked":""}></label>`).join("")}</section>`:""}
      <section class="card"><div class="stack"><h2>${t("alTitle")}</h2><p class="mut">${al?t("alSub"):t("alSetup")}</p></div>
       ${al?`<div class="fields">${F(t("alDays"),`<input id="nl2" class="mono" type="number" step="0.5" min="0" max="366" value="${bal.own??""}" placeholder="${esc(t("alDefault"))}: ${alNum(+(ME.settings.annual_leave_days||21))}">`,"f4")}
        ${isNew?"":`<div class="f f4"><span>${t("alUsed")} ${alY}</span><p class="big">${alNum(bal.used)}</p></div><div class="f f4"><span>${t("alLeft")} ${alY}</span><p class="big ${bal.remaining<0?"red":"teal"}"><span dir="ltr">${alNum(bal.remaining)}</span></p></div>`}</div>`:""}</section>
@@ -994,9 +1082,12 @@ async function vEmployees(){
   $("#ef").onsubmit=async ev=>{ev.preventDefault();const b=$("#ef .btn");b.disabled=true;
     const d={code:$("#nc").value,name:$("#nn").value,salary:$("#ns").value,health:$("#nh").value};
     if(!isNew)Object.assign(d,{id:e.id,month:$("#nm").value||null,active:$("#na").checked});
+    const ac=acc?{position:$("#npos").value.trim(),leader_id:+$("#nlead").value||null}:null;if(ac)document.querySelectorAll("[data-perm]").forEach(i=>ac[i.dataset.perm]=i.checked);
+    const acNew=ac&&(ac.position!==(e.position||"")||ac.leader_id!==(e.leader_id||null)||PERMS.some(([k,,def])=>ac[k]!==(e[k]??def)));
     const lv=al?$("#nl2").value:"",days=lv===""?null:+lv;
     try{const r=await api("app_employee_save",{p_data:d});empDirty=false;
       if(al&&days!==bal.own)try{await api("app_leave_set",{p_emp:isNew?r.id:e.id,p_days:days})}catch(x){toast(`${t("alNotSaved")}: ${x.message}`,true)}
+      if(acNew)try{await api("app_employee_access_save",{p_emp:isNew?r.id:e.id,p_data:ac})}catch(x){toast(`${t("pmNotSaved")}: ${x.message}`,true)}
       await loadMe();toast("✓ "+t("saved"));if(isNew)S.person=r.id;if(S.tab==="employees")go();
       if(isNew&&confirm(t("makeLogin")+"?"))login(r.id)}catch(x){b.disabled=false;toast(x.message,true)}};
   if(isNew)return;
@@ -1016,7 +1107,7 @@ async function vProjects(){
 /* ================================================================= account */
 async function vAccount(){
   track();
-  $("#view").innerHTML=`${title(t("account"),`${esc(ME.user.username)} · ${esc(ME.user.role)}`)}<div class="half"><section class="card"><h3>${t("changePin")}</h3><p class="mut">${t("newPinText")}</p><form class="fields" id="pf">${F(t("newPin"),`<input id="p1" type="password" minlength="6" required autocomplete="new-password">`)}
+  $("#view").innerHTML=`${title(t("account"),[ME.user.username,ME.access&&ME.access.position||ME.user.role].map(esc).join(" · ")+(ME.access&&ME.access.leader?`<br>${t("leader")}: ${esc(ME.access.leader)}`:""))}<div class="half"><section class="card"><h3>${t("changePin")}</h3><p class="mut">${t("newPinText")}</p><form class="fields" id="pf">${F(t("newPin"),`<input id="p1" type="password" minlength="6" required autocomplete="new-password">`)}
    ${F(t("repeatPin"),`<input id="p2" type="password" minlength="6" required autocomplete="new-password">`)}<div class="f12 row end"><button class="btn">${t("save")}</button></div></form></section>
    <section class="card"><h3>${t("link")}</h3><p class="mut">${t("newLinkNote")}</p><div><button class="btn sec" id="nl">${ic("link")}${t("newLink")}</button></div><div id="lk"></div></section></div>`;
   $("#pf").onsubmit=async e=>{e.preventDefault();if($("#p1").value!==$("#p2").value)return toast(t("pinMismatch"),true);try{await api("app_set_pin",{p_pin:$("#p1").value});toast("✓ "+t("saved"));e.target.reset()}catch(x){toast(x.message,true)}};
@@ -1060,7 +1151,7 @@ async function vAdmin(){
 function needXlsx(){if(typeof XLSX==="undefined"){toast(t("noLib"),true);return false}return true}
 function exportAoa(name,aoa){if(!needXlsx())return;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),"Sheet1");XLSX.writeFile(wb,name+".xlsx")}
 function exportTimesheet(days,projs,calc){
-  if(!needXlsx())return;const emp=ME.employees.find(e=>e.id==S.emp);
+  if(!needXlsx())return;const emp=people().find(e=>e.id==S.emp);
   const aoa=[[ME.settings.company,"Report Working Hours",emp.name,S.month],[],["Date","Day","Status","Time in","Time out","Worked hrs","Overtime hrs","Official holiday hrs (x2)","Late deduction hrs (x2)",...projs.map(p=>p.name)]];
   days.forEach(d=>{const c=calc(d);aoa.push([d.date,d.dow,d.status,d.time_in,d.time_out,+c.hours.toFixed(2),+c.overtime.toFixed(2),+c.holiday.toFixed(2),+c.late.toFixed(2),...projs.map(p=>d.projects[p.id]??null)])});
   const n=aoa.length,col=i=>XLSX.utils.encode_col(i);

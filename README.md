@@ -35,6 +35,12 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - The balance covers the 12 payroll months of a year and starts again the next year; unused days are not carried over. Going past the balance is not blocked: it shows as a negative number in red.
 - Needs `supabase/11_annual_leave.sql` in the database. Until it has been run, the balance is hidden and everything else works.
 
+## Positions, permissions and leave approval
+- *Employees* holds each person's **job position**, their **team leader** (another employee) and three permissions: fill in their own timesheet, see their own salary and payroll, and (for a team leader) read the team's timesheets. They apply to `employee` sign-ins; admin and HR are not limited by them.
+- **Leave requests**: an employee asks for annual leave days; the request counts only once an admin, HR or that employee's team leader accepts it. Accepting writes the days into the timesheet, which takes them off the balance. A waiting or rejected request changes nothing. An accepted leave can be cancelled by the same people, which gives the days back.
+- Nobody but an admin can accept their own request. An employee (and HR for their own days) can't set the status `أجازة سنوية` in the timesheet without an accepted request; the database checks this. Admin and HR can still enter it directly for other people. Annual leave saved earlier stays.
+- Needs `supabase/16_positions_leave_approval.sql` in the database. Until it has been run, everything works as before. Run it again if `07_payments.sql` or `15_history.sql` is ever run again.
+
 ## Overhead expenses
 - *Overhead* lists the month's expenses. One marked **Fixed every month** appears in every following month by itself; one that is not marked belongs to its own month only.
 - Changing a fixed expense's name or amount applies to that month and the ones after it. Earlier months, and later months that already have a saved record, keep theirs. Note and Paid belong to one month.
@@ -59,5 +65,5 @@ The page is public, the data is not. Tables have row-level security with no poli
 ## Files
 - `index.html`, `logo.png`: the app.
 - `test/payroll.test.js`: checks of the payroll arithmetic (`node --test test/payroll.test.js`).
-- `supabase/01_auth.sql … 15_history.sql`: database schema and functions, applied in order.
+- `supabase/01_auth.sql … 16_positions_leave_approval.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.
