@@ -69,7 +69,9 @@ td{padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
 .act{position:sticky;inset-inline-end:0;z-index:1}th.act{z-index:3}
 .ts td{padding:6px 10px;white-space:nowrap}.ts tr.off td{background:var(--low)}.ts tr.bad td{background:var(--err-bg)}
 .ts input,.ts select{min-height:38px!important;font-size:14px!important;padding:6px 8px!important}
-.ts input[type=time]{width:118px}.ts select{width:170px}.ts input.p{width:76px;text-align:end}
+.ts input[type=time]{width:118px}.ts select{width:170px}.ts input.p{width:60px;flex:none;text-align:end}
+.ts th.n{white-space:normal}.ts th:nth-child(n+7):nth-child(-n+8){min-width:74px}.pln{display:flex;gap:6px;align-items:center;min-width:250px;max-width:360px}.pcell{width:100%}.pln+.pln{margin-top:6px}.ts .pln select{flex:1;width:0;text-overflow:ellipsis;unicode-bidi:plaintext}.pln .btn{flex:none;width:36px;min-height:36px;padding:0}.pln:not(:has(.btn)){padding-inline-end:42px}
+.phint{color:var(--err);font-size:12px;font-weight:600;white-space:normal;max-width:250px}.phint:empty{display:none}.phint:not(:empty){margin-top:4px}
 .saved{font-size:12px;color:light-dark(#14693A,#8FE0AE);min-width:60px;display:inline-block}
 .grid{table-layout:fixed;min-width:1060px}.grid th:first-child{width:200px}
 .grid td{vertical-align:top;padding:10px 8px;border-inline-start:1px solid var(--line)}
@@ -135,7 +137,7 @@ textarea{min-height:68px;resize:vertical}.fields>.f8{grid-column:span 8}.fields:
 @media(max-width:600px){.logs{grid-template-columns:minmax(0,1fr);gap:10px}}
 /* timesheet: the month's totals stand beside the table on a wide screen and above it on a smaller one */
 .withside,.withside>.main{display:grid;gap:24px;align-items:start}
-@media(min-width:1200px){.withside{grid-template-columns:minmax(0,1fr) 168px;gap:16px}.withside>.main{grid-area:1/1}.withside>.kpis{grid-area:1/2;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;top:calc(var(--head,125px) + 16px)}.withside .kpi{padding:9px 14px;gap:0}.withside .big{font-size:25px;line-height:30px}.withside .ts td,.withside .ts th{padding-inline:7px}.withside .ts select{width:150px}}
+@media(min-width:1200px){.withside{grid-template-columns:minmax(0,1fr) 168px;gap:16px}.withside>.main{grid-area:1/1}.withside>.kpis{grid-area:1/2;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;top:calc(var(--head,125px) + 16px)}.withside .kpi{padding:9px 14px;gap:0}.withside .big{font-size:25px;line-height:30px}.withside .ts td,.withside .ts th{padding-inline:7px}.withside .ts [data-f=status]{width:136px}}
 </style>
 </head>
 <body>
@@ -193,7 +195,7 @@ Object.assign(T.en,{prev:"Previous month",next:"Next month",prevW:"Previous week
   dir:"Team directory",dirSub:"Select a person to edit their profile and salary.",inactive:"Inactive",newEmp:"New employee",newEmpSub:"Fill in their details and salary.",
   salTitle:"Salary",salSub:"Choose the month a changed salary starts from. Without a month, people who already have dated salaries keep their old pay.",activeSub:"Turn off to remove this person from new months and keep their past records.",
   signinSub:"Creates a new PIN and personal link. The old ones stop working.",delTitle:"Delete employee",delSub:"Also deletes their timesheet, salary records and sign-in.",
-  discard:"Discard unsaved changes?",projSub:"Active projects appear as columns in the timesheet.",addProj:"Add project",settingsSub:"These apply to the whole company.",importSub:"Upload the old Excel workbooks.",days:"days",outMonth:"Other month",absentDays:"Absent days"});
+  discard:"Discard unsaved changes?",projSub:"Active projects can be chosen for each day in the timesheet.",addLine:"Add another project",phLeft:"# h left to assign. Not saved yet.",phOver:"# h too many. Not saved yet.",addProj:"Add project",settingsSub:"These apply to the whole company.",importSub:"Upload the old Excel workbooks.",days:"days",outMonth:"Other month",absentDays:"Absent days"});
 Object.assign(T.ar,{prev:"الشهر السابق",next:"الشهر التالي",prevW:"الأسبوع السابق",nextW:"الأسبوع التالي",close:"إغلاق",cancel:"إلغاء",
   teamWeek:"جدول الفريق الأسبوعي",teamWeekSub:"اختر يوماً لفتح سجل حضور الموظف.",myWeek:"أسبوعي",openTs:"فتح سجل الحضور",openPay:"فتح الرواتب",
   tsSub:"تُحفظ التغييرات تلقائياً. يظهر اليوم باللون الأحمر عندما لا تساوي ساعات المشاريع ساعات العمل.",
@@ -202,7 +204,7 @@ Object.assign(T.ar,{prev:"الشهر السابق",next:"الشهر التالي
   dir:"دليل الفريق",dirSub:"اختر موظفاً لتعديل بياناته وراتبه.",inactive:"غير نشط",newEmp:"موظف جديد",newEmpSub:"أدخل بيانات الموظف وراتبه.",
   salTitle:"الراتب",salSub:"اختر الشهر الذي يبدأ منه الراتب الجديد. بدون شهر، يبقى الراتب القديم لمن لديه رواتب مؤرخة.",activeSub:"أوقفه لإزالة الموظف من الأشهر الجديدة مع الاحتفاظ بسجلاته السابقة.",
   signinSub:"ينشئ رقماً سرياً ورابطاً شخصياً جديدين، وتتوقف البيانات القديمة عن العمل.",delTitle:"حذف الموظف",delSub:"يحذف أيضاً سجل الحضور والرواتب وبيانات الدخول.",
-  discard:"تجاهل التغييرات غير المحفوظة؟",projSub:"تظهر المشاريع النشطة كأعمدة في سجل الحضور.",addProj:"إضافة مشروع",settingsSub:"تُطبّق على الشركة بالكامل.",importSub:"ارفع ملفات Excel القديمة.",days:"أيام",outMonth:"شهر آخر",absentDays:"أيام الغياب"});
+  discard:"تجاهل التغييرات غير المحفوظة؟",projSub:"يمكن اختيار المشاريع النشطة لكل يوم في سجل الحضور.",addLine:"إضافة مشروع آخر",phLeft:"متبقٍ # ساعة بدون مشروع. لم يُحفظ بعد.",phOver:"زيادة # ساعة. لم يُحفظ بعد.",addProj:"إضافة مشروع",settingsSub:"تُطبّق على الشركة بالكامل.",importSub:"ارفع ملفات Excel القديمة.",days:"أيام",outMonth:"شهر آخر",absentDays:"أيام الغياب"});
 Object.assign(T.en,{tasks:"Tasks",review:"Task review",tasksSetup:"The task pages need one database update first: run supabase/10_tasks.sql in the Supabase SQL editor, then reload.",teamWeek:"Weekly team attendance",
   stAssigned:"Assigned",stInProgress:"In progress",stForReview:"For review",stReturned:"Returned",stCompleted:"Completed",allTasks:"All tasks",prHigh:"High",prNormal:"Normal",prLow:"Low",
   weekTasks:"Tasks this week",weekDone:"Approved hours this week",anyDate:"From every date",hrsShort:"hours planned or logged",tasksTitle:"Weekly task schedule",tasksSub:"Drag a task to move it, or select it to review, edit or log hours. Task hours don't change pay.",thisWeek:"Go to this week",assign:"Assign task",
@@ -681,7 +683,7 @@ async function vTimesheet(){
   const bal=al&&al[emp];
   const em={},pm={};data.entries.forEach(x=>em[x.date]=x);data.projects.forEach(x=>{(pm[x.date]=pm[x.date]||{})[x.project_id]=x.hours});
   const days=[];for(let d=s;d<=e;d=addDays(d,1)){const k=isoDate(d),x=em[k]||{};days.push({date:k,dow:DOW[d.getDay()],status:x.status||"",time_in:x.time_in||"",time_out:x.time_out||"",projects:pm[k]||{}})}
-  const ctx=TS={emp,days,kmap,projs};
+  const ctx=TS={emp,days,kmap,projs,pcol:projs.length>0||data.projects.length>0};
   const opts=cur=>`<option value=""></option>`+ME.statuses.map(x=>`<option value="${esc(x.code)}" ${x.code===cur?"selected":""}>${esc(lang==="ar"?x.code:x.label_en)}</option>`).join("");
   const calc=d=>d.status?Calc.dayCalc(kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours,d.status,d.date):{hours:0,overtime:0,holiday:0,late:0,proj:0};
   const lock=ME.settings.lock_through,who=ME.employees.find(x=>x.id==emp);
@@ -691,19 +693,24 @@ async function vTimesheet(){
      <td><select data-f="status" ${lb(t("status"))} ${dis}>${opts(d.status)}</select></td>
      <td><input type="time" data-f="time_in" ${lb(t("in"))} value="${d.time_in}" ${dis}></td><td><input type="time" data-f="time_out" ${lb(t("out"))} value="${d.time_out}" ${dis}></td>
      <td class="n mono" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n mono purple" data-c="ot">${c.overtime?fmt(c.overtime):""}</td><td class="n mono teal" data-c="hol">${c.holiday?fmt(c.holiday):""}</td><td class="n mono neg" data-c="late">${c.late?"\u200E−"+fmt(c.late):""}</td>
-     ${projs.map(p=>`<td class="n"><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" ${lb(p.name)} value="${d.projects[p.id]??""}" ${dis}></td>`).join("")}<td><span class="saved" data-c="saved" role="status">${locked?ic("lock"):""}</span></td></tr>`}).join("");
+     ${ctx.pcol?`<td class="pcell">${projCell(ctx,d,Object.entries(d.projects),dis)}</td>`:""}<td><span class="saved" data-c="saved" role="status">${locked?ic("lock"):""}</span></td></tr>`}).join("");
   $("#view").innerHTML=`${title(who?esc(who.name):t("timesheet"),`${t("period")}: ${periodText()}`)}
    <div class="withside"><section class="kpis ${bal?"k5":""}">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${alKpi(bal)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
    <div class="main">
    ${staff()||projs.length?`<section class="card" style="padding:16px"><div class="fields">${empBox()}
      ${projs.length?`<div class="row" style="align-items:flex-end;flex-wrap:nowrap">${F(t("fillProj"),`<select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`,"grow")}<button class="btn sec" id="fpb">${t("apply")}</button></div>`:""}</div></section>`:""}
    <section class="sect"><p class="mut">${t("tsSub")}</p>
-   <div class="scroll"><table class="ts"><thead><tr><th class="pin">${t("date")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th><th class="n">${t("holHrs")}</th><th class="n">${t("lateHrs")}</th>${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
-   <tbody>${rows}<tr class="tot"><td class="pin" colspan="4">${t("total")}</td><td class="n mono" id="th2"></td><td class="n mono" id="to2"></td><td class="n mono" id="thol"></td><td class="n mono neg" id="tlate"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></section></div></div>`;
+   <div class="scroll"><table class="ts"><thead><tr><th class="pin">${t("date")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th><th class="n">${t("holHrs")}</th><th class="n">${t("lateHrs")}</th>${ctx.pcol?`<th>${t("projects")}</th>`:""}<th></th></tr></thead>
+   <tbody>${rows}<tr class="tot"><td class="pin" colspan="4">${t("total")}</td><td class="n mono" id="th2"></td><td class="n mono" id="to2"></td><td class="n mono" id="thol"></td><td class="n mono neg" id="tlate"></td><td colspan="${ctx.pcol?2:1}"></td></tr></tbody></table></div></section></div></div>`;
   document.documentElement.style.setProperty("--head",$("header").offsetHeight+"px");
   totals();
   const eb=$("#emp");if(eb)eb.onchange=()=>{S.emp=+eb.value;go()};
-  document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr,ctx)));
+  document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>{
+    tr.querySelectorAll("[data-f]").forEach(el=>el.onchange=()=>saveRow(tr,ctx));
+    const c=tr.querySelector(".pcell");if(!c)return;
+    c.onchange=e=>projChange(tr,ctx,e.target);
+    c.onclick=e=>{if(!e.target.closest("[data-add]"))return;const l=projLines(tr),h=tr.querySelector(".phint").textContent;drawProj(tr,ctx,[...l,["",""]],l.length);projHint(tr,h)};
+  });
   const fb=$("#fpb");if(fb)fb.onclick=()=>fillProjects(ctx);
   $("#xl").onclick=()=>exportTimesheet(days,projs,calc);
   if(S.day){const i=days.findIndex(d=>d.date===S.day),tr=$(`#view tr[data-i="${i}"]`);S.day=null;if(tr)setTimeout(()=>{if(!tr.isConnected)return;tr.scrollIntoView({block:"center"});tr.querySelector("select").focus({preventScroll:true})})}
@@ -719,16 +726,48 @@ let alSeq=0;
 async function refreshLeave(ctx){
   const n=++alSeq;try{const al=await loadLeave(),box=$("#al");if(n===alSeq&&ctx===TS&&box&&al&&al[ctx.emp])box.innerHTML=alCard(al[ctx.emp])}catch(e){if(e.message!=="auth")toast(e.message,true)}
 }
+/* One "Projects" column whatever the number of projects: a day has one line per project worked on, and "+" adds a line.
+   list = [[project id, hours], ...]. A project that is no longer active stays selectable only on the days that already use it. */
+function projCell(ctx,d,list,dis=""){
+  if(!list.length)list=[["",""]];
+  const used=list.map(x=>+x[0]),more=!dis&&used.every(Boolean)&&ctx.projs.some(p=>!used.includes(p.id));
+  return list.map(([id,h],i)=>{
+    const ps=ctx.projs.filter(p=>p.id===+id||!used.includes(p.id));if(id&&!ps.some(p=>p.id===+id))ps.unshift({id:+id,name:projName(+id)||"#"+id});
+    const name=id?ps.find(p=>p.id===+id).name:"";
+    return`<div class="pln"><select data-pid title="${esc(name)}" aria-label="${esc(t("project"))} ${i+1}, ${d.date}" ${dis}><option value=""></option>${ps.map(p=>`<option value="${p.id}" ${p.id===+id?"selected":""}>${esc(p.name)}</option>`).join("")}</select><input class="p" type="number" step="0.25" min="0" data-ph aria-label="${esc(t("projHours"))} ${i+1}, ${d.date}" value="${h}" ${dis}>${i===list.length-1&&more?`<button type="button" class="btn pl sq" data-add aria-label="${esc(t("addLine"))}, ${d.date}" title="${esc(t("addLine"))}">${ic("add")}</button>`:""}</div>`}).join("")+`<p class="phint" role="status"></p>`;
+}
+const projLines=tr=>[...tr.querySelectorAll(".pln")].map(x=>[x.querySelector("[data-pid]").value,x.querySelector("[data-ph]").value]);
+const projHint=(tr,s)=>{const e=tr.querySelector(".phint");if(e)e.textContent=s};
+function drawProj(tr,ctx,list,focus){
+  tr.querySelector(".pcell").innerHTML=projCell(ctx,ctx.days[+tr.dataset.i],list);
+  const s=tr.querySelectorAll("[data-pid]");s[Math.min(focus,s.length-1)].focus({preventScroll:true});
+}
+/* Choosing a project fills in the day's hours that are still free; clearing it removes the line.
+   The database refuses project hours that don't add up to the day, so an unfinished split waits here, marked, until it does. */
+function projChange(tr,ctx,el){
+  const d=ctx.days[+tr.dataset.i],g=f=>tr.querySelector(`[data-f=${f}]`).value,st=g("status");
+  const want=st?Math.round(Calc.dayCalc(ctx.kmap[st],g("time_in"),g("time_out"),+ME.settings.day_hours,st,d.date).proj*100)/100:0;
+  let list=projLines(tr);const sum=()=>Math.round(list.reduce((a,x)=>a+(x[0]?+x[1]||0:0),0)*100)/100;
+  if(el.matches("[data-pid]")){
+    const i=[...tr.querySelectorAll("[data-pid]")].indexOf(el);
+    if(!el.value)list.splice(i,1);else if(!+list[i][1]){const left=Math.round((want-sum())*100)/100;list[i][1]=left>0?left:""}
+    drawProj(tr,ctx,list,i);
+  }
+  const diff=Math.round((want-sum())*100)/100;
+  if(sum()>0&&want>0&&Math.abs(diff)>0.01){tr.classList.add("bad");projHint(tr,t(diff>0?"phLeft":"phOver").replace("#",fmt(Math.abs(diff))));return}
+  if(!sum()&&!Object.keys(d.projects).length){projHint(tr,"");tr.classList.remove("bad");return}
+  saveRow(tr,ctx);
+}
 async function saveRow(tr,ctx,override){
   const d=ctx.days[+tr.dataset.i],g=f=>tr.querySelector(`[data-f=${f}]`).value,mark=tr.querySelector("[data-c=saved]");
   const now={status:g("status"),time_in:g("time_in"),time_out:g("time_out")};
-  const projects=override||{};if(!override)tr.querySelectorAll("[data-p]").forEach(i=>{if(i.value)projects[i.dataset.p]=+i.value});
+  const projects=override||{};if(!override)projLines(tr).forEach(([id,h])=>{if(id&&+h)projects[id]=+h});
   try{
     await api("app_save_entry",{p_emp:ctx.emp,p_date:d.date,p_status:now.status,p_in:now.time_in,p_out:now.time_out,p_note:"",p_projects:projects});
     const wasLeave=d.status===AL_CODE;Object.assign(d,now,{projects});if(wasLeave!==(d.status===AL_CODE))refreshLeave(ctx);
     const c=d.status?Calc.dayCalc(ctx.kmap[d.status],d.time_in,d.time_out,+ME.settings.day_hours,d.status,d.date):{hours:0,overtime:0,holiday:0,late:0};
     tr.querySelector("[data-c=hours]").textContent=c.hours?fmt(c.hours):"";tr.querySelector("[data-c=ot]").textContent=c.overtime?fmt(c.overtime):"";tr.querySelector("[data-c=hol]").textContent=c.holiday?fmt(c.holiday):"";tr.querySelector("[data-c=late]").textContent=c.late?"\u200E−"+fmt(c.late):"";
-    tr.classList.remove("bad");tr.classList.toggle("off",d.dow==="Fri"||ctx.kmap[d.status]==="off");mark.textContent="✓ "+t("saved");setTimeout(()=>{mark.textContent=""},1800);if(ctx===TS)totals();return true;
+    projHint(tr,"");tr.classList.remove("bad");tr.classList.toggle("off",d.dow==="Fri"||ctx.kmap[d.status]==="off");mark.textContent="✓ "+t("saved");setTimeout(()=>{mark.textContent=""},1800);if(ctx===TS)totals();return true;
   }catch(e){if(e.message!=="auth"){tr.classList.add("bad");toast(`${d.date}: ${e.message}`,true)}return false}
 }
 async function fillProjects(ctx){
