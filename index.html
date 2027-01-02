@@ -129,6 +129,9 @@ textarea{min-height:68px;resize:vertical}.fields>.f8{grid-column:span 8}.fields:
 @media(max-width:1000px){.two.rev{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fields>.f8{grid-column:span 12}.fields>.f3x{grid-column:span 6}.fields>.btn{grid-column:span 12}}
 .task .mono{flex:none}
+/* timesheet: the month's totals stand beside the table on a wide screen and above it on a smaller one */
+.withside,.withside>.main{display:grid;gap:24px;align-items:start}
+@media(min-width:1200px){.withside{grid-template-columns:minmax(0,1fr) 168px;gap:16px}.withside>.main{grid-area:1/1}.withside>.kpis{grid-area:1/2;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;top:calc(var(--head,125px) + 16px)}.withside .kpi{padding:9px 14px;gap:0}.withside .big{font-size:25px;line-height:30px}.withside .ts td,.withside .ts th{padding-inline:7px}.withside .ts select{width:150px}}
 </style>
 </head>
 <body>
@@ -675,12 +678,14 @@ async function vTimesheet(){
      <td class="n mono" data-c="hours">${c.hours?fmt(c.hours):""}</td><td class="n mono purple" data-c="ot">${c.overtime?fmt(c.overtime):""}</td><td class="n mono teal" data-c="hol">${c.holiday?fmt(c.holiday):""}</td><td class="n mono neg" data-c="late">${c.late?"\u200E−"+fmt(c.late):""}</td>
      ${projs.map(p=>`<td class="n"><input class="p" type="number" step="0.25" min="0" data-p="${p.id}" ${lb(p.name)} value="${d.projects[p.id]??""}" ${dis}></td>`).join("")}<td><span class="saved" data-c="saved" role="status">${locked?ic("lock"):""}</span></td></tr>`}).join("");
   $("#view").innerHTML=`${title(who?esc(who.name):t("timesheet"),`${t("period")}: ${periodText()}`)}
-   <section class="kpis ${bal?"k5":""}">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${alKpi(bal)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
+   <div class="withside"><section class="kpis ${bal?"k5":""}">${kpi(t("worked"),"schedule",`<span id="th"></span>`,"","teal")}${kpi(t("ot"),"more_time",`<span id="to"></span>`,"","purple")}${kpi(t("leaveDays"),"event_available",`<span id="tl"></span>`)}${alKpi(bal)}${kpi(t("absentDays"),"event_busy",`<span id="ta"></span>`,"","red")}</section>
+   <div class="main">
    ${staff()||projs.length?`<section class="card" style="padding:16px"><div class="fields">${empBox()}
      ${projs.length?`<div class="row" style="align-items:flex-end;flex-wrap:nowrap">${F(t("fillProj"),`<select id="fp"><option value=""></option>${projs.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`,"grow")}<button class="btn sec" id="fpb">${t("apply")}</button></div>`:""}</div></section>`:""}
    <section class="sect"><p class="mut">${t("tsSub")}</p>
    <div class="scroll"><table class="ts"><thead><tr><th class="pin">${t("date")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th class="n">${t("hours")}</th><th class="n">${t("ot")}</th><th class="n">${t("holHrs")}</th><th class="n">${t("lateHrs")}</th>${projs.map(p=>`<th class="n">${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
-   <tbody>${rows}<tr class="tot"><td class="pin" colspan="4">${t("total")}</td><td class="n mono" id="th2"></td><td class="n mono" id="to2"></td><td class="n mono" id="thol"></td><td class="n mono neg" id="tlate"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></section>`;
+   <tbody>${rows}<tr class="tot"><td class="pin" colspan="4">${t("total")}</td><td class="n mono" id="th2"></td><td class="n mono" id="to2"></td><td class="n mono" id="thol"></td><td class="n mono neg" id="tlate"></td><td colspan="${projs.length+1}"></td></tr></tbody></table></div></section></div></div>`;
+  document.documentElement.style.setProperty("--head",$("header").offsetHeight+"px");
   totals();
   const eb=$("#emp");if(eb)eb.onchange=()=>{S.emp=+eb.value;go()};
   document.querySelectorAll("#view tbody tr[data-i]").forEach(tr=>tr.querySelectorAll("select,input").forEach(el=>el.onchange=()=>saveRow(tr,ctx)));
