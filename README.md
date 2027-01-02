@@ -19,7 +19,7 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - Arriving after 09:15 on a day with the status `عمل` (Work), Sunday to Thursday only: the minutes since 09:00 count twice and are deducted from the regular hours, in their own "Late ded. hrs ×2" column (09:30 → 1 h; 09:15 → nothing). Worked hours and overtime stay as recorded, and the deduction is never more than the day's regular hours. Permission, work from home, holidays and days off have no late deduction. It starts with the January 2027 payroll month (27 December 2026). The values are in `LATE` in `index.html`.
 - Permission is paid; absence and plain leave are unpaid (9 h × rate deducted per day).
 - Net = salary + health + overtime − absence deduction + credits − advances & deductions.
-- Project hours for a day must add up to that day's worked hours.
+- Project hours for a day must add up to that day's worked hours. Each day has one line per project in the *Projects* column; the **+** button adds another project to the day.
 - Payroll month runs from the 27th of the previous month to the 26th (Admin → Settings).
 - Admin can set a "lock entries up to" date so employees can't change old days.
 
