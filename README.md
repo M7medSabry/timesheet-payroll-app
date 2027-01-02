@@ -45,6 +45,11 @@ It has **no server to run**. `index.html` is a static page (hosted on GitHub Pag
 - *Paid amount* records what was really paid in a month. If it is less than the amount, the rest moves to the next month automatically, and again from there if it is paid in part. Needs `supabase/14_overhead_part_payments.sql`.
 - The notice needs `supabase/13_overhead_unpaid.sql`. Until it has been run, the page works as before.
 
+## History
+- **Past months**: six months side by side; choosing one shows each person's hours, pay and payments, the month's overhead expenses, and a person's days. It is worked out from the saved records with today's rules and settings. Employees see only their own.
+- **Change log** (Admin/HR): who added, changed or deleted something and when, with the values before and after. Sign-in accounts show to admins only. PINs and personal links are never stored in it.
+- The log needs `supabase/15_history.sql` and starts when that is run. Run it again if `01_auth.sql` is ever run again. Past months work without it.
+
 ## Importing the old Excel files
 Admin → Import: upload a timesheet workbook (one sheet per employee) and the salaries workbook.
 
@@ -54,5 +59,5 @@ The page is public, the data is not. Tables have row-level security with no poli
 ## Files
 - `index.html`, `logo.png`: the app.
 - `test/payroll.test.js`: checks of the payroll arithmetic (`node --test test/payroll.test.js`).
-- `supabase/01_auth.sql … 14_overhead_part_payments.sql`: database schema and functions, applied in order.
+- `supabase/01_auth.sql … 15_history.sql`: database schema and functions, applied in order.
 - `legacy-python-server/`: the earlier Python/SQLite version. It does **not** match the Supabase schema; keep it only for reference.
